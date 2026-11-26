@@ -67,4 +67,6 @@ products:
       dashboard-sis:
         code: "11"
         name: Dashboard and SIS
-        capabilities: {}
+        capabilities:
+          report-shell: { repos: [ops-fe], features: [LMS-F003] }
+          organization-report: { repos: [ops-fe], features: [LMS-F003] }
