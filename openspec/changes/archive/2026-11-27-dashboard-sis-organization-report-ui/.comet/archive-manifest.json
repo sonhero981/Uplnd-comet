@@ -1,0 +1,47 @@
+{
+  "schema": "comet.classic.archive-manifest.v2",
+  "execution": {
+    "workflow": {
+      "id": "comet-classic-full",
+      "version": "2",
+      "hash": "7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe"
+    },
+    "runId": "dashboard-sis-organization-report-ui",
+    "actionId": "dashboard-sis-organization-report-ui:23",
+    "attempt": 1,
+    "inputHash": "8e80019e7ab9628cbbfe6d6abd9cc393cdf5544a832dc6bf8469c5be05801ac7",
+    "claimToken": "portable-436ec08d6202b6e78b69d262f1a8a7ec4e61f07bdecd3f3839379a706c93f43f"
+  },
+  "activeRef": "openspec/changes/dashboard-sis-organization-report-ui",
+  "archiveRef": "openspec/changes/archive/2026-11-27-dashboard-sis-organization-report-ui",
+  "stateRef": "openspec/changes/archive/2026-11-27-dashboard-sis-organization-report-ui/comet-state.yaml",
+  "paths": [
+    "docs/superpowers/plans/2026-11-26-dashboard-sis-organization-report-ui.md",
+    "openspec/changes/archive/2026-11-27-dashboard-sis-organization-report-ui/.comet/archive-requirements.json",
+    "openspec/changes/archive/2026-11-27-dashboard-sis-organization-report-ui/.openspec.yaml",
+    "openspec/changes/archive/2026-11-27-dashboard-sis-organization-report-ui/assignees.yaml",
+    "openspec/changes/archive/2026-11-27-dashboard-sis-organization-report-ui/brainstorm-summary.md",
+    "openspec/changes/archive/2026-11-27-dashboard-sis-organization-report-ui/design.md",
+    "openspec/changes/archive/2026-11-27-dashboard-sis-organization-report-ui/jira.yaml",
+    "openspec/changes/archive/2026-11-27-dashboard-sis-organization-report-ui/proposal.md",
+    "openspec/changes/archive/2026-11-27-dashboard-sis-organization-report-ui/specs/uplnd/dashboard-sis/organization-report/spec.md",
+    "openspec/changes/archive/2026-11-27-dashboard-sis-organization-report-ui/specs/uplnd/dashboard-sis/report-shell/spec.md",
+    "openspec/changes/archive/2026-11-27-dashboard-sis-organization-report-ui/tasks.md",
+    "openspec/changes/archive/2026-11-27-dashboard-sis-organization-report-ui/walkthrough.html",
+    "openspec/specs/uplnd/dashboard-sis/organization-report/spec.md",
+    "openspec/specs/uplnd/dashboard-sis/report-shell/spec.md"
+  ],
+  "sourcePaths": [
+    "openspec/changes/dashboard-sis-organization-report-ui/.comet/archive-requirements.json",
+    "openspec/changes/dashboard-sis-organization-report-ui/.openspec.yaml",
+    "openspec/changes/dashboard-sis-organization-report-ui/assignees.yaml",
+    "openspec/changes/dashboard-sis-organization-report-ui/brainstorm-summary.md",
+    "openspec/changes/dashboard-sis-organization-report-ui/design.md",
+    "openspec/changes/dashboard-sis-organization-report-ui/jira.yaml",
+    "openspec/changes/dashboard-sis-organization-report-ui/proposal.md",
+    "openspec/changes/dashboard-sis-organization-report-ui/specs/uplnd/dashboard-sis/organization-report/spec.md",
+    "openspec/changes/dashboard-sis-organization-report-ui/specs/uplnd/dashboard-sis/report-shell/spec.md",
+    "openspec/changes/dashboard-sis-organization-report-ui/tasks.md",
+    "openspec/changes/dashboard-sis-organization-report-ui/walkthrough.html"
+  ]
+}
