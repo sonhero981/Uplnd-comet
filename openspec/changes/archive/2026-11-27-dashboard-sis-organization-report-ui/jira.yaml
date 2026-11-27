@@ -1,8 +1,0 @@
-# Liên kết Jira của change. Ghi bởi scripts/jira-link.mjs (/comet-jira); chỉ là tham chiếu, trạng thái và người làm nằm ở Jira.
-stories:  # story Jira mà change này phủ
-  - UPLND-552
-  - UPLND-553
-groups:  # nhóm `## N.` của tasks.md -> sub-task Jira
-  "2": [UPLND-589, UPLND-591, UPLND-594]
-  "4": [UPLND-590]
-  "5": [UPLND-592, UPLND-593]
