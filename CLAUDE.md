@@ -90,6 +90,8 @@ Each sibling repo has a local CodeGraph index (`<repo>/.codegraph/`: symbols and
 
 ### Design system (FE code)
 
+**UI kit: `docs/ui-kit/ui-kit.md`** (copied from `upbase-aidlc/aidlc/spaces/uplnd/knowledge/aidlc-design-agent/ui-kit.md` @ `cfafbab`; re-copy when that file changes). It records the measured look of the two apps: section "Ops admin (ops-fe)" for `ops-fe` (tokens, spacing, card, filter, table, states, page layouts O1–O17, Do's and Don'ts), the learner-portal sections for `lms-fe`. New screens follow it; every design, implementer, reviewer and fix prompt into `ops-fe` or `lms-fe` must tell the subagent to read the matching section. Existing shared components (`ops-fe/libs/ui`, `lms-fe` wrappers) are used as they are, never modified.
+
 The FE repos already carry their rules: `ops-fe` and `lms-fe` each have `.claude/rules/05-ui-and-styling.md` (`ops-fe`: "Reuse-first, BẮT BUỘC": grep before writing, `@ops/ui` wrapper before raw `antd`, never re-implement a component that has a wrapper, no hard-coded colours) and `.claude/inventory/01-ui.md` (the list of existing components, wrappers `UpBase*` / `HookForm*` in `lms-fe`). Duplicated components and ad-hoc styling come from not reading them, so this repo enforces them in three places:
 
 - **Design:** for each group of `tasks.md` that touches `ops-fe` or `lms-fe`, `design.md` names the existing components to reuse and gives the reason for any new one (rule in `openspec/config.yaml`).

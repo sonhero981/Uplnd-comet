@@ -1,0 +1,2199 @@
+# comet-execution: managed-run
+change_id: 398be8bc-fa8e-4770-93bd-d4814aab82bc
+workflow: full
+language: en
+phase: build
+context_compression: off
+build_mode: subagent-driven-development
+build_pause: null
+subagent_dispatch: confirmed
+tdd_mode: direct
+review_mode: standard
+isolation: current
+verify_mode: null
+auto_transition: false
+base_ref: 0c07fa02f15af0775537767ffe1bf38eec980695
+design_doc: openspec/changes/dashboard-sis-report-ui/design.md
+plan: docs/superpowers/plans/2026-11-27-dashboard-sis-report-ui.md
+verify_result: pending
+verify_failures: 0
+verification_report: null
+branch_status: pending
+created_at: 2026-11-27
+verified_at: null
+archive_confirmation: null
+archived: false
+bound_branch: feat/ui-report-dashboard
+run_checkpoint:
+  schema: comet.workflow-run-checkpoint.v1
+  hash: 7f04e7e81bf6822c2e73f095d37263e0db52fe5edf263067c1acbbbe354c8e68
+  run:
+    protocolVersion: 1
+    schemaVersion: 1
+    runId: dashboard-sis-report-ui
+    revision: 1
+    workflow:
+      id: comet-classic-full
+      version: "2"
+      hash: 08a37da55de2d83a334a9188a4996434122fbe4f2a8102316db53ace476f73d1
+    definitionHashes:
+      '["comet-classic-full","2"]': 08a37da55de2d83a334a9188a4996434122fbe4f2a8102316db53ace476f73d1
+    initialStateHash: f9143aa22469f54355af76541395559a7ba1a278bd12840864c725507c9bbb8d
+    input:
+      change: dashboard-sis-report-ui
+      changeDir: openspec/changes/dashboard-sis-report-ui
+      workspaceBaseline:
+        ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+    state:
+      archiveConfirmation: null
+      archived: false
+      autoTransition: false
+      baseRef: 0c07fa02f15af0775537767ffe1bf38eec980695
+      boundBranch: feat/ui-report-dashboard
+      branchStatus: pending
+      buildMode: subagent-driven-development
+      buildPause: null
+      checkEpoch: 2
+      classicMigration: null
+      classicProfile: null
+      contextCompression: off
+      createdAt: 2026-11-27
+      designDoc: openspec/changes/dashboard-sis-report-ui/design.md
+      directOverride: false
+      handoffContext: openspec/changes/dashboard-sis-report-ui/proposal.md
+      handoffHash: 2e3f792102191f8129abb14e1890976f543e094c0c95c212a1dacb8a4a2174bc
+      isolation: current
+      language: en
+      phase: build
+      plan: docs/superpowers/plans/2026-11-27-dashboard-sis-report-ui.md
+      reviewMode: standard
+      subagentDispatch: confirmed
+      tddMode: direct
+      verificationReport: null
+      verifiedAt: null
+      verifyFailures: 0
+      verifyMode: null
+      verifyResult: pending
+      workflow: full
+    status: running
+    sequence: 16
+    actions:
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-b6411d1d86e0b330b1215f94ceed5fb4659933f8288abb4eff44f39780b972e9
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-report-ui:1
+        input:
+          input:
+            change: dashboard-sis-report-ui
+            changeDir: openspec/changes/dashboard-sis-report-ui
+            workspaceBaseline:
+              ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+          outputs: {}
+        inputHash: a3973958ebcba00ab976148a9930140bd75a23ade4aa7df7631f92b60c4ae486
+        outcome:
+          actionId: dashboard-sis-report-ui:1
+          attempt: 1
+          claimToken: portable-b6411d1d86e0b330b1215f94ceed5fb4659933f8288abb4eff44f39780b972e9
+          inputHash: a3973958ebcba00ab976148a9930140bd75a23ade4aa7df7631f92b60c4ae486
+          outcomeId: 86079f0f-cb30-4295-9af0-49d3b2c700fd
+          output:
+            event: open-complete
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 9c36f1a8fa2c0f5e71ab6adaa344279245f02bc50aed88298430428ebe17712c
+            outcomeId: 86079f0f-cb30-4295-9af0-49d3b2c700fd
+        reconciliations: []
+        ref: comet-open
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-report-ui
+        status: succeeded
+        stepId: full.open
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-open-revalidate
+          token: portable-2fe5aaf98ed93add788e2dab7305af8c517ea3886df7006fa2add3189b7c32b3
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-report-ui:4
+        input:
+          input:
+            change: dashboard-sis-report-ui
+            changeDir: openspec/changes/dashboard-sis-report-ui
+            workspaceBaseline:
+              ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+          outputs:
+            full.open:
+              event: open-complete
+            full.open.confirm:
+              choice: approved
+              proposal:
+                input:
+                  change: dashboard-sis-report-ui
+                  changeDir: openspec/changes/dashboard-sis-report-ui
+                  workspaceBaseline:
+                    ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+                outputs:
+                  full.open:
+                    event: open-complete
+                  full.open.evidence:
+                    contentHash: a3973958ebcba00ab976148a9930140bd75a23ade4aa7df7631f92b60c4ae486
+                    ref: openspec/changes/dashboard-sis-report-ui
+            full.open.evidence:
+              contentHash: a3973958ebcba00ab976148a9930140bd75a23ade4aa7df7631f92b60c4ae486
+              ref: openspec/changes/dashboard-sis-report-ui
+        inputHash: cd1edc44ecfc112727b008092c4c72230f0222b0172ddb76d4b04fd820abcc81
+        outcome:
+          actionId: dashboard-sis-report-ui:4
+          attempt: 1
+          claimToken: portable-2fe5aaf98ed93add788e2dab7305af8c517ea3886df7006fa2add3189b7c32b3
+          inputHash: cd1edc44ecfc112727b008092c4c72230f0222b0172ddb76d4b04fd820abcc81
+          outcomeId: dashboard-sis-report-ui:4:1:executor-result
+          output:
+            contentHash: cd1edc44ecfc112727b008092c4c72230f0222b0172ddb76d4b04fd820abcc81
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 3eb690dbfff5b4dab0b42203a02963b44f51b0f455d7e7a36a7666a86b5899b6
+            outcomeId: dashboard-sis-report-ui:4:1:executor-result
+        reconciliations: []
+        ref: classic-open-revalidate
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-report-ui
+        status: succeeded
+        stepId: full.open.revalidate
+        type: call_tool
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-f485e3d20b74ff4034f883902c27bad384aa05d0e6baab0bc111978a1ebcea88
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-report-ui:5
+        input:
+          input:
+            change: dashboard-sis-report-ui
+            changeDir: openspec/changes/dashboard-sis-report-ui
+            workspaceBaseline:
+              ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+          outputs:
+            full.open:
+              event: open-complete
+            full.open.confirm:
+              choice: approved
+              proposal:
+                input:
+                  change: dashboard-sis-report-ui
+                  changeDir: openspec/changes/dashboard-sis-report-ui
+                  workspaceBaseline:
+                    ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+                outputs:
+                  full.open:
+                    event: open-complete
+                  full.open.evidence:
+                    contentHash: a3973958ebcba00ab976148a9930140bd75a23ade4aa7df7631f92b60c4ae486
+                    ref: openspec/changes/dashboard-sis-report-ui
+            full.open.evidence:
+              contentHash: a3973958ebcba00ab976148a9930140bd75a23ade4aa7df7631f92b60c4ae486
+              ref: openspec/changes/dashboard-sis-report-ui
+            full.open.revalidate:
+              contentHash: cd1edc44ecfc112727b008092c4c72230f0222b0172ddb76d4b04fd820abcc81
+        inputHash: 2e3f792102191f8129abb14e1890976f543e094c0c95c212a1dacb8a4a2174bc
+        outcome:
+          actionId: dashboard-sis-report-ui:5
+          attempt: 1
+          claimToken: portable-f485e3d20b74ff4034f883902c27bad384aa05d0e6baab0bc111978a1ebcea88
+          inputHash: 2e3f792102191f8129abb14e1890976f543e094c0c95c212a1dacb8a4a2174bc
+          outcomeId: 07786ab1-41be-4405-92c7-b87edb12eef8
+          output:
+            handoffContext: openspec/changes/dashboard-sis-report-ui/proposal.md
+            handoffHash: 2e3f792102191f8129abb14e1890976f543e094c0c95c212a1dacb8a4a2174bc
+            proposal: "Thiết kế UI toàn bộ PRD LMS-F003 trên dữ liệu giả (ops-fe), theo
+              design.md của change: phần Org giữ nguyên quyết định và code
+              c3ca17fe7; Training U4/U13/U14 route lồng dưới khoá, bộ ô lọc theo
+              màn, drawer một họ tham số URL, tổng quát hoá
+              MetricGrid/MetricDef/ReportFilterBar/DrillDrawer giữ hành vi Org;
+              xuất Excel bằng exceljs nạp động từ export-data giả, màn chờ
+              BaseModal có Cancel/AbortController; lịch gửi chỉ UI, lưu trong
+              mock; Points là capability organization-activity riêng; form vai
+              thêm khối quyền báo cáo vào AddRole (tách file trước), nhật ký
+              thao tác chỉ superadmin; M11 mock nạp bằng import() động ra khỏi
+              bundle production. Đánh đổi: theo PRD ở các điểm BE chưa hỗ trợ
+              (drill không course_id, chủ đề nhiều-nhiều) và ghi 'Cần BE bổ
+              sung'; mock không qua API thật. Rủi ro: xây trên nhánh chưa merge,
+              DTO BE chưa có, chữ TODO(copy), Design PIC chưa chốt hiển thị.
+              Spec Patch: organization-report 'Liên kết sang Training Report'
+              giữ bộ lọc theo BR8.2 thay vì chỉ ngày và Person; thêm task 27.6
+              loại người xem khỏi số liệu phạm vi nhánh theo BR0.11."
+            requirementsEvidence:
+              ref: openspec/changes/dashboard-sis-report-ui
+            sourceEvidence:
+              ref: openspec/changes/dashboard-sis-report-ui
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: d7c1e6c308281e2adaad5abeef07a61a248d11f0e9ef56b81f98b5c93532cf51
+            outcomeId: 07786ab1-41be-4405-92c7-b87edb12eef8
+        reconciliations: []
+        ref: comet-design
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-report-ui
+        status: succeeded
+        stepId: full.design.handoff
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-6e8eaabde4e964fa40dfa665d1681894ee91040c19fd5d041e4acd2f1eb2d5f2
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-report-ui:7
+        input:
+          input:
+            change: dashboard-sis-report-ui
+            changeDir: openspec/changes/dashboard-sis-report-ui
+            workspaceBaseline:
+              ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+          outputs:
+            full.design.confirm:
+              choice: approved
+              proposal:
+                input:
+                  change: dashboard-sis-report-ui
+                  changeDir: openspec/changes/dashboard-sis-report-ui
+                  workspaceBaseline:
+                    ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+                outputs:
+                  full.design.handoff:
+                    handoffContext: openspec/changes/dashboard-sis-report-ui/proposal.md
+                    handoffHash: 2e3f792102191f8129abb14e1890976f543e094c0c95c212a1dacb8a4a2174bc
+                    proposal: "Thiết kế UI toàn bộ PRD LMS-F003 trên dữ liệu giả (ops-fe), theo
+                      design.md của change: phần Org giữ nguyên quyết định và
+                      code c3ca17fe7; Training U4/U13/U14 route lồng dưới khoá,
+                      bộ ô lọc theo màn, drawer một họ tham số URL, tổng quát
+                      hoá MetricGrid/MetricDef/ReportFilterBar/DrillDrawer giữ
+                      hành vi Org; xuất Excel bằng exceljs nạp động từ
+                      export-data giả, màn chờ BaseModal có
+                      Cancel/AbortController; lịch gửi chỉ UI, lưu trong mock;
+                      Points là capability organization-activity riêng; form vai
+                      thêm khối quyền báo cáo vào AddRole (tách file trước),
+                      nhật ký thao tác chỉ superadmin; M11 mock nạp bằng
+                      import() động ra khỏi bundle production. Đánh đổi: theo
+                      PRD ở các điểm BE chưa hỗ trợ (drill không course_id, chủ
+                      đề nhiều-nhiều) và ghi 'Cần BE bổ sung'; mock không qua
+                      API thật. Rủi ro: xây trên nhánh chưa merge, DTO BE chưa
+                      có, chữ TODO(copy), Design PIC chưa chốt hiển thị. Spec
+                      Patch: organization-report 'Liên kết sang Training Report'
+                      giữ bộ lọc theo BR8.2 thay vì chỉ ngày và Person; thêm
+                      task 27.6 loại người xem khỏi số liệu phạm vi nhánh theo
+                      BR0.11."
+                    requirementsEvidence:
+                      ref: openspec/changes/dashboard-sis-report-ui
+                    sourceEvidence:
+                      ref: openspec/changes/dashboard-sis-report-ui
+            full.design.handoff:
+              handoffContext: openspec/changes/dashboard-sis-report-ui/proposal.md
+              handoffHash: 2e3f792102191f8129abb14e1890976f543e094c0c95c212a1dacb8a4a2174bc
+              proposal: "Thiết kế UI toàn bộ PRD LMS-F003 trên dữ liệu giả (ops-fe), theo
+                design.md của change: phần Org giữ nguyên quyết định và code
+                c3ca17fe7; Training U4/U13/U14 route lồng dưới khoá, bộ ô lọc
+                theo màn, drawer một họ tham số URL, tổng quát hoá
+                MetricGrid/MetricDef/ReportFilterBar/DrillDrawer giữ hành vi
+                Org; xuất Excel bằng exceljs nạp động từ export-data giả, màn
+                chờ BaseModal có Cancel/AbortController; lịch gửi chỉ UI, lưu
+                trong mock; Points là capability organization-activity riêng;
+                form vai thêm khối quyền báo cáo vào AddRole (tách file trước),
+                nhật ký thao tác chỉ superadmin; M11 mock nạp bằng import() động
+                ra khỏi bundle production. Đánh đổi: theo PRD ở các điểm BE chưa
+                hỗ trợ (drill không course_id, chủ đề nhiều-nhiều) và ghi 'Cần
+                BE bổ sung'; mock không qua API thật. Rủi ro: xây trên nhánh
+                chưa merge, DTO BE chưa có, chữ TODO(copy), Design PIC chưa chốt
+                hiển thị. Spec Patch: organization-report 'Liên kết sang
+                Training Report' giữ bộ lọc theo BR8.2 thay vì chỉ ngày và
+                Person; thêm task 27.6 loại người xem khỏi số liệu phạm vi nhánh
+                theo BR0.11."
+              requirementsEvidence:
+                ref: openspec/changes/dashboard-sis-report-ui
+              sourceEvidence:
+                ref: openspec/changes/dashboard-sis-report-ui
+            full.open:
+              event: open-complete
+            full.open.confirm:
+              choice: approved
+              proposal:
+                input:
+                  change: dashboard-sis-report-ui
+                  changeDir: openspec/changes/dashboard-sis-report-ui
+                  workspaceBaseline:
+                    ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+                outputs:
+                  full.open:
+                    event: open-complete
+                  full.open.evidence:
+                    contentHash: a3973958ebcba00ab976148a9930140bd75a23ade4aa7df7631f92b60c4ae486
+                    ref: openspec/changes/dashboard-sis-report-ui
+            full.open.evidence:
+              contentHash: a3973958ebcba00ab976148a9930140bd75a23ade4aa7df7631f92b60c4ae486
+              ref: openspec/changes/dashboard-sis-report-ui
+            full.open.revalidate:
+              contentHash: cd1edc44ecfc112727b008092c4c72230f0222b0172ddb76d4b04fd820abcc81
+        inputHash: 000437822af85c09b6d2bd80115b0a373f8cb0d437b9922a354b0cc7c19f698e
+        outcome:
+          actionId: dashboard-sis-report-ui:7
+          attempt: 1
+          claimToken: portable-6e8eaabde4e964fa40dfa665d1681894ee91040c19fd5d041e4acd2f1eb2d5f2
+          inputHash: 000437822af85c09b6d2bd80115b0a373f8cb0d437b9922a354b0cc7c19f698e
+          outcomeId: 86db038d-ad33-42d4-9fe4-7a676675a17f
+          output:
+            designDoc: openspec/changes/dashboard-sis-report-ui/design.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 206762785792321c7abd6c1051598f020673bfce7983f85037087dc7c75147e8
+            outcomeId: 86db038d-ad33-42d4-9fe4-7a676675a17f
+        reconciliations: []
+        ref: comet-design
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-report-ui
+        status: succeeded
+        stepId: full.design.document
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-c39df64cabddc1343140536653cfc2c77fea8457600e31ba00655ffb05b5c50e
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-report-ui:9
+        input:
+          input:
+            change: dashboard-sis-report-ui
+            changeDir: openspec/changes/dashboard-sis-report-ui
+            workspaceBaseline:
+              ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+          outputs:
+            full.design.confirm:
+              choice: approved
+              proposal:
+                input:
+                  change: dashboard-sis-report-ui
+                  changeDir: openspec/changes/dashboard-sis-report-ui
+                  workspaceBaseline:
+                    ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+                outputs:
+                  full.design.handoff:
+                    handoffContext: openspec/changes/dashboard-sis-report-ui/proposal.md
+                    handoffHash: 2e3f792102191f8129abb14e1890976f543e094c0c95c212a1dacb8a4a2174bc
+                    proposal: "Thiết kế UI toàn bộ PRD LMS-F003 trên dữ liệu giả (ops-fe), theo
+                      design.md của change: phần Org giữ nguyên quyết định và
+                      code c3ca17fe7; Training U4/U13/U14 route lồng dưới khoá,
+                      bộ ô lọc theo màn, drawer một họ tham số URL, tổng quát
+                      hoá MetricGrid/MetricDef/ReportFilterBar/DrillDrawer giữ
+                      hành vi Org; xuất Excel bằng exceljs nạp động từ
+                      export-data giả, màn chờ BaseModal có
+                      Cancel/AbortController; lịch gửi chỉ UI, lưu trong mock;
+                      Points là capability organization-activity riêng; form vai
+                      thêm khối quyền báo cáo vào AddRole (tách file trước),
+                      nhật ký thao tác chỉ superadmin; M11 mock nạp bằng
+                      import() động ra khỏi bundle production. Đánh đổi: theo
+                      PRD ở các điểm BE chưa hỗ trợ (drill không course_id, chủ
+                      đề nhiều-nhiều) và ghi 'Cần BE bổ sung'; mock không qua
+                      API thật. Rủi ro: xây trên nhánh chưa merge, DTO BE chưa
+                      có, chữ TODO(copy), Design PIC chưa chốt hiển thị. Spec
+                      Patch: organization-report 'Liên kết sang Training Report'
+                      giữ bộ lọc theo BR8.2 thay vì chỉ ngày và Person; thêm
+                      task 27.6 loại người xem khỏi số liệu phạm vi nhánh theo
+                      BR0.11."
+                    requirementsEvidence:
+                      ref: openspec/changes/dashboard-sis-report-ui
+                    sourceEvidence:
+                      ref: openspec/changes/dashboard-sis-report-ui
+            full.design.document:
+              designDoc: openspec/changes/dashboard-sis-report-ui/design.md
+            full.design.evidence:
+              contentHash: 000437822af85c09b6d2bd80115b0a373f8cb0d437b9922a354b0cc7c19f698e
+              ref: openspec/changes/dashboard-sis-report-ui/design.md
+            full.design.handoff:
+              handoffContext: openspec/changes/dashboard-sis-report-ui/proposal.md
+              handoffHash: 2e3f792102191f8129abb14e1890976f543e094c0c95c212a1dacb8a4a2174bc
+              proposal: "Thiết kế UI toàn bộ PRD LMS-F003 trên dữ liệu giả (ops-fe), theo
+                design.md của change: phần Org giữ nguyên quyết định và code
+                c3ca17fe7; Training U4/U13/U14 route lồng dưới khoá, bộ ô lọc
+                theo màn, drawer một họ tham số URL, tổng quát hoá
+                MetricGrid/MetricDef/ReportFilterBar/DrillDrawer giữ hành vi
+                Org; xuất Excel bằng exceljs nạp động từ export-data giả, màn
+                chờ BaseModal có Cancel/AbortController; lịch gửi chỉ UI, lưu
+                trong mock; Points là capability organization-activity riêng;
+                form vai thêm khối quyền báo cáo vào AddRole (tách file trước),
+                nhật ký thao tác chỉ superadmin; M11 mock nạp bằng import() động
+                ra khỏi bundle production. Đánh đổi: theo PRD ở các điểm BE chưa
+                hỗ trợ (drill không course_id, chủ đề nhiều-nhiều) và ghi 'Cần
+                BE bổ sung'; mock không qua API thật. Rủi ro: xây trên nhánh
+                chưa merge, DTO BE chưa có, chữ TODO(copy), Design PIC chưa chốt
+                hiển thị. Spec Patch: organization-report 'Liên kết sang
+                Training Report' giữ bộ lọc theo BR8.2 thay vì chỉ ngày và
+                Person; thêm task 27.6 loại người xem khỏi số liệu phạm vi nhánh
+                theo BR0.11."
+              requirementsEvidence:
+                ref: openspec/changes/dashboard-sis-report-ui
+              sourceEvidence:
+                ref: openspec/changes/dashboard-sis-report-ui
+            full.open:
+              event: open-complete
+            full.open.confirm:
+              choice: approved
+              proposal:
+                input:
+                  change: dashboard-sis-report-ui
+                  changeDir: openspec/changes/dashboard-sis-report-ui
+                  workspaceBaseline:
+                    ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+                outputs:
+                  full.open:
+                    event: open-complete
+                  full.open.evidence:
+                    contentHash: a3973958ebcba00ab976148a9930140bd75a23ade4aa7df7631f92b60c4ae486
+                    ref: openspec/changes/dashboard-sis-report-ui
+            full.open.evidence:
+              contentHash: a3973958ebcba00ab976148a9930140bd75a23ade4aa7df7631f92b60c4ae486
+              ref: openspec/changes/dashboard-sis-report-ui
+            full.open.revalidate:
+              contentHash: cd1edc44ecfc112727b008092c4c72230f0222b0172ddb76d4b04fd820abcc81
+        inputHash: b856ce35910590aec58d84e45bf73582f614d3709b9bc2373f1b290f26092717
+        outcome:
+          actionId: dashboard-sis-report-ui:9
+          attempt: 1
+          claimToken: portable-c39df64cabddc1343140536653cfc2c77fea8457600e31ba00655ffb05b5c50e
+          inputHash: b856ce35910590aec58d84e45bf73582f614d3709b9bc2373f1b290f26092717
+          outcomeId: 40546904-ec16-40fa-a0ab-7cc16e58c728
+          output:
+            boundBranch: feat/ui-report-dashboard
+            buildMode: subagent-driven-development
+            directOverride: false
+            isolation: current
+            reviewMode: standard
+            subagentDispatch: confirmed
+            tddMode: direct
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 6643cb1b2f96663237f726925260a20f132faf46b81aec9e200f501085743350
+            outcomeId: 40546904-ec16-40fa-a0ab-7cc16e58c728
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-report-ui
+        status: succeeded
+        stepId: full.build.configure
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-35414d3076062ace179c493e31911e5f895e37ea9f5f174bf64f46acf603b0c4
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-report-ui:11
+        input:
+          input:
+            change: dashboard-sis-report-ui
+            changeDir: openspec/changes/dashboard-sis-report-ui
+            workspaceBaseline:
+              ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+          outputs:
+            full.build.configure:
+              boundBranch: feat/ui-report-dashboard
+              buildMode: subagent-driven-development
+              directOverride: false
+              isolation: current
+              reviewMode: standard
+              subagentDispatch: confirmed
+              tddMode: direct
+            full.build.confirm:
+              choice: approved
+              proposal:
+                input:
+                  change: dashboard-sis-report-ui
+                  changeDir: openspec/changes/dashboard-sis-report-ui
+                  workspaceBaseline:
+                    ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+                outputs:
+                  full.build.configure:
+                    boundBranch: feat/ui-report-dashboard
+                    buildMode: subagent-driven-development
+                    directOverride: false
+                    isolation: current
+                    reviewMode: standard
+                    subagentDispatch: confirmed
+                    tddMode: direct
+            full.design.confirm:
+              choice: approved
+              proposal:
+                input:
+                  change: dashboard-sis-report-ui
+                  changeDir: openspec/changes/dashboard-sis-report-ui
+                  workspaceBaseline:
+                    ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+                outputs:
+                  full.design.handoff:
+                    handoffContext: openspec/changes/dashboard-sis-report-ui/proposal.md
+                    handoffHash: 2e3f792102191f8129abb14e1890976f543e094c0c95c212a1dacb8a4a2174bc
+                    proposal: "Thiết kế UI toàn bộ PRD LMS-F003 trên dữ liệu giả (ops-fe), theo
+                      design.md của change: phần Org giữ nguyên quyết định và
+                      code c3ca17fe7; Training U4/U13/U14 route lồng dưới khoá,
+                      bộ ô lọc theo màn, drawer một họ tham số URL, tổng quát
+                      hoá MetricGrid/MetricDef/ReportFilterBar/DrillDrawer giữ
+                      hành vi Org; xuất Excel bằng exceljs nạp động từ
+                      export-data giả, màn chờ BaseModal có
+                      Cancel/AbortController; lịch gửi chỉ UI, lưu trong mock;
+                      Points là capability organization-activity riêng; form vai
+                      thêm khối quyền báo cáo vào AddRole (tách file trước),
+                      nhật ký thao tác chỉ superadmin; M11 mock nạp bằng
+                      import() động ra khỏi bundle production. Đánh đổi: theo
+                      PRD ở các điểm BE chưa hỗ trợ (drill không course_id, chủ
+                      đề nhiều-nhiều) và ghi 'Cần BE bổ sung'; mock không qua
+                      API thật. Rủi ro: xây trên nhánh chưa merge, DTO BE chưa
+                      có, chữ TODO(copy), Design PIC chưa chốt hiển thị. Spec
+                      Patch: organization-report 'Liên kết sang Training Report'
+                      giữ bộ lọc theo BR8.2 thay vì chỉ ngày và Person; thêm
+                      task 27.6 loại người xem khỏi số liệu phạm vi nhánh theo
+                      BR0.11."
+                    requirementsEvidence:
+                      ref: openspec/changes/dashboard-sis-report-ui
+                    sourceEvidence:
+                      ref: openspec/changes/dashboard-sis-report-ui
+            full.design.document:
+              designDoc: openspec/changes/dashboard-sis-report-ui/design.md
+            full.design.evidence:
+              contentHash: 000437822af85c09b6d2bd80115b0a373f8cb0d437b9922a354b0cc7c19f698e
+              ref: openspec/changes/dashboard-sis-report-ui/design.md
+            full.design.handoff:
+              handoffContext: openspec/changes/dashboard-sis-report-ui/proposal.md
+              handoffHash: 2e3f792102191f8129abb14e1890976f543e094c0c95c212a1dacb8a4a2174bc
+              proposal: "Thiết kế UI toàn bộ PRD LMS-F003 trên dữ liệu giả (ops-fe), theo
+                design.md của change: phần Org giữ nguyên quyết định và code
+                c3ca17fe7; Training U4/U13/U14 route lồng dưới khoá, bộ ô lọc
+                theo màn, drawer một họ tham số URL, tổng quát hoá
+                MetricGrid/MetricDef/ReportFilterBar/DrillDrawer giữ hành vi
+                Org; xuất Excel bằng exceljs nạp động từ export-data giả, màn
+                chờ BaseModal có Cancel/AbortController; lịch gửi chỉ UI, lưu
+                trong mock; Points là capability organization-activity riêng;
+                form vai thêm khối quyền báo cáo vào AddRole (tách file trước),
+                nhật ký thao tác chỉ superadmin; M11 mock nạp bằng import() động
+                ra khỏi bundle production. Đánh đổi: theo PRD ở các điểm BE chưa
+                hỗ trợ (drill không course_id, chủ đề nhiều-nhiều) và ghi 'Cần
+                BE bổ sung'; mock không qua API thật. Rủi ro: xây trên nhánh
+                chưa merge, DTO BE chưa có, chữ TODO(copy), Design PIC chưa chốt
+                hiển thị. Spec Patch: organization-report 'Liên kết sang
+                Training Report' giữ bộ lọc theo BR8.2 thay vì chỉ ngày và
+                Person; thêm task 27.6 loại người xem khỏi số liệu phạm vi nhánh
+                theo BR0.11."
+              requirementsEvidence:
+                ref: openspec/changes/dashboard-sis-report-ui
+              sourceEvidence:
+                ref: openspec/changes/dashboard-sis-report-ui
+            full.open:
+              event: open-complete
+            full.open.confirm:
+              choice: approved
+              proposal:
+                input:
+                  change: dashboard-sis-report-ui
+                  changeDir: openspec/changes/dashboard-sis-report-ui
+                  workspaceBaseline:
+                    ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+                outputs:
+                  full.open:
+                    event: open-complete
+                  full.open.evidence:
+                    contentHash: a3973958ebcba00ab976148a9930140bd75a23ade4aa7df7631f92b60c4ae486
+                    ref: openspec/changes/dashboard-sis-report-ui
+            full.open.evidence:
+              contentHash: a3973958ebcba00ab976148a9930140bd75a23ade4aa7df7631f92b60c4ae486
+              ref: openspec/changes/dashboard-sis-report-ui
+            full.open.revalidate:
+              contentHash: cd1edc44ecfc112727b008092c4c72230f0222b0172ddb76d4b04fd820abcc81
+        inputHash: 75c2a7455bd8f6baba0596b467f0702ef468b683c068180eff31e4095ea36967
+        outcome:
+          actionId: dashboard-sis-report-ui:11
+          attempt: 1
+          claimToken: portable-35414d3076062ace179c493e31911e5f895e37ea9f5f174bf64f46acf603b0c4
+          inputHash: 75c2a7455bd8f6baba0596b467f0702ef468b683c068180eff31e4095ea36967
+          outcomeId: 7ce4650c-0307-4497-a7b3-f350be4ddcf5
+          output:
+            designEvidence:
+              contentHash: 000437822af85c09b6d2bd80115b0a373f8cb0d437b9922a354b0cc7c19f698e
+              ref: openspec/changes/dashboard-sis-report-ui/design.md
+            plan: docs/superpowers/plans/2026-11-27-dashboard-sis-report-ui.md
+            planEvidence:
+              contentHash: 75c2a7455bd8f6baba0596b467f0702ef468b683c068180eff31e4095ea36967
+              ref: docs/superpowers/plans/2026-11-27-dashboard-sis-report-ui.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 18f86aaa42400a1ba82c33155e786387561d4726adfc85618618dba8fb3f2b46
+            outcomeId: 7ce4650c-0307-4497-a7b3-f350be4ddcf5
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-report-ui
+        status: succeeded
+        stepId: full.build.plan
+        type: invoke_skill
+      - attempt: 1
+        id: dashboard-sis-report-ui:13
+        input:
+          input:
+            change: dashboard-sis-report-ui
+            changeDir: openspec/changes/dashboard-sis-report-ui
+            workspaceBaseline:
+              ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+          outputs:
+            full.build.configure:
+              boundBranch: feat/ui-report-dashboard
+              buildMode: subagent-driven-development
+              directOverride: false
+              isolation: current
+              reviewMode: standard
+              subagentDispatch: confirmed
+              tddMode: direct
+            full.build.confirm:
+              choice: approved
+              proposal:
+                input:
+                  change: dashboard-sis-report-ui
+                  changeDir: openspec/changes/dashboard-sis-report-ui
+                  workspaceBaseline:
+                    ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+                outputs:
+                  full.build.configure:
+                    boundBranch: feat/ui-report-dashboard
+                    buildMode: subagent-driven-development
+                    directOverride: false
+                    isolation: current
+                    reviewMode: standard
+                    subagentDispatch: confirmed
+                    tddMode: direct
+            full.build.plan:
+              designEvidence:
+                contentHash: 000437822af85c09b6d2bd80115b0a373f8cb0d437b9922a354b0cc7c19f698e
+                ref: openspec/changes/dashboard-sis-report-ui/design.md
+              plan: docs/superpowers/plans/2026-11-27-dashboard-sis-report-ui.md
+              planEvidence:
+                contentHash: 75c2a7455bd8f6baba0596b467f0702ef468b683c068180eff31e4095ea36967
+                ref: docs/superpowers/plans/2026-11-27-dashboard-sis-report-ui.md
+            full.build.plan.evidence:
+              contentHash: 75c2a7455bd8f6baba0596b467f0702ef468b683c068180eff31e4095ea36967
+              ref: docs/superpowers/plans/2026-11-27-dashboard-sis-report-ui.md
+            full.design.confirm:
+              choice: approved
+              proposal:
+                input:
+                  change: dashboard-sis-report-ui
+                  changeDir: openspec/changes/dashboard-sis-report-ui
+                  workspaceBaseline:
+                    ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+                outputs:
+                  full.design.handoff:
+                    handoffContext: openspec/changes/dashboard-sis-report-ui/proposal.md
+                    handoffHash: 2e3f792102191f8129abb14e1890976f543e094c0c95c212a1dacb8a4a2174bc
+                    proposal: "Thiết kế UI toàn bộ PRD LMS-F003 trên dữ liệu giả (ops-fe), theo
+                      design.md của change: phần Org giữ nguyên quyết định và
+                      code c3ca17fe7; Training U4/U13/U14 route lồng dưới khoá,
+                      bộ ô lọc theo màn, drawer một họ tham số URL, tổng quát
+                      hoá MetricGrid/MetricDef/ReportFilterBar/DrillDrawer giữ
+                      hành vi Org; xuất Excel bằng exceljs nạp động từ
+                      export-data giả, màn chờ BaseModal có
+                      Cancel/AbortController; lịch gửi chỉ UI, lưu trong mock;
+                      Points là capability organization-activity riêng; form vai
+                      thêm khối quyền báo cáo vào AddRole (tách file trước),
+                      nhật ký thao tác chỉ superadmin; M11 mock nạp bằng
+                      import() động ra khỏi bundle production. Đánh đổi: theo
+                      PRD ở các điểm BE chưa hỗ trợ (drill không course_id, chủ
+                      đề nhiều-nhiều) và ghi 'Cần BE bổ sung'; mock không qua
+                      API thật. Rủi ro: xây trên nhánh chưa merge, DTO BE chưa
+                      có, chữ TODO(copy), Design PIC chưa chốt hiển thị. Spec
+                      Patch: organization-report 'Liên kết sang Training Report'
+                      giữ bộ lọc theo BR8.2 thay vì chỉ ngày và Person; thêm
+                      task 27.6 loại người xem khỏi số liệu phạm vi nhánh theo
+                      BR0.11."
+                    requirementsEvidence:
+                      ref: openspec/changes/dashboard-sis-report-ui
+                    sourceEvidence:
+                      ref: openspec/changes/dashboard-sis-report-ui
+            full.design.document:
+              designDoc: openspec/changes/dashboard-sis-report-ui/design.md
+            full.design.evidence:
+              contentHash: 000437822af85c09b6d2bd80115b0a373f8cb0d437b9922a354b0cc7c19f698e
+              ref: openspec/changes/dashboard-sis-report-ui/design.md
+            full.design.handoff:
+              handoffContext: openspec/changes/dashboard-sis-report-ui/proposal.md
+              handoffHash: 2e3f792102191f8129abb14e1890976f543e094c0c95c212a1dacb8a4a2174bc
+              proposal: "Thiết kế UI toàn bộ PRD LMS-F003 trên dữ liệu giả (ops-fe), theo
+                design.md của change: phần Org giữ nguyên quyết định và code
+                c3ca17fe7; Training U4/U13/U14 route lồng dưới khoá, bộ ô lọc
+                theo màn, drawer một họ tham số URL, tổng quát hoá
+                MetricGrid/MetricDef/ReportFilterBar/DrillDrawer giữ hành vi
+                Org; xuất Excel bằng exceljs nạp động từ export-data giả, màn
+                chờ BaseModal có Cancel/AbortController; lịch gửi chỉ UI, lưu
+                trong mock; Points là capability organization-activity riêng;
+                form vai thêm khối quyền báo cáo vào AddRole (tách file trước),
+                nhật ký thao tác chỉ superadmin; M11 mock nạp bằng import() động
+                ra khỏi bundle production. Đánh đổi: theo PRD ở các điểm BE chưa
+                hỗ trợ (drill không course_id, chủ đề nhiều-nhiều) và ghi 'Cần
+                BE bổ sung'; mock không qua API thật. Rủi ro: xây trên nhánh
+                chưa merge, DTO BE chưa có, chữ TODO(copy), Design PIC chưa chốt
+                hiển thị. Spec Patch: organization-report 'Liên kết sang
+                Training Report' giữ bộ lọc theo BR8.2 thay vì chỉ ngày và
+                Person; thêm task 27.6 loại người xem khỏi số liệu phạm vi nhánh
+                theo BR0.11."
+              requirementsEvidence:
+                ref: openspec/changes/dashboard-sis-report-ui
+              sourceEvidence:
+                ref: openspec/changes/dashboard-sis-report-ui
+            full.open:
+              event: open-complete
+            full.open.confirm:
+              choice: approved
+              proposal:
+                input:
+                  change: dashboard-sis-report-ui
+                  changeDir: openspec/changes/dashboard-sis-report-ui
+                  workspaceBaseline:
+                    ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+                outputs:
+                  full.open:
+                    event: open-complete
+                  full.open.evidence:
+                    contentHash: a3973958ebcba00ab976148a9930140bd75a23ade4aa7df7631f92b60c4ae486
+                    ref: openspec/changes/dashboard-sis-report-ui
+            full.open.evidence:
+              contentHash: a3973958ebcba00ab976148a9930140bd75a23ade4aa7df7631f92b60c4ae486
+              ref: openspec/changes/dashboard-sis-report-ui
+            full.open.revalidate:
+              contentHash: cd1edc44ecfc112727b008092c4c72230f0222b0172ddb76d4b04fd820abcc81
+        inputHash: 334df8b588abc95f57bf16af8a53ae3c10248f736276b0a13567629d07b2628b
+        protocolVersion: 1
+        reason: 命令 revise-plan 已取代待执行 Action
+        receipts: []
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-report-ui
+        status: cancelled
+        stepId: full.build.execute
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-7dc926338cef4fbb87d1d096359336de8d9b279d91d156892d869838d51541e3
+        executionOrigin:
+          workflow:
+            hash: 08a37da55de2d83a334a9188a4996434122fbe4f2a8102316db53ace476f73d1
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-report-ui:14
+        input:
+          activation:
+            expectedRevision: 19
+            fromPhase: build
+          input:
+            change: dashboard-sis-report-ui
+            changeDir: openspec/changes/dashboard-sis-report-ui
+            workspaceBaseline:
+              ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+          outputs: {}
+        inputHash: 7f6ae60d539079f088cd1a9a82424d576eac6c5a5d4ccd0cb7fc690e89599d54
+        outcome:
+          actionId: dashboard-sis-report-ui:14
+          attempt: 1
+          claimToken: portable-7dc926338cef4fbb87d1d096359336de8d9b279d91d156892d869838d51541e3
+          inputHash: 7f6ae60d539079f088cd1a9a82424d576eac6c5a5d4ccd0cb7fc690e89599d54
+          outcomeId: 792dbccf-2c69-4de2-bebc-70b46aa6b71f
+          output:
+            designEvidence:
+              contentHash: 000437822af85c09b6d2bd80115b0a373f8cb0d437b9922a354b0cc7c19f698e
+              ref: openspec/changes/dashboard-sis-report-ui/design.md
+            plan: docs/superpowers/plans/2026-11-27-dashboard-sis-report-ui.md
+            planEvidence:
+              contentHash: 7f6ae60d539079f088cd1a9a82424d576eac6c5a5d4ccd0cb7fc690e89599d54
+              ref: docs/superpowers/plans/2026-11-27-dashboard-sis-report-ui.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 42d01adeb44a2d39526979f487ad27f8a822e9cd01722d9ff5f143b5501684ed
+            outcomeId: 792dbccf-2c69-4de2-bebc-70b46aa6b71f
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-report-ui
+        status: succeeded
+        stepId: full.build.plan
+        type: invoke_skill
+      - attempt: 1
+        id: dashboard-sis-report-ui:16
+        input:
+          input:
+            change: dashboard-sis-report-ui
+            changeDir: openspec/changes/dashboard-sis-report-ui
+            workspaceBaseline:
+              ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+          outputs:
+            full.build.plan:
+              designEvidence:
+                contentHash: 000437822af85c09b6d2bd80115b0a373f8cb0d437b9922a354b0cc7c19f698e
+                ref: openspec/changes/dashboard-sis-report-ui/design.md
+              plan: docs/superpowers/plans/2026-11-27-dashboard-sis-report-ui.md
+              planEvidence:
+                contentHash: 7f6ae60d539079f088cd1a9a82424d576eac6c5a5d4ccd0cb7fc690e89599d54
+                ref: docs/superpowers/plans/2026-11-27-dashboard-sis-report-ui.md
+            full.build.plan.evidence:
+              contentHash: 7f6ae60d539079f088cd1a9a82424d576eac6c5a5d4ccd0cb7fc690e89599d54
+              ref: docs/superpowers/plans/2026-11-27-dashboard-sis-report-ui.md
+        inputHash: eba0c7c9c99aa57116a964e06285950128353255402d99b52555a14506dfa081
+        protocolVersion: 1
+        receipts: []
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-report-ui
+        status: pending
+        stepId: full.build.execute
+        type: invoke_skill
+    commands:
+      - id: 6d8c020d37be24494d25d3e8a15b62ae2c60ef33b2cb847729e5ce75998ecd03
+        name: revise-plan
+        inputHash: ed99e8b6701dcdfa2c40efa491ca6d0bbfa20eb28942fae559abfefdd83169a1
+        actionId: dashboard-sis-report-ui:14
+    actionContexts:
+      dashboard-sis-report-ui:1:
+        results: {}
+        sequence: 1
+      dashboard-sis-report-ui:11:
+        results:
+          full.build.configure:
+            sequence: 9
+            value:
+              boundBranch: feat/ui-report-dashboard
+              buildMode: subagent-driven-development
+              directOverride: false
+              isolation: current
+              reviewMode: standard
+              subagentDispatch: confirmed
+              tddMode: direct
+          full.build.confirm:
+            sequence: 10
+            value:
+              choice: approved
+              proposal:
+                input:
+                  change: dashboard-sis-report-ui
+                  changeDir: openspec/changes/dashboard-sis-report-ui
+                  workspaceBaseline:
+                    ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+                outputs:
+                  full.build.configure:
+                    boundBranch: feat/ui-report-dashboard
+                    buildMode: subagent-driven-development
+                    directOverride: false
+                    isolation: current
+                    reviewMode: standard
+                    subagentDispatch: confirmed
+                    tddMode: direct
+          full.design.confirm:
+            sequence: 6
+            value:
+              choice: approved
+              proposal:
+                input:
+                  change: dashboard-sis-report-ui
+                  changeDir: openspec/changes/dashboard-sis-report-ui
+                  workspaceBaseline:
+                    ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+                outputs:
+                  full.design.handoff:
+                    handoffContext: openspec/changes/dashboard-sis-report-ui/proposal.md
+                    handoffHash: 2e3f792102191f8129abb14e1890976f543e094c0c95c212a1dacb8a4a2174bc
+                    proposal: "Thiết kế UI toàn bộ PRD LMS-F003 trên dữ liệu giả (ops-fe), theo
+                      design.md của change: phần Org giữ nguyên quyết định và
+                      code c3ca17fe7; Training U4/U13/U14 route lồng dưới khoá,
+                      bộ ô lọc theo màn, drawer một họ tham số URL, tổng quát
+                      hoá MetricGrid/MetricDef/ReportFilterBar/DrillDrawer giữ
+                      hành vi Org; xuất Excel bằng exceljs nạp động từ
+                      export-data giả, màn chờ BaseModal có
+                      Cancel/AbortController; lịch gửi chỉ UI, lưu trong mock;
+                      Points là capability organization-activity riêng; form vai
+                      thêm khối quyền báo cáo vào AddRole (tách file trước),
+                      nhật ký thao tác chỉ superadmin; M11 mock nạp bằng
+                      import() động ra khỏi bundle production. Đánh đổi: theo
+                      PRD ở các điểm BE chưa hỗ trợ (drill không course_id, chủ
+                      đề nhiều-nhiều) và ghi 'Cần BE bổ sung'; mock không qua
+                      API thật. Rủi ro: xây trên nhánh chưa merge, DTO BE chưa
+                      có, chữ TODO(copy), Design PIC chưa chốt hiển thị. Spec
+                      Patch: organization-report 'Liên kết sang Training Report'
+                      giữ bộ lọc theo BR8.2 thay vì chỉ ngày và Person; thêm
+                      task 27.6 loại người xem khỏi số liệu phạm vi nhánh theo
+                      BR0.11."
+                    requirementsEvidence:
+                      ref: openspec/changes/dashboard-sis-report-ui
+                    sourceEvidence:
+                      ref: openspec/changes/dashboard-sis-report-ui
+          full.design.document:
+            sequence: 7
+            value:
+              designDoc: openspec/changes/dashboard-sis-report-ui/design.md
+          full.design.evidence:
+            sequence: 8
+            value:
+              contentHash: 000437822af85c09b6d2bd80115b0a373f8cb0d437b9922a354b0cc7c19f698e
+              ref: openspec/changes/dashboard-sis-report-ui/design.md
+          full.design.handoff:
+            sequence: 5
+            value:
+              handoffContext: openspec/changes/dashboard-sis-report-ui/proposal.md
+              handoffHash: 2e3f792102191f8129abb14e1890976f543e094c0c95c212a1dacb8a4a2174bc
+              proposal: "Thiết kế UI toàn bộ PRD LMS-F003 trên dữ liệu giả (ops-fe), theo
+                design.md của change: phần Org giữ nguyên quyết định và code
+                c3ca17fe7; Training U4/U13/U14 route lồng dưới khoá, bộ ô lọc
+                theo màn, drawer một họ tham số URL, tổng quát hoá
+                MetricGrid/MetricDef/ReportFilterBar/DrillDrawer giữ hành vi
+                Org; xuất Excel bằng exceljs nạp động từ export-data giả, màn
+                chờ BaseModal có Cancel/AbortController; lịch gửi chỉ UI, lưu
+                trong mock; Points là capability organization-activity riêng;
+                form vai thêm khối quyền báo cáo vào AddRole (tách file trước),
+                nhật ký thao tác chỉ superadmin; M11 mock nạp bằng import() động
+                ra khỏi bundle production. Đánh đổi: theo PRD ở các điểm BE chưa
+                hỗ trợ (drill không course_id, chủ đề nhiều-nhiều) và ghi 'Cần
+                BE bổ sung'; mock không qua API thật. Rủi ro: xây trên nhánh
+                chưa merge, DTO BE chưa có, chữ TODO(copy), Design PIC chưa chốt
+                hiển thị. Spec Patch: organization-report 'Liên kết sang
+                Training Report' giữ bộ lọc theo BR8.2 thay vì chỉ ngày và
+                Person; thêm task 27.6 loại người xem khỏi số liệu phạm vi nhánh
+                theo BR0.11."
+              requirementsEvidence:
+                ref: openspec/changes/dashboard-sis-report-ui
+              sourceEvidence:
+                ref: openspec/changes/dashboard-sis-report-ui
+          full.open:
+            sequence: 1
+            value:
+              event: open-complete
+          full.open.confirm:
+            sequence: 3
+            value:
+              choice: approved
+              proposal:
+                input:
+                  change: dashboard-sis-report-ui
+                  changeDir: openspec/changes/dashboard-sis-report-ui
+                  workspaceBaseline:
+                    ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+                outputs:
+                  full.open:
+                    event: open-complete
+                  full.open.evidence:
+                    contentHash: a3973958ebcba00ab976148a9930140bd75a23ade4aa7df7631f92b60c4ae486
+                    ref: openspec/changes/dashboard-sis-report-ui
+          full.open.evidence:
+            sequence: 2
+            value:
+              contentHash: a3973958ebcba00ab976148a9930140bd75a23ade4aa7df7631f92b60c4ae486
+              ref: openspec/changes/dashboard-sis-report-ui
+          full.open.revalidate:
+            sequence: 4
+            value:
+              contentHash: cd1edc44ecfc112727b008092c4c72230f0222b0172ddb76d4b04fd820abcc81
+        sequence: 11
+      dashboard-sis-report-ui:13:
+        results:
+          full.build.configure:
+            sequence: 9
+            value:
+              boundBranch: feat/ui-report-dashboard
+              buildMode: subagent-driven-development
+              directOverride: false
+              isolation: current
+              reviewMode: standard
+              subagentDispatch: confirmed
+              tddMode: direct
+          full.build.confirm:
+            sequence: 10
+            value:
+              choice: approved
+              proposal:
+                input:
+                  change: dashboard-sis-report-ui
+                  changeDir: openspec/changes/dashboard-sis-report-ui
+                  workspaceBaseline:
+                    ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+                outputs:
+                  full.build.configure:
+                    boundBranch: feat/ui-report-dashboard
+                    buildMode: subagent-driven-development
+                    directOverride: false
+                    isolation: current
+                    reviewMode: standard
+                    subagentDispatch: confirmed
+                    tddMode: direct
+          full.build.plan:
+            sequence: 11
+            value:
+              designEvidence:
+                contentHash: 000437822af85c09b6d2bd80115b0a373f8cb0d437b9922a354b0cc7c19f698e
+                ref: openspec/changes/dashboard-sis-report-ui/design.md
+              plan: docs/superpowers/plans/2026-11-27-dashboard-sis-report-ui.md
+              planEvidence:
+                contentHash: 75c2a7455bd8f6baba0596b467f0702ef468b683c068180eff31e4095ea36967
+                ref: docs/superpowers/plans/2026-11-27-dashboard-sis-report-ui.md
+          full.build.plan.evidence:
+            sequence: 12
+            value:
+              contentHash: 75c2a7455bd8f6baba0596b467f0702ef468b683c068180eff31e4095ea36967
+              ref: docs/superpowers/plans/2026-11-27-dashboard-sis-report-ui.md
+          full.design.confirm:
+            sequence: 6
+            value:
+              choice: approved
+              proposal:
+                input:
+                  change: dashboard-sis-report-ui
+                  changeDir: openspec/changes/dashboard-sis-report-ui
+                  workspaceBaseline:
+                    ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+                outputs:
+                  full.design.handoff:
+                    handoffContext: openspec/changes/dashboard-sis-report-ui/proposal.md
+                    handoffHash: 2e3f792102191f8129abb14e1890976f543e094c0c95c212a1dacb8a4a2174bc
+                    proposal: "Thiết kế UI toàn bộ PRD LMS-F003 trên dữ liệu giả (ops-fe), theo
+                      design.md của change: phần Org giữ nguyên quyết định và
+                      code c3ca17fe7; Training U4/U13/U14 route lồng dưới khoá,
+                      bộ ô lọc theo màn, drawer một họ tham số URL, tổng quát
+                      hoá MetricGrid/MetricDef/ReportFilterBar/DrillDrawer giữ
+                      hành vi Org; xuất Excel bằng exceljs nạp động từ
+                      export-data giả, màn chờ BaseModal có
+                      Cancel/AbortController; lịch gửi chỉ UI, lưu trong mock;
+                      Points là capability organization-activity riêng; form vai
+                      thêm khối quyền báo cáo vào AddRole (tách file trước),
+                      nhật ký thao tác chỉ superadmin; M11 mock nạp bằng
+                      import() động ra khỏi bundle production. Đánh đổi: theo
+                      PRD ở các điểm BE chưa hỗ trợ (drill không course_id, chủ
+                      đề nhiều-nhiều) và ghi 'Cần BE bổ sung'; mock không qua
+                      API thật. Rủi ro: xây trên nhánh chưa merge, DTO BE chưa
+                      có, chữ TODO(copy), Design PIC chưa chốt hiển thị. Spec
+                      Patch: organization-report 'Liên kết sang Training Report'
+                      giữ bộ lọc theo BR8.2 thay vì chỉ ngày và Person; thêm
+                      task 27.6 loại người xem khỏi số liệu phạm vi nhánh theo
+                      BR0.11."
+                    requirementsEvidence:
+                      ref: openspec/changes/dashboard-sis-report-ui
+                    sourceEvidence:
+                      ref: openspec/changes/dashboard-sis-report-ui
+          full.design.document:
+            sequence: 7
+            value:
+              designDoc: openspec/changes/dashboard-sis-report-ui/design.md
+          full.design.evidence:
+            sequence: 8
+            value:
+              contentHash: 000437822af85c09b6d2bd80115b0a373f8cb0d437b9922a354b0cc7c19f698e
+              ref: openspec/changes/dashboard-sis-report-ui/design.md
+          full.design.handoff:
+            sequence: 5
+            value:
+              handoffContext: openspec/changes/dashboard-sis-report-ui/proposal.md
+              handoffHash: 2e3f792102191f8129abb14e1890976f543e094c0c95c212a1dacb8a4a2174bc
+              proposal: "Thiết kế UI toàn bộ PRD LMS-F003 trên dữ liệu giả (ops-fe), theo
+                design.md của change: phần Org giữ nguyên quyết định và code
+                c3ca17fe7; Training U4/U13/U14 route lồng dưới khoá, bộ ô lọc
+                theo màn, drawer một họ tham số URL, tổng quát hoá
+                MetricGrid/MetricDef/ReportFilterBar/DrillDrawer giữ hành vi
+                Org; xuất Excel bằng exceljs nạp động từ export-data giả, màn
+                chờ BaseModal có Cancel/AbortController; lịch gửi chỉ UI, lưu
+                trong mock; Points là capability organization-activity riêng;
+                form vai thêm khối quyền báo cáo vào AddRole (tách file trước),
+                nhật ký thao tác chỉ superadmin; M11 mock nạp bằng import() động
+                ra khỏi bundle production. Đánh đổi: theo PRD ở các điểm BE chưa
+                hỗ trợ (drill không course_id, chủ đề nhiều-nhiều) và ghi 'Cần
+                BE bổ sung'; mock không qua API thật. Rủi ro: xây trên nhánh
+                chưa merge, DTO BE chưa có, chữ TODO(copy), Design PIC chưa chốt
+                hiển thị. Spec Patch: organization-report 'Liên kết sang
+                Training Report' giữ bộ lọc theo BR8.2 thay vì chỉ ngày và
+                Person; thêm task 27.6 loại người xem khỏi số liệu phạm vi nhánh
+                theo BR0.11."
+              requirementsEvidence:
+                ref: openspec/changes/dashboard-sis-report-ui
+              sourceEvidence:
+                ref: openspec/changes/dashboard-sis-report-ui
+          full.open:
+            sequence: 1
+            value:
+              event: open-complete
+          full.open.confirm:
+            sequence: 3
+            value:
+              choice: approved
+              proposal:
+                input:
+                  change: dashboard-sis-report-ui
+                  changeDir: openspec/changes/dashboard-sis-report-ui
+                  workspaceBaseline:
+                    ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+                outputs:
+                  full.open:
+                    event: open-complete
+                  full.open.evidence:
+                    contentHash: a3973958ebcba00ab976148a9930140bd75a23ade4aa7df7631f92b60c4ae486
+                    ref: openspec/changes/dashboard-sis-report-ui
+          full.open.evidence:
+            sequence: 2
+            value:
+              contentHash: a3973958ebcba00ab976148a9930140bd75a23ade4aa7df7631f92b60c4ae486
+              ref: openspec/changes/dashboard-sis-report-ui
+          full.open.revalidate:
+            sequence: 4
+            value:
+              contentHash: cd1edc44ecfc112727b008092c4c72230f0222b0172ddb76d4b04fd820abcc81
+        sequence: 13
+      dashboard-sis-report-ui:14:
+        results: {}
+        sequence: 14
+      dashboard-sis-report-ui:16:
+        results:
+          full.build.plan:
+            sequence: 14
+            value:
+              designEvidence:
+                contentHash: 000437822af85c09b6d2bd80115b0a373f8cb0d437b9922a354b0cc7c19f698e
+                ref: openspec/changes/dashboard-sis-report-ui/design.md
+              plan: docs/superpowers/plans/2026-11-27-dashboard-sis-report-ui.md
+              planEvidence:
+                contentHash: 7f6ae60d539079f088cd1a9a82424d576eac6c5a5d4ccd0cb7fc690e89599d54
+                ref: docs/superpowers/plans/2026-11-27-dashboard-sis-report-ui.md
+          full.build.plan.evidence:
+            sequence: 15
+            value:
+              contentHash: 7f6ae60d539079f088cd1a9a82424d576eac6c5a5d4ccd0cb7fc690e89599d54
+              ref: docs/superpowers/plans/2026-11-27-dashboard-sis-report-ui.md
+        sequence: 16
+      dashboard-sis-report-ui:4:
+        results:
+          full.open:
+            sequence: 1
+            value:
+              event: open-complete
+          full.open.confirm:
+            sequence: 3
+            value:
+              choice: approved
+              proposal:
+                input:
+                  change: dashboard-sis-report-ui
+                  changeDir: openspec/changes/dashboard-sis-report-ui
+                  workspaceBaseline:
+                    ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+                outputs:
+                  full.open:
+                    event: open-complete
+                  full.open.evidence:
+                    contentHash: a3973958ebcba00ab976148a9930140bd75a23ade4aa7df7631f92b60c4ae486
+                    ref: openspec/changes/dashboard-sis-report-ui
+          full.open.evidence:
+            sequence: 2
+            value:
+              contentHash: a3973958ebcba00ab976148a9930140bd75a23ade4aa7df7631f92b60c4ae486
+              ref: openspec/changes/dashboard-sis-report-ui
+        sequence: 4
+      dashboard-sis-report-ui:5:
+        results:
+          full.open:
+            sequence: 1
+            value:
+              event: open-complete
+          full.open.confirm:
+            sequence: 3
+            value:
+              choice: approved
+              proposal:
+                input:
+                  change: dashboard-sis-report-ui
+                  changeDir: openspec/changes/dashboard-sis-report-ui
+                  workspaceBaseline:
+                    ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+                outputs:
+                  full.open:
+                    event: open-complete
+                  full.open.evidence:
+                    contentHash: a3973958ebcba00ab976148a9930140bd75a23ade4aa7df7631f92b60c4ae486
+                    ref: openspec/changes/dashboard-sis-report-ui
+          full.open.evidence:
+            sequence: 2
+            value:
+              contentHash: a3973958ebcba00ab976148a9930140bd75a23ade4aa7df7631f92b60c4ae486
+              ref: openspec/changes/dashboard-sis-report-ui
+          full.open.revalidate:
+            sequence: 4
+            value:
+              contentHash: cd1edc44ecfc112727b008092c4c72230f0222b0172ddb76d4b04fd820abcc81
+        sequence: 5
+      dashboard-sis-report-ui:7:
+        results:
+          full.design.confirm:
+            sequence: 6
+            value:
+              choice: approved
+              proposal:
+                input:
+                  change: dashboard-sis-report-ui
+                  changeDir: openspec/changes/dashboard-sis-report-ui
+                  workspaceBaseline:
+                    ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+                outputs:
+                  full.design.handoff:
+                    handoffContext: openspec/changes/dashboard-sis-report-ui/proposal.md
+                    handoffHash: 2e3f792102191f8129abb14e1890976f543e094c0c95c212a1dacb8a4a2174bc
+                    proposal: "Thiết kế UI toàn bộ PRD LMS-F003 trên dữ liệu giả (ops-fe), theo
+                      design.md của change: phần Org giữ nguyên quyết định và
+                      code c3ca17fe7; Training U4/U13/U14 route lồng dưới khoá,
+                      bộ ô lọc theo màn, drawer một họ tham số URL, tổng quát
+                      hoá MetricGrid/MetricDef/ReportFilterBar/DrillDrawer giữ
+                      hành vi Org; xuất Excel bằng exceljs nạp động từ
+                      export-data giả, màn chờ BaseModal có
+                      Cancel/AbortController; lịch gửi chỉ UI, lưu trong mock;
+                      Points là capability organization-activity riêng; form vai
+                      thêm khối quyền báo cáo vào AddRole (tách file trước),
+                      nhật ký thao tác chỉ superadmin; M11 mock nạp bằng
+                      import() động ra khỏi bundle production. Đánh đổi: theo
+                      PRD ở các điểm BE chưa hỗ trợ (drill không course_id, chủ
+                      đề nhiều-nhiều) và ghi 'Cần BE bổ sung'; mock không qua
+                      API thật. Rủi ro: xây trên nhánh chưa merge, DTO BE chưa
+                      có, chữ TODO(copy), Design PIC chưa chốt hiển thị. Spec
+                      Patch: organization-report 'Liên kết sang Training Report'
+                      giữ bộ lọc theo BR8.2 thay vì chỉ ngày và Person; thêm
+                      task 27.6 loại người xem khỏi số liệu phạm vi nhánh theo
+                      BR0.11."
+                    requirementsEvidence:
+                      ref: openspec/changes/dashboard-sis-report-ui
+                    sourceEvidence:
+                      ref: openspec/changes/dashboard-sis-report-ui
+          full.design.handoff:
+            sequence: 5
+            value:
+              handoffContext: openspec/changes/dashboard-sis-report-ui/proposal.md
+              handoffHash: 2e3f792102191f8129abb14e1890976f543e094c0c95c212a1dacb8a4a2174bc
+              proposal: "Thiết kế UI toàn bộ PRD LMS-F003 trên dữ liệu giả (ops-fe), theo
+                design.md của change: phần Org giữ nguyên quyết định và code
+                c3ca17fe7; Training U4/U13/U14 route lồng dưới khoá, bộ ô lọc
+                theo màn, drawer một họ tham số URL, tổng quát hoá
+                MetricGrid/MetricDef/ReportFilterBar/DrillDrawer giữ hành vi
+                Org; xuất Excel bằng exceljs nạp động từ export-data giả, màn
+                chờ BaseModal có Cancel/AbortController; lịch gửi chỉ UI, lưu
+                trong mock; Points là capability organization-activity riêng;
+                form vai thêm khối quyền báo cáo vào AddRole (tách file trước),
+                nhật ký thao tác chỉ superadmin; M11 mock nạp bằng import() động
+                ra khỏi bundle production. Đánh đổi: theo PRD ở các điểm BE chưa
+                hỗ trợ (drill không course_id, chủ đề nhiều-nhiều) và ghi 'Cần
+                BE bổ sung'; mock không qua API thật. Rủi ro: xây trên nhánh
+                chưa merge, DTO BE chưa có, chữ TODO(copy), Design PIC chưa chốt
+                hiển thị. Spec Patch: organization-report 'Liên kết sang
+                Training Report' giữ bộ lọc theo BR8.2 thay vì chỉ ngày và
+                Person; thêm task 27.6 loại người xem khỏi số liệu phạm vi nhánh
+                theo BR0.11."
+              requirementsEvidence:
+                ref: openspec/changes/dashboard-sis-report-ui
+              sourceEvidence:
+                ref: openspec/changes/dashboard-sis-report-ui
+          full.open:
+            sequence: 1
+            value:
+              event: open-complete
+          full.open.confirm:
+            sequence: 3
+            value:
+              choice: approved
+              proposal:
+                input:
+                  change: dashboard-sis-report-ui
+                  changeDir: openspec/changes/dashboard-sis-report-ui
+                  workspaceBaseline:
+                    ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+                outputs:
+                  full.open:
+                    event: open-complete
+                  full.open.evidence:
+                    contentHash: a3973958ebcba00ab976148a9930140bd75a23ade4aa7df7631f92b60c4ae486
+                    ref: openspec/changes/dashboard-sis-report-ui
+          full.open.evidence:
+            sequence: 2
+            value:
+              contentHash: a3973958ebcba00ab976148a9930140bd75a23ade4aa7df7631f92b60c4ae486
+              ref: openspec/changes/dashboard-sis-report-ui
+          full.open.revalidate:
+            sequence: 4
+            value:
+              contentHash: cd1edc44ecfc112727b008092c4c72230f0222b0172ddb76d4b04fd820abcc81
+        sequence: 7
+      dashboard-sis-report-ui:9:
+        results:
+          full.design.confirm:
+            sequence: 6
+            value:
+              choice: approved
+              proposal:
+                input:
+                  change: dashboard-sis-report-ui
+                  changeDir: openspec/changes/dashboard-sis-report-ui
+                  workspaceBaseline:
+                    ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+                outputs:
+                  full.design.handoff:
+                    handoffContext: openspec/changes/dashboard-sis-report-ui/proposal.md
+                    handoffHash: 2e3f792102191f8129abb14e1890976f543e094c0c95c212a1dacb8a4a2174bc
+                    proposal: "Thiết kế UI toàn bộ PRD LMS-F003 trên dữ liệu giả (ops-fe), theo
+                      design.md của change: phần Org giữ nguyên quyết định và
+                      code c3ca17fe7; Training U4/U13/U14 route lồng dưới khoá,
+                      bộ ô lọc theo màn, drawer một họ tham số URL, tổng quát
+                      hoá MetricGrid/MetricDef/ReportFilterBar/DrillDrawer giữ
+                      hành vi Org; xuất Excel bằng exceljs nạp động từ
+                      export-data giả, màn chờ BaseModal có
+                      Cancel/AbortController; lịch gửi chỉ UI, lưu trong mock;
+                      Points là capability organization-activity riêng; form vai
+                      thêm khối quyền báo cáo vào AddRole (tách file trước),
+                      nhật ký thao tác chỉ superadmin; M11 mock nạp bằng
+                      import() động ra khỏi bundle production. Đánh đổi: theo
+                      PRD ở các điểm BE chưa hỗ trợ (drill không course_id, chủ
+                      đề nhiều-nhiều) và ghi 'Cần BE bổ sung'; mock không qua
+                      API thật. Rủi ro: xây trên nhánh chưa merge, DTO BE chưa
+                      có, chữ TODO(copy), Design PIC chưa chốt hiển thị. Spec
+                      Patch: organization-report 'Liên kết sang Training Report'
+                      giữ bộ lọc theo BR8.2 thay vì chỉ ngày và Person; thêm
+                      task 27.6 loại người xem khỏi số liệu phạm vi nhánh theo
+                      BR0.11."
+                    requirementsEvidence:
+                      ref: openspec/changes/dashboard-sis-report-ui
+                    sourceEvidence:
+                      ref: openspec/changes/dashboard-sis-report-ui
+          full.design.document:
+            sequence: 7
+            value:
+              designDoc: openspec/changes/dashboard-sis-report-ui/design.md
+          full.design.evidence:
+            sequence: 8
+            value:
+              contentHash: 000437822af85c09b6d2bd80115b0a373f8cb0d437b9922a354b0cc7c19f698e
+              ref: openspec/changes/dashboard-sis-report-ui/design.md
+          full.design.handoff:
+            sequence: 5
+            value:
+              handoffContext: openspec/changes/dashboard-sis-report-ui/proposal.md
+              handoffHash: 2e3f792102191f8129abb14e1890976f543e094c0c95c212a1dacb8a4a2174bc
+              proposal: "Thiết kế UI toàn bộ PRD LMS-F003 trên dữ liệu giả (ops-fe), theo
+                design.md của change: phần Org giữ nguyên quyết định và code
+                c3ca17fe7; Training U4/U13/U14 route lồng dưới khoá, bộ ô lọc
+                theo màn, drawer một họ tham số URL, tổng quát hoá
+                MetricGrid/MetricDef/ReportFilterBar/DrillDrawer giữ hành vi
+                Org; xuất Excel bằng exceljs nạp động từ export-data giả, màn
+                chờ BaseModal có Cancel/AbortController; lịch gửi chỉ UI, lưu
+                trong mock; Points là capability organization-activity riêng;
+                form vai thêm khối quyền báo cáo vào AddRole (tách file trước),
+                nhật ký thao tác chỉ superadmin; M11 mock nạp bằng import() động
+                ra khỏi bundle production. Đánh đổi: theo PRD ở các điểm BE chưa
+                hỗ trợ (drill không course_id, chủ đề nhiều-nhiều) và ghi 'Cần
+                BE bổ sung'; mock không qua API thật. Rủi ro: xây trên nhánh
+                chưa merge, DTO BE chưa có, chữ TODO(copy), Design PIC chưa chốt
+                hiển thị. Spec Patch: organization-report 'Liên kết sang
+                Training Report' giữ bộ lọc theo BR8.2 thay vì chỉ ngày và
+                Person; thêm task 27.6 loại người xem khỏi số liệu phạm vi nhánh
+                theo BR0.11."
+              requirementsEvidence:
+                ref: openspec/changes/dashboard-sis-report-ui
+              sourceEvidence:
+                ref: openspec/changes/dashboard-sis-report-ui
+          full.open:
+            sequence: 1
+            value:
+              event: open-complete
+          full.open.confirm:
+            sequence: 3
+            value:
+              choice: approved
+              proposal:
+                input:
+                  change: dashboard-sis-report-ui
+                  changeDir: openspec/changes/dashboard-sis-report-ui
+                  workspaceBaseline:
+                    ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+                outputs:
+                  full.open:
+                    event: open-complete
+                  full.open.evidence:
+                    contentHash: a3973958ebcba00ab976148a9930140bd75a23ade4aa7df7631f92b60c4ae486
+                    ref: openspec/changes/dashboard-sis-report-ui
+          full.open.evidence:
+            sequence: 2
+            value:
+              contentHash: a3973958ebcba00ab976148a9930140bd75a23ade4aa7df7631f92b60c4ae486
+              ref: openspec/changes/dashboard-sis-report-ui
+          full.open.revalidate:
+            sequence: 4
+            value:
+              contentHash: cd1edc44ecfc112727b008092c4c72230f0222b0172ddb76d4b04fd820abcc81
+        sequence: 9
+    waits:
+      - id: dashboard-sis-report-ui:3
+        stepId: full.open.confirm
+        sequence: 3
+        status: resolved
+        proposal:
+          input:
+            change: dashboard-sis-report-ui
+            changeDir: openspec/changes/dashboard-sis-report-ui
+            workspaceBaseline:
+              ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+          outputs:
+            full.open:
+              event: open-complete
+            full.open.evidence:
+              contentHash: a3973958ebcba00ab976148a9930140bd75a23ade4aa7df7631f92b60c4ae486
+              ref: openspec/changes/dashboard-sis-report-ui
+        proposalHash: d4ff47b8b71be8abf5bfed54436c5cd78eb373f9608ac5f89ea826140ccb3459
+        choices:
+          - approved
+          - rejected
+        results:
+          full.open:
+            sequence: 1
+            value:
+              event: open-complete
+          full.open.evidence:
+            sequence: 2
+            value:
+              contentHash: a3973958ebcba00ab976148a9930140bd75a23ade4aa7df7631f92b60c4ae486
+              ref: openspec/changes/dashboard-sis-report-ui
+        decision:
+          id: classic-open-a3973958ebcba00ab976148a9930140bd75a23ade4aa7df7631f92b60c4ae486
+          choice: approved
+          proposalHash: d4ff47b8b71be8abf5bfed54436c5cd78eb373f9608ac5f89ea826140ccb3459
+      - id: dashboard-sis-report-ui:6
+        stepId: full.design.confirm
+        sequence: 6
+        status: resolved
+        proposal:
+          input:
+            change: dashboard-sis-report-ui
+            changeDir: openspec/changes/dashboard-sis-report-ui
+            workspaceBaseline:
+              ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+          outputs:
+            full.design.handoff:
+              handoffContext: openspec/changes/dashboard-sis-report-ui/proposal.md
+              handoffHash: 2e3f792102191f8129abb14e1890976f543e094c0c95c212a1dacb8a4a2174bc
+              proposal: "Thiết kế UI toàn bộ PRD LMS-F003 trên dữ liệu giả (ops-fe), theo
+                design.md của change: phần Org giữ nguyên quyết định và code
+                c3ca17fe7; Training U4/U13/U14 route lồng dưới khoá, bộ ô lọc
+                theo màn, drawer một họ tham số URL, tổng quát hoá
+                MetricGrid/MetricDef/ReportFilterBar/DrillDrawer giữ hành vi
+                Org; xuất Excel bằng exceljs nạp động từ export-data giả, màn
+                chờ BaseModal có Cancel/AbortController; lịch gửi chỉ UI, lưu
+                trong mock; Points là capability organization-activity riêng;
+                form vai thêm khối quyền báo cáo vào AddRole (tách file trước),
+                nhật ký thao tác chỉ superadmin; M11 mock nạp bằng import() động
+                ra khỏi bundle production. Đánh đổi: theo PRD ở các điểm BE chưa
+                hỗ trợ (drill không course_id, chủ đề nhiều-nhiều) và ghi 'Cần
+                BE bổ sung'; mock không qua API thật. Rủi ro: xây trên nhánh
+                chưa merge, DTO BE chưa có, chữ TODO(copy), Design PIC chưa chốt
+                hiển thị. Spec Patch: organization-report 'Liên kết sang
+                Training Report' giữ bộ lọc theo BR8.2 thay vì chỉ ngày và
+                Person; thêm task 27.6 loại người xem khỏi số liệu phạm vi nhánh
+                theo BR0.11."
+              requirementsEvidence:
+                ref: openspec/changes/dashboard-sis-report-ui
+              sourceEvidence:
+                ref: openspec/changes/dashboard-sis-report-ui
+        proposalHash: f25fe8f4f2b4d2c9ebf956398e4817e7e624d14857dda6318e1436612950b636
+        choices:
+          - approved
+          - rejected
+        results:
+          full.design.handoff:
+            sequence: 5
+            value:
+              handoffContext: openspec/changes/dashboard-sis-report-ui/proposal.md
+              handoffHash: 2e3f792102191f8129abb14e1890976f543e094c0c95c212a1dacb8a4a2174bc
+              proposal: "Thiết kế UI toàn bộ PRD LMS-F003 trên dữ liệu giả (ops-fe), theo
+                design.md của change: phần Org giữ nguyên quyết định và code
+                c3ca17fe7; Training U4/U13/U14 route lồng dưới khoá, bộ ô lọc
+                theo màn, drawer một họ tham số URL, tổng quát hoá
+                MetricGrid/MetricDef/ReportFilterBar/DrillDrawer giữ hành vi
+                Org; xuất Excel bằng exceljs nạp động từ export-data giả, màn
+                chờ BaseModal có Cancel/AbortController; lịch gửi chỉ UI, lưu
+                trong mock; Points là capability organization-activity riêng;
+                form vai thêm khối quyền báo cáo vào AddRole (tách file trước),
+                nhật ký thao tác chỉ superadmin; M11 mock nạp bằng import() động
+                ra khỏi bundle production. Đánh đổi: theo PRD ở các điểm BE chưa
+                hỗ trợ (drill không course_id, chủ đề nhiều-nhiều) và ghi 'Cần
+                BE bổ sung'; mock không qua API thật. Rủi ro: xây trên nhánh
+                chưa merge, DTO BE chưa có, chữ TODO(copy), Design PIC chưa chốt
+                hiển thị. Spec Patch: organization-report 'Liên kết sang
+                Training Report' giữ bộ lọc theo BR8.2 thay vì chỉ ngày và
+                Person; thêm task 27.6 loại người xem khỏi số liệu phạm vi nhánh
+                theo BR0.11."
+              requirementsEvidence:
+                ref: openspec/changes/dashboard-sis-report-ui
+              sourceEvidence:
+                ref: openspec/changes/dashboard-sis-report-ui
+          full.open:
+            sequence: 1
+            value:
+              event: open-complete
+          full.open.confirm:
+            sequence: 3
+            value:
+              choice: approved
+              proposal:
+                input:
+                  change: dashboard-sis-report-ui
+                  changeDir: openspec/changes/dashboard-sis-report-ui
+                  workspaceBaseline:
+                    ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+                outputs:
+                  full.open:
+                    event: open-complete
+                  full.open.evidence:
+                    contentHash: a3973958ebcba00ab976148a9930140bd75a23ade4aa7df7631f92b60c4ae486
+                    ref: openspec/changes/dashboard-sis-report-ui
+          full.open.evidence:
+            sequence: 2
+            value:
+              contentHash: a3973958ebcba00ab976148a9930140bd75a23ade4aa7df7631f92b60c4ae486
+              ref: openspec/changes/dashboard-sis-report-ui
+          full.open.revalidate:
+            sequence: 4
+            value:
+              contentHash: cd1edc44ecfc112727b008092c4c72230f0222b0172ddb76d4b04fd820abcc81
+        decision:
+          id: classic-design-f25fe8f4f2b4d2c9ebf956398e4817e7e624d14857dda6318e1436612950b636-approved
+          choice: approved
+          proposalHash: f25fe8f4f2b4d2c9ebf956398e4817e7e624d14857dda6318e1436612950b636
+      - id: dashboard-sis-report-ui:10
+        stepId: full.build.confirm
+        sequence: 10
+        status: resolved
+        proposal:
+          input:
+            change: dashboard-sis-report-ui
+            changeDir: openspec/changes/dashboard-sis-report-ui
+            workspaceBaseline:
+              ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+          outputs:
+            full.build.configure:
+              boundBranch: feat/ui-report-dashboard
+              buildMode: subagent-driven-development
+              directOverride: false
+              isolation: current
+              reviewMode: standard
+              subagentDispatch: confirmed
+              tddMode: direct
+        proposalHash: 6ba952e1ac27a60952fb0f41efb46eeed1ac476446be2c5dcb49066531b18f3b
+        choices:
+          - approved
+          - rejected
+        results:
+          full.build.configure:
+            sequence: 9
+            value:
+              boundBranch: feat/ui-report-dashboard
+              buildMode: subagent-driven-development
+              directOverride: false
+              isolation: current
+              reviewMode: standard
+              subagentDispatch: confirmed
+              tddMode: direct
+          full.design.confirm:
+            sequence: 6
+            value:
+              choice: approved
+              proposal:
+                input:
+                  change: dashboard-sis-report-ui
+                  changeDir: openspec/changes/dashboard-sis-report-ui
+                  workspaceBaseline:
+                    ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+                outputs:
+                  full.design.handoff:
+                    handoffContext: openspec/changes/dashboard-sis-report-ui/proposal.md
+                    handoffHash: 2e3f792102191f8129abb14e1890976f543e094c0c95c212a1dacb8a4a2174bc
+                    proposal: "Thiết kế UI toàn bộ PRD LMS-F003 trên dữ liệu giả (ops-fe), theo
+                      design.md của change: phần Org giữ nguyên quyết định và
+                      code c3ca17fe7; Training U4/U13/U14 route lồng dưới khoá,
+                      bộ ô lọc theo màn, drawer một họ tham số URL, tổng quát
+                      hoá MetricGrid/MetricDef/ReportFilterBar/DrillDrawer giữ
+                      hành vi Org; xuất Excel bằng exceljs nạp động từ
+                      export-data giả, màn chờ BaseModal có
+                      Cancel/AbortController; lịch gửi chỉ UI, lưu trong mock;
+                      Points là capability organization-activity riêng; form vai
+                      thêm khối quyền báo cáo vào AddRole (tách file trước),
+                      nhật ký thao tác chỉ superadmin; M11 mock nạp bằng
+                      import() động ra khỏi bundle production. Đánh đổi: theo
+                      PRD ở các điểm BE chưa hỗ trợ (drill không course_id, chủ
+                      đề nhiều-nhiều) và ghi 'Cần BE bổ sung'; mock không qua
+                      API thật. Rủi ro: xây trên nhánh chưa merge, DTO BE chưa
+                      có, chữ TODO(copy), Design PIC chưa chốt hiển thị. Spec
+                      Patch: organization-report 'Liên kết sang Training Report'
+                      giữ bộ lọc theo BR8.2 thay vì chỉ ngày và Person; thêm
+                      task 27.6 loại người xem khỏi số liệu phạm vi nhánh theo
+                      BR0.11."
+                    requirementsEvidence:
+                      ref: openspec/changes/dashboard-sis-report-ui
+                    sourceEvidence:
+                      ref: openspec/changes/dashboard-sis-report-ui
+          full.design.document:
+            sequence: 7
+            value:
+              designDoc: openspec/changes/dashboard-sis-report-ui/design.md
+          full.design.evidence:
+            sequence: 8
+            value:
+              contentHash: 000437822af85c09b6d2bd80115b0a373f8cb0d437b9922a354b0cc7c19f698e
+              ref: openspec/changes/dashboard-sis-report-ui/design.md
+          full.design.handoff:
+            sequence: 5
+            value:
+              handoffContext: openspec/changes/dashboard-sis-report-ui/proposal.md
+              handoffHash: 2e3f792102191f8129abb14e1890976f543e094c0c95c212a1dacb8a4a2174bc
+              proposal: "Thiết kế UI toàn bộ PRD LMS-F003 trên dữ liệu giả (ops-fe), theo
+                design.md của change: phần Org giữ nguyên quyết định và code
+                c3ca17fe7; Training U4/U13/U14 route lồng dưới khoá, bộ ô lọc
+                theo màn, drawer một họ tham số URL, tổng quát hoá
+                MetricGrid/MetricDef/ReportFilterBar/DrillDrawer giữ hành vi
+                Org; xuất Excel bằng exceljs nạp động từ export-data giả, màn
+                chờ BaseModal có Cancel/AbortController; lịch gửi chỉ UI, lưu
+                trong mock; Points là capability organization-activity riêng;
+                form vai thêm khối quyền báo cáo vào AddRole (tách file trước),
+                nhật ký thao tác chỉ superadmin; M11 mock nạp bằng import() động
+                ra khỏi bundle production. Đánh đổi: theo PRD ở các điểm BE chưa
+                hỗ trợ (drill không course_id, chủ đề nhiều-nhiều) và ghi 'Cần
+                BE bổ sung'; mock không qua API thật. Rủi ro: xây trên nhánh
+                chưa merge, DTO BE chưa có, chữ TODO(copy), Design PIC chưa chốt
+                hiển thị. Spec Patch: organization-report 'Liên kết sang
+                Training Report' giữ bộ lọc theo BR8.2 thay vì chỉ ngày và
+                Person; thêm task 27.6 loại người xem khỏi số liệu phạm vi nhánh
+                theo BR0.11."
+              requirementsEvidence:
+                ref: openspec/changes/dashboard-sis-report-ui
+              sourceEvidence:
+                ref: openspec/changes/dashboard-sis-report-ui
+          full.open:
+            sequence: 1
+            value:
+              event: open-complete
+          full.open.confirm:
+            sequence: 3
+            value:
+              choice: approved
+              proposal:
+                input:
+                  change: dashboard-sis-report-ui
+                  changeDir: openspec/changes/dashboard-sis-report-ui
+                  workspaceBaseline:
+                    ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+                outputs:
+                  full.open:
+                    event: open-complete
+                  full.open.evidence:
+                    contentHash: a3973958ebcba00ab976148a9930140bd75a23ade4aa7df7631f92b60c4ae486
+                    ref: openspec/changes/dashboard-sis-report-ui
+          full.open.evidence:
+            sequence: 2
+            value:
+              contentHash: a3973958ebcba00ab976148a9930140bd75a23ade4aa7df7631f92b60c4ae486
+              ref: openspec/changes/dashboard-sis-report-ui
+          full.open.revalidate:
+            sequence: 4
+            value:
+              contentHash: cd1edc44ecfc112727b008092c4c72230f0222b0172ddb76d4b04fd820abcc81
+        decision:
+          id: bffdc05d-680f-4313-983d-da30bf1a9e19
+          choice: approved
+          proposalHash: 6ba952e1ac27a60952fb0f41efb46eeed1ac476446be2c5dcb49066531b18f3b
+    evidenceWaits:
+      - id: dashboard-sis-report-ui:2
+        stepId: full.open.evidence
+        sequence: 2
+        kind: classic-open-artifacts
+        status: resolved
+        results:
+          full.open:
+            sequence: 1
+            value:
+              event: open-complete
+        receipt:
+          ref: openspec/changes/dashboard-sis-report-ui
+          contentHash: a3973958ebcba00ab976148a9930140bd75a23ade4aa7df7631f92b60c4ae486
+          submissionId: 7b64ea6c-e309-41fe-b621-cfda54574715
+      - id: dashboard-sis-report-ui:8
+        stepId: full.design.evidence
+        sequence: 8
+        kind: classic-design-document
+        status: resolved
+        results:
+          full.design.confirm:
+            sequence: 6
+            value:
+              choice: approved
+              proposal:
+                input:
+                  change: dashboard-sis-report-ui
+                  changeDir: openspec/changes/dashboard-sis-report-ui
+                  workspaceBaseline:
+                    ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+                outputs:
+                  full.design.handoff:
+                    handoffContext: openspec/changes/dashboard-sis-report-ui/proposal.md
+                    handoffHash: 2e3f792102191f8129abb14e1890976f543e094c0c95c212a1dacb8a4a2174bc
+                    proposal: "Thiết kế UI toàn bộ PRD LMS-F003 trên dữ liệu giả (ops-fe), theo
+                      design.md của change: phần Org giữ nguyên quyết định và
+                      code c3ca17fe7; Training U4/U13/U14 route lồng dưới khoá,
+                      bộ ô lọc theo màn, drawer một họ tham số URL, tổng quát
+                      hoá MetricGrid/MetricDef/ReportFilterBar/DrillDrawer giữ
+                      hành vi Org; xuất Excel bằng exceljs nạp động từ
+                      export-data giả, màn chờ BaseModal có
+                      Cancel/AbortController; lịch gửi chỉ UI, lưu trong mock;
+                      Points là capability organization-activity riêng; form vai
+                      thêm khối quyền báo cáo vào AddRole (tách file trước),
+                      nhật ký thao tác chỉ superadmin; M11 mock nạp bằng
+                      import() động ra khỏi bundle production. Đánh đổi: theo
+                      PRD ở các điểm BE chưa hỗ trợ (drill không course_id, chủ
+                      đề nhiều-nhiều) và ghi 'Cần BE bổ sung'; mock không qua
+                      API thật. Rủi ro: xây trên nhánh chưa merge, DTO BE chưa
+                      có, chữ TODO(copy), Design PIC chưa chốt hiển thị. Spec
+                      Patch: organization-report 'Liên kết sang Training Report'
+                      giữ bộ lọc theo BR8.2 thay vì chỉ ngày và Person; thêm
+                      task 27.6 loại người xem khỏi số liệu phạm vi nhánh theo
+                      BR0.11."
+                    requirementsEvidence:
+                      ref: openspec/changes/dashboard-sis-report-ui
+                    sourceEvidence:
+                      ref: openspec/changes/dashboard-sis-report-ui
+          full.design.document:
+            sequence: 7
+            value:
+              designDoc: openspec/changes/dashboard-sis-report-ui/design.md
+          full.design.handoff:
+            sequence: 5
+            value:
+              handoffContext: openspec/changes/dashboard-sis-report-ui/proposal.md
+              handoffHash: 2e3f792102191f8129abb14e1890976f543e094c0c95c212a1dacb8a4a2174bc
+              proposal: "Thiết kế UI toàn bộ PRD LMS-F003 trên dữ liệu giả (ops-fe), theo
+                design.md của change: phần Org giữ nguyên quyết định và code
+                c3ca17fe7; Training U4/U13/U14 route lồng dưới khoá, bộ ô lọc
+                theo màn, drawer một họ tham số URL, tổng quát hoá
+                MetricGrid/MetricDef/ReportFilterBar/DrillDrawer giữ hành vi
+                Org; xuất Excel bằng exceljs nạp động từ export-data giả, màn
+                chờ BaseModal có Cancel/AbortController; lịch gửi chỉ UI, lưu
+                trong mock; Points là capability organization-activity riêng;
+                form vai thêm khối quyền báo cáo vào AddRole (tách file trước),
+                nhật ký thao tác chỉ superadmin; M11 mock nạp bằng import() động
+                ra khỏi bundle production. Đánh đổi: theo PRD ở các điểm BE chưa
+                hỗ trợ (drill không course_id, chủ đề nhiều-nhiều) và ghi 'Cần
+                BE bổ sung'; mock không qua API thật. Rủi ro: xây trên nhánh
+                chưa merge, DTO BE chưa có, chữ TODO(copy), Design PIC chưa chốt
+                hiển thị. Spec Patch: organization-report 'Liên kết sang
+                Training Report' giữ bộ lọc theo BR8.2 thay vì chỉ ngày và
+                Person; thêm task 27.6 loại người xem khỏi số liệu phạm vi nhánh
+                theo BR0.11."
+              requirementsEvidence:
+                ref: openspec/changes/dashboard-sis-report-ui
+              sourceEvidence:
+                ref: openspec/changes/dashboard-sis-report-ui
+          full.open:
+            sequence: 1
+            value:
+              event: open-complete
+          full.open.confirm:
+            sequence: 3
+            value:
+              choice: approved
+              proposal:
+                input:
+                  change: dashboard-sis-report-ui
+                  changeDir: openspec/changes/dashboard-sis-report-ui
+                  workspaceBaseline:
+                    ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+                outputs:
+                  full.open:
+                    event: open-complete
+                  full.open.evidence:
+                    contentHash: a3973958ebcba00ab976148a9930140bd75a23ade4aa7df7631f92b60c4ae486
+                    ref: openspec/changes/dashboard-sis-report-ui
+          full.open.evidence:
+            sequence: 2
+            value:
+              contentHash: a3973958ebcba00ab976148a9930140bd75a23ade4aa7df7631f92b60c4ae486
+              ref: openspec/changes/dashboard-sis-report-ui
+          full.open.revalidate:
+            sequence: 4
+            value:
+              contentHash: cd1edc44ecfc112727b008092c4c72230f0222b0172ddb76d4b04fd820abcc81
+        receipt:
+          ref: openspec/changes/dashboard-sis-report-ui/design.md
+          contentHash: 000437822af85c09b6d2bd80115b0a373f8cb0d437b9922a354b0cc7c19f698e
+          submissionId: 68f2242f-220b-4b5c-927d-ba3b3642aeda
+      - id: dashboard-sis-report-ui:12
+        stepId: full.build.plan.evidence
+        sequence: 12
+        kind: classic-build-plan
+        status: resolved
+        results:
+          full.build.configure:
+            sequence: 9
+            value:
+              boundBranch: feat/ui-report-dashboard
+              buildMode: subagent-driven-development
+              directOverride: false
+              isolation: current
+              reviewMode: standard
+              subagentDispatch: confirmed
+              tddMode: direct
+          full.build.confirm:
+            sequence: 10
+            value:
+              choice: approved
+              proposal:
+                input:
+                  change: dashboard-sis-report-ui
+                  changeDir: openspec/changes/dashboard-sis-report-ui
+                  workspaceBaseline:
+                    ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+                outputs:
+                  full.build.configure:
+                    boundBranch: feat/ui-report-dashboard
+                    buildMode: subagent-driven-development
+                    directOverride: false
+                    isolation: current
+                    reviewMode: standard
+                    subagentDispatch: confirmed
+                    tddMode: direct
+          full.build.plan:
+            sequence: 11
+            value:
+              designEvidence:
+                contentHash: 000437822af85c09b6d2bd80115b0a373f8cb0d437b9922a354b0cc7c19f698e
+                ref: openspec/changes/dashboard-sis-report-ui/design.md
+              plan: docs/superpowers/plans/2026-11-27-dashboard-sis-report-ui.md
+              planEvidence:
+                contentHash: 75c2a7455bd8f6baba0596b467f0702ef468b683c068180eff31e4095ea36967
+                ref: docs/superpowers/plans/2026-11-27-dashboard-sis-report-ui.md
+          full.design.confirm:
+            sequence: 6
+            value:
+              choice: approved
+              proposal:
+                input:
+                  change: dashboard-sis-report-ui
+                  changeDir: openspec/changes/dashboard-sis-report-ui
+                  workspaceBaseline:
+                    ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+                outputs:
+                  full.design.handoff:
+                    handoffContext: openspec/changes/dashboard-sis-report-ui/proposal.md
+                    handoffHash: 2e3f792102191f8129abb14e1890976f543e094c0c95c212a1dacb8a4a2174bc
+                    proposal: "Thiết kế UI toàn bộ PRD LMS-F003 trên dữ liệu giả (ops-fe), theo
+                      design.md của change: phần Org giữ nguyên quyết định và
+                      code c3ca17fe7; Training U4/U13/U14 route lồng dưới khoá,
+                      bộ ô lọc theo màn, drawer một họ tham số URL, tổng quát
+                      hoá MetricGrid/MetricDef/ReportFilterBar/DrillDrawer giữ
+                      hành vi Org; xuất Excel bằng exceljs nạp động từ
+                      export-data giả, màn chờ BaseModal có
+                      Cancel/AbortController; lịch gửi chỉ UI, lưu trong mock;
+                      Points là capability organization-activity riêng; form vai
+                      thêm khối quyền báo cáo vào AddRole (tách file trước),
+                      nhật ký thao tác chỉ superadmin; M11 mock nạp bằng
+                      import() động ra khỏi bundle production. Đánh đổi: theo
+                      PRD ở các điểm BE chưa hỗ trợ (drill không course_id, chủ
+                      đề nhiều-nhiều) và ghi 'Cần BE bổ sung'; mock không qua
+                      API thật. Rủi ro: xây trên nhánh chưa merge, DTO BE chưa
+                      có, chữ TODO(copy), Design PIC chưa chốt hiển thị. Spec
+                      Patch: organization-report 'Liên kết sang Training Report'
+                      giữ bộ lọc theo BR8.2 thay vì chỉ ngày và Person; thêm
+                      task 27.6 loại người xem khỏi số liệu phạm vi nhánh theo
+                      BR0.11."
+                    requirementsEvidence:
+                      ref: openspec/changes/dashboard-sis-report-ui
+                    sourceEvidence:
+                      ref: openspec/changes/dashboard-sis-report-ui
+          full.design.document:
+            sequence: 7
+            value:
+              designDoc: openspec/changes/dashboard-sis-report-ui/design.md
+          full.design.evidence:
+            sequence: 8
+            value:
+              contentHash: 000437822af85c09b6d2bd80115b0a373f8cb0d437b9922a354b0cc7c19f698e
+              ref: openspec/changes/dashboard-sis-report-ui/design.md
+          full.design.handoff:
+            sequence: 5
+            value:
+              handoffContext: openspec/changes/dashboard-sis-report-ui/proposal.md
+              handoffHash: 2e3f792102191f8129abb14e1890976f543e094c0c95c212a1dacb8a4a2174bc
+              proposal: "Thiết kế UI toàn bộ PRD LMS-F003 trên dữ liệu giả (ops-fe), theo
+                design.md của change: phần Org giữ nguyên quyết định và code
+                c3ca17fe7; Training U4/U13/U14 route lồng dưới khoá, bộ ô lọc
+                theo màn, drawer một họ tham số URL, tổng quát hoá
+                MetricGrid/MetricDef/ReportFilterBar/DrillDrawer giữ hành vi
+                Org; xuất Excel bằng exceljs nạp động từ export-data giả, màn
+                chờ BaseModal có Cancel/AbortController; lịch gửi chỉ UI, lưu
+                trong mock; Points là capability organization-activity riêng;
+                form vai thêm khối quyền báo cáo vào AddRole (tách file trước),
+                nhật ký thao tác chỉ superadmin; M11 mock nạp bằng import() động
+                ra khỏi bundle production. Đánh đổi: theo PRD ở các điểm BE chưa
+                hỗ trợ (drill không course_id, chủ đề nhiều-nhiều) và ghi 'Cần
+                BE bổ sung'; mock không qua API thật. Rủi ro: xây trên nhánh
+                chưa merge, DTO BE chưa có, chữ TODO(copy), Design PIC chưa chốt
+                hiển thị. Spec Patch: organization-report 'Liên kết sang
+                Training Report' giữ bộ lọc theo BR8.2 thay vì chỉ ngày và
+                Person; thêm task 27.6 loại người xem khỏi số liệu phạm vi nhánh
+                theo BR0.11."
+              requirementsEvidence:
+                ref: openspec/changes/dashboard-sis-report-ui
+              sourceEvidence:
+                ref: openspec/changes/dashboard-sis-report-ui
+          full.open:
+            sequence: 1
+            value:
+              event: open-complete
+          full.open.confirm:
+            sequence: 3
+            value:
+              choice: approved
+              proposal:
+                input:
+                  change: dashboard-sis-report-ui
+                  changeDir: openspec/changes/dashboard-sis-report-ui
+                  workspaceBaseline:
+                    ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+                outputs:
+                  full.open:
+                    event: open-complete
+                  full.open.evidence:
+                    contentHash: a3973958ebcba00ab976148a9930140bd75a23ade4aa7df7631f92b60c4ae486
+                    ref: openspec/changes/dashboard-sis-report-ui
+          full.open.evidence:
+            sequence: 2
+            value:
+              contentHash: a3973958ebcba00ab976148a9930140bd75a23ade4aa7df7631f92b60c4ae486
+              ref: openspec/changes/dashboard-sis-report-ui
+          full.open.revalidate:
+            sequence: 4
+            value:
+              contentHash: cd1edc44ecfc112727b008092c4c72230f0222b0172ddb76d4b04fd820abcc81
+        receipt:
+          ref: docs/superpowers/plans/2026-11-27-dashboard-sis-report-ui.md
+          contentHash: 75c2a7455bd8f6baba0596b467f0702ef468b683c068180eff31e4095ea36967
+          submissionId: 82f6f622-e59e-4a8c-82ad-e021dab1d234
+      - id: dashboard-sis-report-ui:15
+        stepId: full.build.plan.evidence
+        sequence: 15
+        kind: classic-build-plan
+        status: resolved
+        results:
+          full.build.plan:
+            sequence: 14
+            value:
+              designEvidence:
+                contentHash: 000437822af85c09b6d2bd80115b0a373f8cb0d437b9922a354b0cc7c19f698e
+                ref: openspec/changes/dashboard-sis-report-ui/design.md
+              plan: docs/superpowers/plans/2026-11-27-dashboard-sis-report-ui.md
+              planEvidence:
+                contentHash: 7f6ae60d539079f088cd1a9a82424d576eac6c5a5d4ccd0cb7fc690e89599d54
+                ref: docs/superpowers/plans/2026-11-27-dashboard-sis-report-ui.md
+        receipt:
+          ref: docs/superpowers/plans/2026-11-27-dashboard-sis-report-ui.md
+          contentHash: 7f6ae60d539079f088cd1a9a82424d576eac6c5a5d4ccd0cb7fc690e89599d54
+          submissionId: 6645c031-556a-47af-b29a-372447d1baea
+    ready: []
+    joins: {}
+    outputs:
+      full.build.configure:
+        sequence: 9
+        value:
+          boundBranch: feat/ui-report-dashboard
+          buildMode: subagent-driven-development
+          directOverride: false
+          isolation: current
+          reviewMode: standard
+          subagentDispatch: confirmed
+          tddMode: direct
+      full.build.confirm:
+        sequence: 10
+        value:
+          choice: approved
+          proposal:
+            input:
+              change: dashboard-sis-report-ui
+              changeDir: openspec/changes/dashboard-sis-report-ui
+              workspaceBaseline:
+                ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+            outputs:
+              full.build.configure:
+                boundBranch: feat/ui-report-dashboard
+                buildMode: subagent-driven-development
+                directOverride: false
+                isolation: current
+                reviewMode: standard
+                subagentDispatch: confirmed
+                tddMode: direct
+      full.build.plan:
+        sequence: 14
+        value:
+          designEvidence:
+            contentHash: 000437822af85c09b6d2bd80115b0a373f8cb0d437b9922a354b0cc7c19f698e
+            ref: openspec/changes/dashboard-sis-report-ui/design.md
+          plan: docs/superpowers/plans/2026-11-27-dashboard-sis-report-ui.md
+          planEvidence:
+            contentHash: 7f6ae60d539079f088cd1a9a82424d576eac6c5a5d4ccd0cb7fc690e89599d54
+            ref: docs/superpowers/plans/2026-11-27-dashboard-sis-report-ui.md
+      full.build.plan.evidence:
+        sequence: 15
+        value:
+          contentHash: 7f6ae60d539079f088cd1a9a82424d576eac6c5a5d4ccd0cb7fc690e89599d54
+          ref: docs/superpowers/plans/2026-11-27-dashboard-sis-report-ui.md
+      full.design.confirm:
+        sequence: 6
+        value:
+          choice: approved
+          proposal:
+            input:
+              change: dashboard-sis-report-ui
+              changeDir: openspec/changes/dashboard-sis-report-ui
+              workspaceBaseline:
+                ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+            outputs:
+              full.design.handoff:
+                handoffContext: openspec/changes/dashboard-sis-report-ui/proposal.md
+                handoffHash: 2e3f792102191f8129abb14e1890976f543e094c0c95c212a1dacb8a4a2174bc
+                proposal: "Thiết kế UI toàn bộ PRD LMS-F003 trên dữ liệu giả (ops-fe), theo
+                  design.md của change: phần Org giữ nguyên quyết định và code
+                  c3ca17fe7; Training U4/U13/U14 route lồng dưới khoá, bộ ô lọc
+                  theo màn, drawer một họ tham số URL, tổng quát hoá
+                  MetricGrid/MetricDef/ReportFilterBar/DrillDrawer giữ hành vi
+                  Org; xuất Excel bằng exceljs nạp động từ export-data giả, màn
+                  chờ BaseModal có Cancel/AbortController; lịch gửi chỉ UI, lưu
+                  trong mock; Points là capability organization-activity riêng;
+                  form vai thêm khối quyền báo cáo vào AddRole (tách file
+                  trước), nhật ký thao tác chỉ superadmin; M11 mock nạp bằng
+                  import() động ra khỏi bundle production. Đánh đổi: theo PRD ở
+                  các điểm BE chưa hỗ trợ (drill không course_id, chủ đề
+                  nhiều-nhiều) và ghi 'Cần BE bổ sung'; mock không qua API thật.
+                  Rủi ro: xây trên nhánh chưa merge, DTO BE chưa có, chữ
+                  TODO(copy), Design PIC chưa chốt hiển thị. Spec Patch:
+                  organization-report 'Liên kết sang Training Report' giữ bộ lọc
+                  theo BR8.2 thay vì chỉ ngày và Person; thêm task 27.6 loại
+                  người xem khỏi số liệu phạm vi nhánh theo BR0.11."
+                requirementsEvidence:
+                  ref: openspec/changes/dashboard-sis-report-ui
+                sourceEvidence:
+                  ref: openspec/changes/dashboard-sis-report-ui
+      full.design.document:
+        sequence: 7
+        value:
+          designDoc: openspec/changes/dashboard-sis-report-ui/design.md
+      full.design.evidence:
+        sequence: 8
+        value:
+          contentHash: 000437822af85c09b6d2bd80115b0a373f8cb0d437b9922a354b0cc7c19f698e
+          ref: openspec/changes/dashboard-sis-report-ui/design.md
+      full.design.handoff:
+        sequence: 5
+        value:
+          handoffContext: openspec/changes/dashboard-sis-report-ui/proposal.md
+          handoffHash: 2e3f792102191f8129abb14e1890976f543e094c0c95c212a1dacb8a4a2174bc
+          proposal: "Thiết kế UI toàn bộ PRD LMS-F003 trên dữ liệu giả (ops-fe), theo
+            design.md của change: phần Org giữ nguyên quyết định và code
+            c3ca17fe7; Training U4/U13/U14 route lồng dưới khoá, bộ ô lọc theo
+            màn, drawer một họ tham số URL, tổng quát hoá
+            MetricGrid/MetricDef/ReportFilterBar/DrillDrawer giữ hành vi Org;
+            xuất Excel bằng exceljs nạp động từ export-data giả, màn chờ
+            BaseModal có Cancel/AbortController; lịch gửi chỉ UI, lưu trong
+            mock; Points là capability organization-activity riêng; form vai
+            thêm khối quyền báo cáo vào AddRole (tách file trước), nhật ký thao
+            tác chỉ superadmin; M11 mock nạp bằng import() động ra khỏi bundle
+            production. Đánh đổi: theo PRD ở các điểm BE chưa hỗ trợ (drill
+            không course_id, chủ đề nhiều-nhiều) và ghi 'Cần BE bổ sung'; mock
+            không qua API thật. Rủi ro: xây trên nhánh chưa merge, DTO BE chưa
+            có, chữ TODO(copy), Design PIC chưa chốt hiển thị. Spec Patch:
+            organization-report 'Liên kết sang Training Report' giữ bộ lọc theo
+            BR8.2 thay vì chỉ ngày và Person; thêm task 27.6 loại người xem khỏi
+            số liệu phạm vi nhánh theo BR0.11."
+          requirementsEvidence:
+            ref: openspec/changes/dashboard-sis-report-ui
+          sourceEvidence:
+            ref: openspec/changes/dashboard-sis-report-ui
+      full.open:
+        sequence: 1
+        value:
+          event: open-complete
+      full.open.confirm:
+        sequence: 3
+        value:
+          choice: approved
+          proposal:
+            input:
+              change: dashboard-sis-report-ui
+              changeDir: openspec/changes/dashboard-sis-report-ui
+              workspaceBaseline:
+                ref: c7fecb5e-18ce-4e62-9012-c5b5ff05de26
+            outputs:
+              full.open:
+                event: open-complete
+              full.open.evidence:
+                contentHash: a3973958ebcba00ab976148a9930140bd75a23ade4aa7df7631f92b60c4ae486
+                ref: openspec/changes/dashboard-sis-report-ui
+      full.open.evidence:
+        sequence: 2
+        value:
+          contentHash: a3973958ebcba00ab976148a9930140bd75a23ade4aa7df7631f92b60c4ae486
+          ref: openspec/changes/dashboard-sis-report-ui
+      full.open.revalidate:
+        sequence: 4
+        value:
+          contentHash: cd1edc44ecfc112727b008092c4c72230f0222b0172ddb76d4b04fd820abcc81
+    children: []
+    lineage: []
+  sourceRevision: 23
+  sourceHash: 9823364d44492f2e235acb5af2146c09c6b92be71324e26003550e90550c9f92
+direct_override: false
+handoff_context: openspec/changes/dashboard-sis-report-ui/proposal.md
+handoff_hash: 2e3f792102191f8129abb14e1890976f543e094c0c95c212a1dacb8a4a2174bc
+classic_profile: null
+classic_migration: null
+check_epoch: 2
