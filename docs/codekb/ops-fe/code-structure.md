@@ -1,6 +1,7 @@
 # Code Structure — ops-fe
 
-> `origin/staging` @ `40f66b247`. Quy tắc đặt file của chính repo: `ops-fe:.claude/rules/01-code-placement.md` (app / feature / lib, mọi file < 300 dòng). Danh mục hook/UI/util có sẵn: `ops-fe:.claude/inventory/01-ui.md` … `06-upbase-packages.md`. Không chép lại.
+> `origin/staging` @ `40f66b247` (quét đầu); phần Dashboard/role và các dòng đánh dấu kiểm lại ở `7874dd341`. Quy tắc đặt file của chính repo: `ops-fe:.claude/rules/01-code-placement.md` (app / feature / lib, mọi file < 300 dòng), giao diện: `ops-fe:.claude/rules/05-ui-and-styling.md`. Danh mục hook/UI/util có sẵn: `ops-fe:.claude/inventory/01-ui.md` … `06-upbase-packages.md`. Không chép lại.
+> Vùng đã đào sâu: [areas/group.md](areas/group.md), [areas/dashboard.md](areas/dashboard.md).
 
 ## Ba tầng
 
@@ -35,7 +36,7 @@ Số file `.ts/.tsx` (đếm trên `origin/staging`): app 107; `class-and-course
 | `core` | `@ops/core` | `types/`, `enums/`, `constants/` (có `permission.ts`: `ID_SIDE_BAR`, `TITLE_*_GR`), interface API (`AppModule` ở `types/common.ts:42-47`, `learner-group*.ts`) |
 | `state` | `@ops/state` | `context/`: `FeatureContext`, `UserProvider`, `SidebarContext`, `CourseProvider`, `TeacherProvider`, `LoadingContext`, `QueryRequest/ResponseProvider` |
 | `hooks` | `@ops/hooks` | `use-app-mutation.tsx`, `use-confirm`, `use-edit-mode`, `permission/` (`useHasPermission`, `usePermissions`, `useMenuData`, `useTeamAccess`, `useIsTeamManager`), nhiều hook infinite/filter |
-| `service` | `@ops/service` | `request.ts` (axios + interceptor + `fetcher`/`apiRequest`/`fetchFormData`), `en.exceptions.json` (592 mã lỗi) |
+| `service` | `@ops/service` | `request.ts` (axios + interceptor + `fetcher`/`apiRequest`/`fetchFormData`), `en.exceptions.json` (594 mã lỗi tại `7874dd341`) |
 | `ui` | `@ops/ui` | `base/` (primitive: select, table, modal, tabs, `upload-file/ModalImport`…), `common/` (`PermissionRoute`, `PopupConfirm`, button…), `layout/`, `extensions/` |
 | `utils` | `@ops/utils` | helper, `permission.ts`, `tenant-theme.ts`, `validation/` |
 | `HOC` | `@ops/hoc` | `withAuthComponents` (`:4-19`) |
@@ -58,8 +59,24 @@ features/group/
     utils/                   # group-list-url, learning-period, server-error
     components/groups/       # GroupList, GroupTreeChart, GroupDetail, tabs/, shared/, ...
     components/student|myTeam/
-    pages/                   # groups/index, groups/[id], membership-log, my-team/*
+    pages/                   # groups/index, groups/[id], membership-log, my-team/* (index = My Group, group, team, learner)
 ```
+
+## Feature `dashboard` (kiểm ở `7874dd341`)
+
+```
+features/dashboard/
+  package.json               # @ops/feature-dashboard; recharts ^3.1.0; exceljs chỉ là peerDependency, chưa import
+  src/
+    index.ts                 # dashboardModule: sidebarIds [ID_SIDE_BAR.DASHBOARD]
+    routes.tsx               # một route: /operation-dashboard (không PermissionRoute)
+    constants/routes.ts      # DASHBOARD_ROUTES
+    pages/index.tsx          # trang SIS: ?chart= trên URL, ChartTypePicker / BaseSelect, useQueries
+    pages/OperationDashboard.scss   # 577 dòng (vượt 300)
+    components/chart-type-picker/, chart-filter/, charts/{bar-chart,pie-chart,combo-chart,grouped-bar-chart,vertical-bar-chart-threshold,chart-grid,no-chart-content}/
+```
+
+Role form ở `features/role/src/components/roles/add-role/AddRole.tsx` (317 dòng). Chi tiết: `areas/dashboard.md`.
 
 Chi tiết từng phần Group: `areas/group.md`; danh mục component: `component-inventory.md`.
 
@@ -68,4 +85,4 @@ Chi tiết từng phần Group: `areas/group.md`; danh mục component: `compone
 - Feature không import `apps/ops-fe`; lấy API qua `useFeature()` (`ops-fe:libs/state/src/context/FeatureContext.tsx:69-75`).
 - DTO BE giữ snake_case ở `libs/core/src/types/learner-group.ts`; feature đổi sang camelCase ở một chỗ (`ops-fe:features/group/src/services/api-adapter.ts:1-8`).
 - Hook lớn tách theo vùng để file < 300 dòng (ví dụ `useGroups.ts:24-28` re-export `useGroupDetail`, `useGroupMutations`, `useGroupMembers`, `useGroupContent`).
-- `GROUP_ROUTES` được trải thẳng vào `PageLink` toàn app qua `pageLink` của module (`ops-fe:features/group/src/index.ts:5-10`, `ops-fe:apps/ops-fe/src/bootstrap.ts:5-18`); `HomeRedirect` và `useMenuData` dùng `PageLink.MY_TEAM`/`GROUPS` do module này cung cấp.
+- `GROUP_ROUTES` được trải thẳng vào `PageLink` toàn app qua `pageLink` của module (`ops-fe:features/group/src/index.ts:5-10`, `ops-fe:apps/ops-fe/src/bootstrap.ts:5-18`); `HomeRedirect` và `useMenuData` dùng `PageLink.MY_GROUP`/`MY_TEAM`/`GROUPS` do module này cung cấp (kiểm ở `7874dd341`: `HomeRedirect.tsx:18`, `useMenuData.tsx:817,825,836`).

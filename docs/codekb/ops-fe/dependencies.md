@@ -8,7 +8,7 @@
 |---|---|---|
 | `@upbase-tech/auth-package 1.0.1` | GitHub Packages (`.npmrc` gốc, cần token `read:packages`) | Keycloak SSO: `initAuth`, `AuthProvider`, `useAuth`, `getAuthManager` (`apps/ops-fe/src/services/auth.ts:1`, `libs/HOC/src/with-auth-components.tsx:1`) |
 | `@upbase-tech/tenant-context 1.0.0`, `@upbase-tech/design-tokens 1.0.0` | idem | tenant/theme từ `/me` (`apps/ops-fe/src/index.tsx:10-18`) |
-| `@upbase-tech/test-result-package ^1.0.2` | idem | kết quả bài thi |
+| `@upbase-tech/test-result-package ^1.0.4` (nâng ở `c2e1aa364`) | idem | kết quả bài thi |
 | `keycloak-js ^26.2.0` | npm | nền của auth-package |
 | `@xyflow/react ^12.6.4` | npm | sơ đồ cây Group, chỉ khai ở `features/group/package.json:23` |
 | `react-query 3.39.3`, `antd ^5.24.3`, `react-router-dom ^6.30.6`, `axios`, `zod`, `react-hook-form`, `react-hot-toast` | npm | xem `technology-stack.md` |

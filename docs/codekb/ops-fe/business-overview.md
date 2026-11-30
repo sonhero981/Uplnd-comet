@@ -33,7 +33,9 @@ Người vận hành:
 - quản lý thành viên (thêm, gỡ, nhập tệp), giao lớp cho nhóm (tự ghi danh, cascade nhánh con), gán quản lý/mentor, xem báo cáo học tập của nhóm, xem nhật ký thành viên;
 - nhóm có hai nguồn: `MANUAL` (tự tạo) và `SYNCED` (đồng bộ từ HR, chỉ đọc cơ cấu/thành viên) (`ops-fe:features/group/src/types/index.ts:8-13`, `ops-fe:libs/core/src/types/learner-group.ts:47-50`).
 
-Quản lý (người học bình thường được gán quản lý) có màn riêng `My Team` (`/my-team`, `/my-team/learners/:id`) bật theo cờ `is_group_manager` của `GET /me` (`ops-fe:libs/hooks/src/permission/useTeamAccess.ts:14-19`).
+Quản lý (người học bình thường được gán quản lý) có màn riêng bật theo cờ `is_group_manager` của `GET /me` (`ops-fe:libs/hooks/src/permission/useTeamAccess.ts:14-19`). Tại `7874dd341`: `My Group` (`/my-group`, `/my-group/:groupId`, `/my-group/:groupId/learners/:id`) và `My Team` (`/my-group/team`, học viên mình là quản lý trực tiếp); `/my-team` cũ chuyển hướng (`ops-fe:features/group/src/constant/index.ts:7-26`, `routes.tsx:44-87`).
+
+Dashboard: trang `SIS Operational Dashboard` (`/operation-dashboard`) với 3 loại biểu đồ đang bật theo quyền `TITLE_SIS_GR`; LMS-F003 sẽ thêm báo cáo vào đây (`areas/dashboard.md`).
 
 Chi tiết route, tab, mock/thật, quyền, gotcha: `areas/group.md`.
 
@@ -46,7 +48,7 @@ Chi tiết route, tab, mock/thật, quyền, gotcha: `areas/group.md`.
 | `features/class-and-course` tab Students | cột "Nguồn" (`source_groups`) và dòng báo vượt sức chứa đọc `meta.is_over_capacity` | `.../StudentList/ListStudent.tsx:197-203,563-581,739-744` |
 | `features/class-and-course` tạo lớp | cảnh báo capacity tính ở client | `.../classes/create/ListUser.tsx:170-177,255-260` |
 | `features/notification` | chọn nhóm người nhận qua `LearnerGroupAPI.getOptions` (BR-21.1) | `ops-fe:features/notification/src/hooks/useRecipientGroups.ts:44-57` |
-| `apps/ops-fe` | `HomeRedirect` đưa tài khoản chỉ có vai quản lý vào My Team | `ops-fe:apps/ops-fe/src/routes/HomeRedirect.tsx:9-19` |
+| `apps/ops-fe` | `HomeRedirect` đưa tài khoản chỉ có vai quản lý vào My Group (trước đây My Team) | `ops-fe:apps/ops-fe/src/routes/HomeRedirect.tsx:9-19` |
 
 ## Người dùng và đăng nhập
 

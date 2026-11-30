@@ -1,6 +1,7 @@
 # Architecture — ops-fe
 
-> `origin/staging` @ `40f66b247`. Quy ước của repo (không chép lại): `ops-fe:.claude/CLAUDE.md`, `ops-fe:.claude/rules/03-architecture-patterns.md`, `04-imports-and-dependencies.md`, `05-ui-and-styling.md`. Danh mục có sẵn: `ops-fe:.claude/inventory/04-state.md`, `05-api.md`.
+> `origin/staging` @ `40f66b247` (quét đầu), các mục quyền/menu/lỗi/DI kiểm lại ở `7874dd341` (2026-11-26). Quy ước của repo (không chép lại): `ops-fe:.claude/CLAUDE.md`, `ops-fe:.claude/rules/01-code-placement.md`, `03-architecture-patterns.md`, `04-imports-and-dependencies.md`, `05-ui-and-styling.md`. Danh mục có sẵn: `ops-fe:.claude/inventory/01-ui.md`, `04-state.md`, `05-api.md`.
+> Vùng đã đào sâu: [areas/group.md](areas/group.md) (Group, LMS-F002, @ `40f66b247`), [areas/dashboard.md](areas/dashboard.md) (Dashboard, role form, bộ UI cho báo cáo, LMS-F003, @ `7874dd341`).
 
 ## Architecture Analysis
 
@@ -62,10 +63,10 @@ Xem `code-quality-assessment.md` (CI không lint/typecheck, không test, mock c�
 ### Permission và sidebar flow
 
 1. Quyền là chuỗi `gr_*` nằm trong `profileMe.roles[].permissions`; `SUPER_ADMIN` qua mọi kiểm tra (`ops-fe:libs/hooks/src/permission/useHasPermission.tsx:13-43`).
-2. Route: `PermissionRoute permissions=[...]` cho vào nếu có **một** quyền trong danh sách; trả `null` khi chưa có `profileMe`, `PageAccessDenied` khi thiếu (`ops-fe:libs/ui/src/common/permission-route/PermissionRoute.tsx:13-24`). Cách dùng: bọc `withAuthComponents` ngoài, `PermissionRoute` trong (`ops-fe:features/group/src/routes.tsx:19-33`).
-3. Sidebar: mỗi module khai `sidebarIds`; `bootstrap` gộp, `SidebarProvider` thêm vào `visibleSidebarList` (cùng danh sách mặc định cứng) (`ops-fe:libs/state/src/context/SidebarContext.tsx:25-47`). `useMenuData` dựng menu, mỗi mục có `showMenu: visibleSidebarList.includes(id)`; với người không phải admin còn lọc theo quyền trong `switch (item.id)` — **id không có `case` thì bị loại** (`default: return null`) (`ops-fe:libs/hooks/src/permission/useMenuData.tsx:833-897`). Thêm menu mới = thêm item + `case` cho id đó.
+2. Route: `PermissionRoute permissions=[...]` cho vào nếu có **một** quyền trong danh sách; trả `null` khi chưa có `profileMe`, `PageAccessDenied` khi thiếu (`ops-fe:libs/ui/src/common/permission-route/PermissionRoute.tsx:13-24`). Cách dùng: bọc `withAuthComponents` ngoài, `PermissionRoute` trong (`ops-fe:features/group/src/routes.tsx:22-36`). Dashboard (`/operation-dashboard`) **không** dùng `PermissionRoute`, trang tự lọc loại biểu đồ theo quyền (`areas/dashboard.md` mục 1).
+3. Sidebar: mỗi module khai `sidebarIds`; `bootstrap` gộp, `SidebarProvider` thêm vào `visibleSidebarList` (cùng danh sách mặc định cứng) (`ops-fe:libs/state/src/context/SidebarContext.tsx:25-47`). `useMenuData` dựng menu, mỗi mục có `showMenu: visibleSidebarList.includes(id)`; với người không phải admin còn lọc theo quyền trong `switch (item.id)` — **id không có `case` thì bị loại** (`default: return null`) (`ops-fe:libs/hooks/src/permission/useMenuData.tsx:844-910` cho nhóm User Management, `:200-221` cho Dashboard). Thêm menu mới = thêm item + `case` cho id đó. Mục con thường không được lọc riêng theo quyền (Dashboard: `:188-196`).
 4. Bản đồ `permissionsToCheck` (`allowRender*` → khoá) inject qua FeatureProvider, nguồn `ops-fe:apps/ops-fe/src/constants/sidebar.ts:25-…`.
-5. Cờ theo quan hệ (không theo `gr_*`): `useTeamAccess` đọc `is_group_manager`, `is_group_mentor` từ `/me` (`ops-fe:libs/hooks/src/permission/useTeamAccess.ts:14-19`), dùng cho `My Team` ở sidebar/route/HomeRedirect.
+5. Cờ theo quan hệ (không theo `gr_*`): `useTeamAccess` đọc `is_group_manager`, `is_group_mentor` từ `/me` (`ops-fe:libs/hooks/src/permission/useTeamAccess.ts:14-19`), dùng cho `My Group` và `My Team` ở sidebar (`useMenuData.tsx:821-839,893-902`), route và `HomeRedirect` (vào `MY_GROUP`, `ops-fe:apps/ops-fe/src/routes/HomeRedirect.tsx:14-18`). Từ các commit `593d458c9` (#108), `8f4085175` (#113), `dad0c2408` (#114), `My Team` cũ (`/my-team`) đổi thành `My Group` (`/my-group`), `My Team` mới là `/my-group/team`; `/my-team` chuyển hướng (`ops-fe:features/group/src/constant/index.ts:13-25`).
 6. Chỉ ẩn lối vào ở FE; BE chặn thật (`ops-fe:features/group/src/hooks/useGroupPermissions.ts:8-9`).
 
 ### DI qua FeatureContext
@@ -83,7 +84,8 @@ Xem `code-quality-assessment.md` (CI không lint/typecheck, không test, mock c�
 ### Lỗi và toast
 
 - Interceptor response của `libs/service` tự `toast.error` cho mọi lỗi **trừ** 422, 413, `/me` 403 và mã trong `toastExceptions`; message lấy từ `en.exceptions.json` theo `error.code`, 5xx dùng câu chung "Có lỗi xảy ra…" (`ops-fe:libs/service/src/request.ts:172-241`). Lỗi `others[].errors[].message` cũng toast riêng (`:243-274`).
-- Mã lỗi Group (`404|640001`, `400|640002…640011`, `403|640020`) có trong `en.exceptions.json` (dòng 2267-2344). Enum `LearnerGroupErrorCode` ở `libs/core/src/types/learner-group.ts:269-281` **không được feature nào dùng**.
+- 403 của API thường (không phải `/me`) **có** toast; muốn màn "không có quyền" không kèm toast phải thêm mã vào `toastExceptions` hoặc chặn trước bằng `PermissionRoute` (`areas/dashboard.md` mục 5).
+- Mã lỗi Group (`404|640001` … `403|640020`, `400|640026`) có trong `en.exceptions.json` (dòng 2275-2375 tại `7874dd341`; commit này thêm `404|000406`, `404|630016` nên số dòng lệch so với lần quét đầu). Enum `LearnerGroupErrorCode` ở `libs/core/src/types/learner-group.ts:269-281` **không được feature nào dùng**.
 - Hệ quả: mutation không cần toast lỗi riêng; cần bỏ qua lỗi 5xx đã toast (`ops-fe:features/group/src/utils/server-error.ts:4-5`).
 - `ErrorBoundary` bọc `AppRouter` (`App.tsx:26-28`).
 

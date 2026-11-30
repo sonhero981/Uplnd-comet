@@ -2,6 +2,7 @@
 
 > `origin/staging` @ `40f66b247`, đọc qua git. Ghi chú của team: `ops-fe:features/group/CLAUDE.md` (đọc trước khi sửa; mục "Đối chiếu CLAUDE.md" bên dưới liệt kê chỗ nó đã lỗi thời so với code). Quy ước repo: `ops-fe:.claude/CLAUDE.md`, `.claude/rules/*`.
 > Đường dẫn rút gọn: `G/` = `ops-fe:features/group/src/`.
+> **Cũ so với `origin/staging` @ `7874dd341` (2026-11-26):** 11 commit sau `40f66b247` đã đổi Group (My Group thay My Team, My Team mới ở `/my-group/team`, Add Group ở Class Detail với `hooks/useClassGroups.ts`, tracking groups có phân trang). Bản quét 2026-11-26 chỉ kiểm lại `routes.tsx`, `constant/index.ts:1-30`, `groupKeys.ts`, `useGroupPermissions.ts`, `useGroups.ts:46-56,100-194`, `shared/PrimarySegmented.tsx`, `tabs/ReportTab.tsx`; route map đúng ở `ops-fe:features/group/src/constant/index.ts:7-26` và `routes.tsx:44-87`. Phần còn lại của tệp này là hint, cần `/comet-codekb` quét lại vùng Group.
 
 ## 1. Route map
 

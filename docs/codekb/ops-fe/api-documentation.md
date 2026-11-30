@@ -1,6 +1,6 @@
 # API Documentation — ops-fe (lớp client và endpoint đã gọi)
 
-> `origin/staging` @ `40f66b247`. ops-fe không có API server; đây là tầng client và các endpoint `lms-be` app `ops` mà nó gọi. Chi tiết từng DTO Group nằm ở `ops-fe:libs/core/src/types/learner-group.ts` (đúng theo BE). Mức nông cho phần ngoài Group.
+> `origin/staging` @ `40f66b247`; các hàng ghi `@ 7874dd341` và bảng Dashboard/role kiểm lại ngày 2026-11-26. ops-fe không có API server; đây là tầng client và các endpoint `lms-be` app `ops` mà nó gọi. Chi tiết từng DTO Group nằm ở `ops-fe:libs/core/src/types/learner-group.ts` (đúng theo BE). Mức nông cho phần ngoài Group.
 
 ## Tầng client
 
@@ -46,15 +46,23 @@ Client: `ops-fe:apps/ops-fe/src/apis/learner-group/index.ts` (số dòng bên d�
 | Người phụ trách | `GET groups/:id/responsibles` | (248) | `useSupervisors` |
 | | `POST/DELETE groups/:id/managers`, `.../mentors` | (252-266) | `useAssignSupervisors`, `useRemoveSupervisor` |
 | Báo cáo | `GET groups/:id/report/{members,children,courses}` | (268-287) | `useGroupReport` |
-| Tracking (My Team) | `GET groups/tracking/groups`, `groups/tracking/learners`, `groups/tracking/learners/:userId/learning` | (289-304) | `useMyTeamGroups`, `useMyTeam`, `useTeamLearner` |
+| Tracking (My Group, My Team) | `GET groups/tracking/groups` (tại `7874dd341` nhận `query` và trả phân trang), `groups/tracking/learners`, `groups/tracking/learners/:userId/learning` | (317-334 @ `7874dd341`) | `useMyTeamGroups`, `useMyTeam`, `useTeamLearner` |
+| Gán nhóm vào lớp (mới, `29b1cfcd2`) | `GET/POST classes/:classId/group-assignments`, `POST .../preview` | `getClassGroupAssignments`, `previewClassGroupAssignments`, `assignGroupsToClass` (220-239 @ `7874dd341`) | `hooks/useClassGroups.ts` (chưa quét) |
 | Quan hệ người dùng | `GET users/:id/group-relations`, `GET users/:id/group-responsibilities` | `user-relations.ts:15-23` | `useGroupRelations`, `useResponsibilities` |
 | | `PUT/DELETE users/:id/primary-manager` | (25-34) | `useSetPrimaryManager`, `useRemovePrimaryManager` |
 | | `GET users/:id/transfer-responsibilities/preview?to_user_id`, `POST .../transfer-responsibilities` | (36-50) | `useTransferPreview`, `useTransferResponsibilities` |
 | Import log | `GET import-logs/:id` | `fetchFormJob` | `ModalImport` poll mỗi 3s (`ModalImport.tsx:271-277`) |
 | Hồ sơ | `GET /me` | `UsersAPI.myprofile` (`apis/user/index.ts:59-61`) | `UserProvider`; có `is_group_manager`, `is_group_mentor` |
 
-Xác thực/quyền cho mọi lời gọi: Bearer Keycloak; BE chặn theo quyền, FE chỉ ẩn lối vào. Mã lỗi Group: `en.exceptions.json` dòng 2267-2344. Ràng buộc BE ghi trong `areas/group.md` mục 7 (`page_size` ≤ 100, DELETE có thân, `log_id` vs `logId`).
+Xác thực/quyền cho mọi lời gọi: Bearer Keycloak; BE chặn theo quyền, FE chỉ ẩn lối vào. Mã lỗi Group: `en.exceptions.json` dòng 2275-2375 (@ `7874dd341`). Số dòng trong ngoặc của các hàng khác là tại `40f66b247`; ở `7874dd341` tệp `apis/learner-group/index.ts` dài 337 dòng và lệch khoảng +27 dòng từ dòng 220. Ràng buộc BE ghi trong `areas/group.md` mục 7 (`page_size` ≤ 100, DELETE có thân, `log_id` vs `logId`).
 
 ## Phần ngoài Group (nông)
 
 ~57 API class được inject (`FeatureContext.tsx:4-67`): `CoursesAPI`, `ClassesAPI`, `UsersAPI`, `StaffAPI`, `RolesAPI`, `NotificationAPI`, `GamificationAPI`, `ImportLogAPI`, `UploadAPI`, `QuestionBankAPI`, `SurveyAPI`, `ShopBlogAPI`... Chưa liệt kê endpoint; xem `ops-fe:.claude/inventory/05-api.md`.
+
+Đã kiểm ở `7874dd341` cho Dashboard và role (chi tiết `areas/dashboard.md`):
+
+| Class | Endpoint | Ghi chú |
+|---|---|---|
+| `DashboardAPI` (`apps/ops-fe/src/apis/dashboard/index.ts:17-97`) | 12 `GET sis-dashboard/*`: `attendance-rate`, `student-background-distribution`, `distribution-of-student-by-class-per-test`, `scoring-ratio-per-class-for-with-quiz`, `list-progress-of-student-in-class`, `list-quiz-by-course-id`, `list-delegation-per-class-schedule`, `list-user-in-class`, `list-student-in-test`, `list-student-in-course-content-per-class`, `get-list-section-belong-to-of-quiz`, `list-test-by-course-id` | interface `IDashboardAPI` ở `libs/core/src/types/api-service.interface.ts:1505` |
+| `RolesAPI` (`apps/ops-fe/src/apis/roles/index.ts:6-95`) | `GET roles`, `GET /roles/:id`, `GET /permissions`, `POST /roles`, `PATCH /roles` (id trong thân `role_id`), `DELETE roles/:id`, `GET/POST/DELETE /roles/:id/staffs` | `IRolesAPI` ở `api-service.interface.ts:2304` |

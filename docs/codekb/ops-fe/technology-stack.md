@@ -1,6 +1,6 @@
 # Technology Stack — ops-fe
 
-> `origin/staging` @ `40f66b247`. Quy ước của repo: `ops-fe:.claude/rules/03-architecture-patterns.md`, `04-imports-and-dependencies.md`, `05-ui-and-styling.md` (không chép lại).
+> `origin/staging` @ `40f66b247`; dòng CI, biểu đồ, Excel kiểm ở `7874dd341`. Quy ước của repo: `ops-fe:.claude/rules/03-architecture-patterns.md`, `04-imports-and-dependencies.md`, `05-ui-and-styling.md` (không chép lại).
 
 ## Nền
 
@@ -16,6 +16,8 @@
 | Form | `react-hook-form ^7.55.0`, `zod ^3.24.2`, `@hookform/resolvers ^5` | `ops-fe:apps/ops-fe/package.json:58,68,9` |
 | HTTP | `axios ^1.21.1` (instance chung ở `libs/service`) | `ops-fe:libs/service/src/request.ts:53-55` |
 | Toast | `react-hot-toast ^2.6.0` | `ops-fe:apps/ops-fe/package.json:59` |
+| Biểu đồ | `recharts ^3.1.0`, chỉ feature `dashboard` dùng | `ops-fe:features/dashboard/package.json:30`, `features/dashboard/src/components/charts/*/index.tsx` |
+| Excel | `exceljs ^4.4.0` + `file-saver` (helper ở `libs/utils/src/helpers/export.ts:408-440`) | `ops-fe:libs/utils/package.json:14,28` |
 | Auth | `@upbase-tech/auth-package 1.0.1` (+ `keycloak-js ^26.2.0`) | `ops-fe:apps/ops-fe/package.json:39,50` |
 | Tenant/theme | `@upbase-tech/tenant-context 1.0.0`, `@upbase-tech/design-tokens 1.0.0` | `ops-fe:apps/ops-fe/package.json:40-41`, `ops-fe:apps/ops-fe/src/index.tsx:9-18` |
 | Khác | `dayjs`, `lodash`, `exceljs`, `video.js`/`video-react`, `react-virtualized`, `@fortune-sheet/react`, `mathjs`, `dompurify`, `uuid` | `ops-fe:apps/ops-fe/package.json` |
@@ -42,4 +44,4 @@ Biến `VITE_*` được đẩy vào `process.env` qua `define` (`ops-fe:apps/op
 
 `features/group` có tsconfig typecheck hẹp riêng `apps/ops-fe/tsconfig.group-check.json` vì typecheck toàn repo chậm và từng thoát 1 không lỗi chẩn đoán (`ops-fe:apps/ops-fe/tsconfig.group-check.json:1-15`).
 
-CI/CD: GitHub Actions `deploy-staging.yml` (nhánh `staging`) và `deploy-production.yml`; bước build chỉ `pnpm --filter ops-fe exec vite build`, **không chạy lint/typecheck/test** (`ops-fe:.github/workflows/deploy-staging.yml:51-68`). Đánh giá chi tiết: `code-quality-assessment.md`.
+CI/CD: GitHub Actions `deploy-staging.yml` (nhánh `staging`) và `deploy-production.yml`; bước build chỉ `pnpm --filter ops-fe exec vite build`, **không chạy lint/typecheck/test** (`ops-fe:.github/workflows/deploy-staging.yml:51-68`). Job staging chạy trên runner `default-runner` (đổi từ `ubuntu-latest` ở `b30200a77`, `deploy-staging.yml:24`). Đánh giá chi tiết: `code-quality-assessment.md`.

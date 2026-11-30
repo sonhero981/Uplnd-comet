@@ -1,6 +1,6 @@
 # Component Inventory — ops-fe
 
-> `origin/staging` @ `40f66b247`. Danh mục UI/hook/util dùng chung của chính repo: `ops-fe:.claude/inventory/01-ui.md`, `02-hooks-utils.md`, `03-core.md`, `04-state.md` (không chép). Ở đây chỉ liệt kê cấu phần đã đọc: feature `group` (sâu) và các điểm nối. Mỗi mục `###` là một component; tên heading được `reverse-engineering-timestamp.md` dùng nguyên văn.
+> `origin/staging` @ `40f66b247`. Danh mục UI/hook/util dùng chung của chính repo: `ops-fe:.claude/inventory/01-ui.md`, `02-hooks-utils.md`, `03-core.md`, `04-state.md` (không chép). Ở đây chỉ liệt kê cấu phần đã đọc: feature `group` (sâu, @ `40f66b247`), feature `dashboard`, role form và wrapper dùng cho báo cáo (@ `7874dd341`, chi tiết ở [areas/dashboard.md](areas/dashboard.md)), và các điểm nối. Mỗi mục `###` là một component; tên heading được `reverse-engineering-timestamp.md` dùng nguyên văn.
 
 ## Feature module
 
@@ -11,7 +11,60 @@
 Dựng `<Routes>` từ `modules[].routes` (`apps/ops-fe/src/routes/AppRouter.tsx:26-70`).
 
 ### HomeRedirect
-Chọn trang vào mặc định theo `useTeamAccess` (`apps/ops-fe/src/routes/HomeRedirect.tsx:9-19`).
+Chọn trang vào mặc định theo `useTeamAccess`: chỉ có vai quản lý → `MY_GROUP`, còn lại `PROFILE_OVERVIEW` (`apps/ops-fe/src/routes/HomeRedirect.tsx:9-19`, @ `7874dd341`).
+
+### dashboardModule
+`AppModule` của Dashboard: một route `/operation-dashboard`, `sidebarIds:[ID_SIDE_BAR.DASHBOARD]` (`features/dashboard/src/index.ts:5-10`, `routes.tsx:4-9`).
+
+## Dashboard và role (@ `7874dd341`)
+
+`features/dashboard/src/` (viết tắt `D/`).
+
+### Dashboard
+`D/pages/index.tsx`: trang SIS, `?chart=` trên URL (`:23-33,169-173`), lọc loại biểu đồ theo `TITLE_SIS_GR` (`:47-53,167`), dữ liệu qua `useFeature().DashboardAPI` + `useQueries` (`:65-131`).
+
+### ChartTypePicker
+`D/components/chart-type-picker/index.tsx:13-73`: lưới chọn loại, skeleton khi `loading`, hết quyền thì `NoChartContent`.
+
+### ChartFilter
+`D/components/chart-filter/index.tsx` (384 dòng): RHF + zod, schema theo `ChartType` (`:67-97`).
+
+### ChartGrid
+`D/components/charts/chart-grid/index.tsx`: switch theo `ChartType` ra 5 biểu đồ `recharts`; mỗi biểu đồ có modal chi tiết `BaseModal` + `Table` (vd `bar-chart/ModalBarChartDetail.tsx:245-254`).
+
+### NoChartContent
+`D/components/charts/no-chart-content/index.tsx:5-20`: icon + chữ, prop `height`, `title`.
+
+### AddRole
+`features/role/src/components/roles/add-role/AddRole.tsx` (317 dòng): quyền lấy từ `GET /permissions`, mỗi nhóm `Collapse` + `HookFormCheckBoxGroup` (`:199-258`), `notifySaveError` cho 422/413 (`:33-45`).
+
+## Wrapper dùng cho báo cáo (@ `7874dd341`)
+
+Bảng đủ (props, ghi chú, chỗ thiếu: metric tile, TreeSelect, Segmented chung): `areas/dashboard.md` mục 6.
+
+### BaseDrawer
+`libs/ui/src/base/BaseDrawer.tsx:8-60`: `width` (`'normal'` = 550/350px), `showFooter`, `showSubmitBtn`, `showCancelBtn`, `footer`, `toolbar`.
+
+### Table
+`libs/ui/src/common/table/Table.tsx:16-32`: `queryParams`, `setQueryParams`, `total`, `isShowIndex`, `isSetSearchParams` (mặc định `true`, ghi đè query string).
+
+### BaseTabs
+`libs/ui/src/base/tabs/BaseTabs.tsx:13-17`: theo route hoặc theo state (`onChange`, `activeKey`).
+
+### BaseBadge
+`libs/ui/src/base/BaseBadge/BaseBadge.tsx:4-18`; lớp màu trạng thái ở `statusBadge/StatusBadge.scss:1-17`.
+
+### ProgressCircle
+`libs/ui/src/base/progress-circle/ProgressCircle.tsx:22-52`: vòng tiến độ, màu theo `getProgressColor`.
+
+### ProcessingModal
+`libs/ui/src/base/modal/ProcessingModal.tsx:3-28`: modal thanh tiến độ.
+
+### useTableFilters
+`libs/hooks/src/useTableQuery.tsx:39-104`: form lọc ↔ URL, `isSyncParamsToUrl`.
+
+### exportDataToExcel
+`libs/utils/src/helpers/export.ts:408-440` (`UserExportHelper`): `exceljs` + `file-saver`, cột theo khoá.
 
 ## Group — trang và khung
 
@@ -85,7 +138,7 @@ Chọn trang vào mặc định theo `useTeamAccess` (`apps/ops-fe/src/routes/Ho
 `components/student/` (`StudentGroupSection`, `StudentGroupsCard`, `StudentManagersCard`, `StudentResponsibilitiesCard`, `SetPrimaryManagerModal`): xuất ở `G/index.ts:15`, nhúng ở `features/user/.../student-setting/index.tsx:34`.
 
 ### MyTeamList
-`components/myTeam/` (`MyTeamList.tsx`, `TeamLearnerProfile.tsx`, `GroupLinks.tsx`): SCR24/SCR25; dưới 768px bảng thành thẻ.
+`components/myTeam/` (`MyTeamList.tsx`, `TeamLearnerProfile.tsx`, `GroupLinks.tsx`): SCR24/SCR25; dưới 768px bảng thành thẻ. Sau `40f66b247` thư mục này và `pages/my-team/` đã đổi (My Group, My Team mới); chưa quét lại.
 
 ## Group — hook
 
@@ -115,7 +168,7 @@ Chọn trang vào mặc định theo `useTeamAccess` (`apps/ops-fe/src/routes/Ho
 `libs/hooks/src/permission/useHasPermission.tsx:13-43`.
 
 ### useMenuData
-`libs/hooks/src/permission/useMenuData.tsx` (mục Group ở `:811-830,882-889`).
+`libs/hooks/src/permission/useMenuData.tsx` (1869 dòng; @ `7874dd341`: mục Group ở `:811-841,893-902` gồm `Group List`, `My Group`, `My Team`; Dashboard ở `:149-221`).
 
 ### withAuthComponents
 `libs/HOC/src/with-auth-components.tsx:4-19`.

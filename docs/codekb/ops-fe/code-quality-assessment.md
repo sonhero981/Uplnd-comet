@@ -21,7 +21,8 @@
 ## Tín hiệu nợ kỹ thuật (đếm trên `features libs apps`)
 
 - ~190 dòng `eslint-disable`, ~175 dòng `TODO|FIXME|HACK` toàn repo; trong `features/group/src` có 19 dòng TODO/FIXME và 5 `eslint-disable`, 5 chỗ `any`.
-- Quy tắc "mọi file < 300 dòng" (`ops-fe:.claude/rules/01-code-placement.md:39-43`) bị vượt trong Group ở 3 tệp: `GroupTreeChart.tsx` 330 dòng, `GroupTreeChart/styles.module.scss` 527, `tabs/MembersTab.tsx` 304.
+- Quy tắc "mọi file < 300 dòng" (`ops-fe:.claude/rules/01-code-placement.md:39-43`) bị vượt trong Group ở 3 tệp (@ `40f66b247`): `GroupTreeChart.tsx` 330 dòng, `GroupTreeChart/styles.module.scss` 527, `tabs/MembersTab.tsx` 304. Trong Dashboard/role/lib (@ `7874dd341`): `features/dashboard/src/pages/OperationDashboard.scss` 577, `charts/grouped-bar-chart/index.tsx` 437, `chart-filter/index.tsx` 384, `charts/pie-chart/index.tsx` 306, `features/role/.../AddRole.tsx` 317, `add-staff/tableUsers.tsx` 340, `libs/hooks/src/permission/useMenuData.tsx` 1869, `libs/utils/src/helpers/export.ts` 1078.
+- Dashboard còn màu hex trong `.tsx`/`.scss` (vd `charts/bar-chart/index.tsx`, `OperationDashboard.scss`) và một số liệu cứng `'70%'` ở `PerformanceSummaryCard.tsx:27` (`areas/dashboard.md` mục 10).
 - Tài liệu của repo lệch code: `rules/03-architecture-patterns.md:40-43` nói "KHÔNG Keycloak" trong khi code dùng Keycloak (`ops-fe:apps/ops-fe/src/services/auth.ts`); `.claude/CLAUDE.md:45-47` trỏ `rules/07`, `08` (có) nhưng `rules/03` còn mô tả provider nesting thiếu `AuthProvider`/`OpsAccessGate` (`index.tsx:195-212`).
 - `features/course-version` có `package.json` nhưng không có `src/index.ts` module, không được đăng ký.
 - Workflow `deploy-staging` dùng secret `GH_PACKAGES_TOKEN` (hoặc `GITHUB_TOKEN`) để cài `@upbase-tech/*` (`ops-fe:.github/workflows/deploy-staging.yml:44-49`).
