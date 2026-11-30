@@ -1,0 +1,2800 @@
+# comet-execution: managed-run
+change_id: cd30cb4f-a5f3-44fa-95f1-2b2d8c282882
+workflow: full
+language: en
+phase: archive
+context_compression: off
+build_mode: subagent-driven-development
+build_pause: null
+subagent_dispatch: confirmed
+tdd_mode: direct
+review_mode: standard
+isolation: current
+verify_mode: null
+auto_transition: false
+base_ref: bc3a5d9a2f79ad5ba3561378ae067b6b62d274e6
+design_doc: openspec/changes/archive/2026-11-30-dashboard-sis-organization-report/design.md
+plan: docs/superpowers/plans/2026-11-30-dashboard-sis-organization-report.md
+verify_result: pass
+verify_failures: 0
+verification_report: docs/superpowers/reports/2026-11-30-dashboard-sis-organization-report-verify.md
+branch_status: pending
+created_at: 2026-11-30
+verified_at: 2026-11-30
+archive_confirmation: confirmed
+archived: true
+bound_branch: feature/report-dashboard
+run_checkpoint:
+  schema: comet.workflow-run-checkpoint.v2
+  hash: f4dc08c8dceb0de53b1d1eeb06422a8ad048187f28b117d2492907caba1e188d
+  run:
+    protocolVersion: 1
+    schemaVersion: 1
+    runId: dashboard-sis-organization-report
+    revision: 1
+    workflow:
+      id: comet-classic-full
+      version: "2"
+      hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+    definitionHashes:
+      '["comet-classic-full","2"]': 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+    initialStateHash: 7fe8adfbc8cf4db70e53118202681193241044f1168864e92f9704b7a21dbb31
+    input:
+      change: dashboard-sis-organization-report
+      changeDir: openspec/changes/dashboard-sis-organization-report
+      workspaceBaseline:
+        ref: 759953b2-e020-4a4f-8475-957942671233
+    state:
+      archiveConfirmation: confirmed
+      archived: true
+      autoTransition: false
+      baseRef: bc3a5d9a2f79ad5ba3561378ae067b6b62d274e6
+      boundBranch: feature/report-dashboard
+      branchStatus: pending
+      buildMode: subagent-driven-development
+      buildPause: null
+      checkEpoch: 8
+      classicMigration: null
+      classicProfile: null
+      contextCompression: off
+      createdAt: 2026-11-30
+      designDoc: openspec/changes/archive/2026-11-30-dashboard-sis-organization-report/design.md
+      directOverride: false
+      handoffContext: openspec/changes/archive/2026-11-30-dashboard-sis-organization-report/proposal.md
+      handoffHash: f4ad99d34bc5189689854a43f4e16dd609ddd23c3ae9c5e47a12cdb46804bd63
+      isolation: current
+      language: en
+      phase: archive
+      plan: docs/superpowers/plans/2026-11-30-dashboard-sis-organization-report.md
+      reviewMode: standard
+      subagentDispatch: confirmed
+      tddMode: direct
+      verificationReport: docs/superpowers/reports/2026-11-30-dashboard-sis-organization-report-verify.md
+      verifiedAt: 2026-11-30
+      verifyFailures: 0
+      verifyMode: null
+      verifyResult: pass
+      workflow: full
+    status: running
+    sequence: 24
+    actions:
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-bd580868473a625b0cee4ac60c0ee4037ca3e40f255362c64e1bd2f071e02069
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-organization-report:1
+        input:
+          input:
+            change: dashboard-sis-organization-report
+            changeDir: openspec/changes/dashboard-sis-organization-report
+            workspaceBaseline:
+              ref: 759953b2-e020-4a4f-8475-957942671233
+          outputs: {}
+        inputHash: 5cea2ab02df7db55a94b33184bc0c1baa04213bb263d0e0dd70ff8e2a61e62ed
+        outcome:
+          actionId: dashboard-sis-organization-report:1
+          attempt: 1
+          claimToken: portable-bd580868473a625b0cee4ac60c0ee4037ca3e40f255362c64e1bd2f071e02069
+          inputHash: 5cea2ab02df7db55a94b33184bc0c1baa04213bb263d0e0dd70ff8e2a61e62ed
+          outcomeId: a5596c00-044f-4f14-9f98-f89a019ea295
+          output:
+            event: open-complete
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 47d81169d47767c178cdeab80162cc91f787caa8c2822b928df1610053d32779
+            outcomeId: a5596c00-044f-4f14-9f98-f89a019ea295
+        reconciliations: []
+        ref: comet-open
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-organization-report
+        status: succeeded
+        stepId: full.open
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-open-revalidate
+          token: portable-b6742be162b5467a6da26d003819c7892821c2eefdf898bbd7433140c2d1408f
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-organization-report:4
+        input:
+          input:
+            change: dashboard-sis-organization-report
+            changeDir: openspec/changes/dashboard-sis-organization-report
+            workspaceBaseline:
+              ref: 759953b2-e020-4a4f-8475-957942671233
+          outputs: {}
+        inputHash: 19091b021bede914e0e749a8e8be73a431b5192f7253d8663ab4eef3ebd255dd
+        outcome:
+          actionId: dashboard-sis-organization-report:4
+          attempt: 1
+          claimToken: portable-b6742be162b5467a6da26d003819c7892821c2eefdf898bbd7433140c2d1408f
+          inputHash: 19091b021bede914e0e749a8e8be73a431b5192f7253d8663ab4eef3ebd255dd
+          outcomeId: dashboard-sis-organization-report:4:1:executor-result
+          output:
+            contentHash: 19091b021bede914e0e749a8e8be73a431b5192f7253d8663ab4eef3ebd255dd
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 55e14ef345a03deb035bdb836fff763b7bc947f8e8998e9ac1bed12aae143866
+            outcomeId: dashboard-sis-organization-report:4:1:executor-result
+        reconciliations: []
+        ref: classic-open-revalidate
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-organization-report
+        status: succeeded
+        stepId: full.open.revalidate
+        type: call_tool
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-64faa37e006c9ee496471b98c93d22dfe26f7ac375b79a5ae501785628d807d1
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-organization-report:5
+        input:
+          input:
+            change: dashboard-sis-organization-report
+            changeDir: openspec/changes/dashboard-sis-organization-report
+            workspaceBaseline:
+              ref: 759953b2-e020-4a4f-8475-957942671233
+          outputs: {}
+        inputHash: f4ad99d34bc5189689854a43f4e16dd609ddd23c3ae9c5e47a12cdb46804bd63
+        outcome:
+          actionId: dashboard-sis-organization-report:5
+          attempt: 1
+          claimToken: portable-64faa37e006c9ee496471b98c93d22dfe26f7ac375b79a5ae501785628d807d1
+          inputHash: f4ad99d34bc5189689854a43f4e16dd609ddd23c3ae9c5e47a12cdb46804bd63
+          outcomeId: 33d94220-faaf-490d-8f3f-a4973b419963
+          output:
+            handoffContext: openspec/changes/dashboard-sis-organization-report/proposal.md
+            handoffHash: f4ad99d34bc5189689854a43f4e16dd609ddd23c3ae9c5e47a12cdb46804bd63
+            proposal: "Nền build là nhánh ops-fe origin/uplnd-org-report-overview-groups của
+              anh Sơn (6 commit), rebase lên origin/staging, giữ lịch sử, sửa
+              bằng commit mới. Dùng lại 5 commit (kiểu, nhãn, form vai, khung,
+              thẻ/route/menu, các màn Organization Report, drawer, giao diện
+              prototype). Bỏ phiên giả lập dev và dữ liệu giả (services/mock,
+              dev, devSession, sửa auth.ts/UserProvider) vì lệch D1 đã duyệt.
+              Sửa 8 chỗ lệch hợp đồng Backend WP4 @025ecc0: date_from/date_to,
+              mảng id thành nhiều tham số, field=user, sort_order ASC/DESC, ẩn ô
+              tìm vì members chưa có search, tên trường chỉ số,
+              meta.total_records và date_range, mã lỗi 650007/650008. Bổ sung
+              màn nhật ký thao tác (SuperAdminRoute), quyền báo cáo ở
+              PermissionDetail, cờ tắt toast nếu interceptor toast trùng. Giữ
+              quyết định của nhánh: bộ lọc Search/Reset, drawer state trong
+              component (URL thuộc change #2), hồ sơ mở trang học viên có sẵn
+              tới khi có LMS-F004, thẻ Training mở khung trống tới change #3.
+              Spec Patch report-shell: Date range áp khi bấm Search. Rủi ro:
+              rebase conflict, bảng màu --up-report-* trong libs/styles, Backend
+              chưa có search, phân công Jira khác thực tế."
+            requirementsEvidence:
+              ref: openspec/changes/dashboard-sis-organization-report
+            sourceEvidence:
+              ref: openspec/changes/dashboard-sis-organization-report
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 0d90c4f7d0a91eac3b873b05b3543368a6c77d2b83e774136b1591ab4267df37
+            outcomeId: 33d94220-faaf-490d-8f3f-a4973b419963
+        reconciliations: []
+        ref: comet-design
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-organization-report
+        status: succeeded
+        stepId: full.design.handoff
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-cd63228916a03f38d94b3ac1b3af1d4b908cb55bc7bfbf39e67fd955c8dff43c
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-organization-report:7
+        input:
+          input:
+            change: dashboard-sis-organization-report
+            changeDir: openspec/changes/dashboard-sis-organization-report
+            workspaceBaseline:
+              ref: 759953b2-e020-4a4f-8475-957942671233
+          outputs: {}
+        inputHash: 3e866efd8dbc2ea53eb40aada134f8c084125ac9ef0ba415713d5c13830dad5a
+        outcome:
+          actionId: dashboard-sis-organization-report:7
+          attempt: 1
+          claimToken: portable-cd63228916a03f38d94b3ac1b3af1d4b908cb55bc7bfbf39e67fd955c8dff43c
+          inputHash: 3e866efd8dbc2ea53eb40aada134f8c084125ac9ef0ba415713d5c13830dad5a
+          outcomeId: 31678db1-78f5-4894-9873-3f2db6d53165
+          output:
+            designDoc: openspec/changes/dashboard-sis-organization-report/design.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: fe574bbcb9f63bdd777aa76db883168bd055ab0bbfa7f7f2d703a35bce164db5
+            outcomeId: 31678db1-78f5-4894-9873-3f2db6d53165
+        reconciliations: []
+        ref: comet-design
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-organization-report
+        status: succeeded
+        stepId: full.design.document
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-cc7df16cd548ddf93385ec3fc865fc25ae1de7a1a0d778329a96b2e5902d8c12
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-organization-report:9
+        input:
+          input:
+            change: dashboard-sis-organization-report
+            changeDir: openspec/changes/dashboard-sis-organization-report
+            workspaceBaseline:
+              ref: 759953b2-e020-4a4f-8475-957942671233
+          outputs: {}
+        inputHash: e7d9595d2c03020155e2f597b6832f2affe7d766da95357a6c6a2e39c133ed0e
+        outcome:
+          actionId: dashboard-sis-organization-report:9
+          attempt: 1
+          claimToken: portable-cc7df16cd548ddf93385ec3fc865fc25ae1de7a1a0d778329a96b2e5902d8c12
+          inputHash: e7d9595d2c03020155e2f597b6832f2affe7d766da95357a6c6a2e39c133ed0e
+          outcomeId: 7073a3b7-7875-42de-876d-2bc9556fc598
+          output:
+            boundBranch: feature/report-dashboard
+            buildMode: subagent-driven-development
+            directOverride: false
+            isolation: current
+            reviewMode: standard
+            subagentDispatch: confirmed
+            tddMode: direct
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 94fb1d90a4373e3386f98dad73687aa0be0cbc6a730c25f5717521d7fdc6cd22
+            outcomeId: 7073a3b7-7875-42de-876d-2bc9556fc598
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-organization-report
+        status: succeeded
+        stepId: full.build.configure
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-cfe0c501a55581d0e61e7910e106a670e6110d4f798b410673eab8a9847b7ae0
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-organization-report:11
+        input:
+          input:
+            change: dashboard-sis-organization-report
+            changeDir: openspec/changes/dashboard-sis-organization-report
+            workspaceBaseline:
+              ref: 759953b2-e020-4a4f-8475-957942671233
+          outputs: {}
+        inputHash: 35569957892258ae17cb870b47f226e3255116a41a13e85cff6cc0db54aee935
+        outcome:
+          actionId: dashboard-sis-organization-report:11
+          attempt: 1
+          claimToken: portable-cfe0c501a55581d0e61e7910e106a670e6110d4f798b410673eab8a9847b7ae0
+          inputHash: 35569957892258ae17cb870b47f226e3255116a41a13e85cff6cc0db54aee935
+          outcomeId: a3796f05-59fc-4341-96d3-eb2c2dbe7cc2
+          output:
+            designEvidence:
+              contentHash: 3e866efd8dbc2ea53eb40aada134f8c084125ac9ef0ba415713d5c13830dad5a
+              ref: openspec/changes/dashboard-sis-organization-report/design.md
+            plan: docs/superpowers/plans/2026-11-30-dashboard-sis-organization-report.md
+            planEvidence:
+              contentHash: 35569957892258ae17cb870b47f226e3255116a41a13e85cff6cc0db54aee935
+              ref: docs/superpowers/plans/2026-11-30-dashboard-sis-organization-report.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 871124dc9bee23188c2b01b0c26f6e86ff96f7f0ccb78949a51107821f3d8194
+            outcomeId: a3796f05-59fc-4341-96d3-eb2c2dbe7cc2
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-organization-report
+        status: succeeded
+        stepId: full.build.plan
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          sessionId: sdd-2026-11-30-dashboard-sis-organization-report
+          token: portable-e98044591eaac727a1aae4be6d2b390190a01873c3a0972c4916e888ee420d08
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-organization-report:13
+        input:
+          input:
+            change: dashboard-sis-organization-report
+            changeDir: openspec/changes/dashboard-sis-organization-report
+            workspaceBaseline:
+              ref: 759953b2-e020-4a4f-8475-957942671233
+          outputs: {}
+        inputHash: e3bdeb15767064fa2510d51b0dd3eecfa7d3bdd7e39f462df8ccfb2451198090
+        outcome:
+          actionId: dashboard-sis-organization-report:13
+          attempt: 1
+          claimToken: portable-e98044591eaac727a1aae4be6d2b390190a01873c3a0972c4916e888ee420d08
+          inputHash: e3bdeb15767064fa2510d51b0dd3eecfa7d3bdd7e39f462df8ccfb2451198090
+          outcomeId: 2128aa27-e2f4-49f1-809c-879b1a310f7a
+          output:
+            checks:
+              - name: ops-fe typecheck:ops-fe (full, once at end, @74fb7d2)
+                note: Command exits 2 on the repo's pre-existing baseline (1123 errors on
+                  origin/staging-derived code); zero new error lines vs
+                  baseline; errors in branch-changed files are only libs/core
+                  types/dashboard/index.ts:175 and types/index.ts:68, both
+                  present on origin/staging.
+                result: passed
+              - name: ops-fe build:ops-fe
+                note: vite build succeeded @74fb7d2.
+                result: passed
+              - name: ops-fe lint-changed vs origin/staging
+                note: "node scripts/lint-changed.mjs origin/staging: 67 files, 0 warnings."
+                result: passed
+              - name: ops-fe lint:design-system and design-system hook
+                note: 0 errors; hook clean on the 19 files of the final fix wave.
+                result: passed
+              - name: Segment and whole-branch code review
+                note: Segment A/E reviews, controller diff reviews B/C/D, final whole-branch
+                  review (opus) with 5 Important fixed and re-review Approved.
+                result: passed
+              - name: Browser checks (Keycloak + BE WP0-WP4, 8-section checklist)
+                note: Run by the user, reported OK on 2026-11-30.
+                result: passed
+            event: build-complete
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: d897c2da680fa909dfc633787f1e36c2c7591874e45d75bdabeef7df387997c5
+            outcomeId: 2128aa27-e2f4-49f1-809c-879b1a310f7a
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-organization-report
+        status: succeeded
+        stepId: full.build.execute
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-b0d7493771fd89226f32653dbcef9a0b03cafb1a38c49eeb102718eb174256b9
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-organization-report:14
+        input:
+          input:
+            change: dashboard-sis-organization-report
+            changeDir: openspec/changes/dashboard-sis-organization-report
+            workspaceBaseline:
+              ref: 759953b2-e020-4a4f-8475-957942671233
+          outputs: {}
+        inputHash: 595a2f6bf37c3c2ad62cc4aa2cf0ab916c39a860e39e422e2a99677a09c89e2a
+        outcome:
+          actionId: dashboard-sis-organization-report:14
+          attempt: 1
+          claimToken: portable-b0d7493771fd89226f32653dbcef9a0b03cafb1a38c49eeb102718eb174256b9
+          inputHash: 595a2f6bf37c3c2ad62cc4aa2cf0ab916c39a860e39e422e2a99677a09c89e2a
+          outcomeId: c50c54c2-59b5-4d59-80e3-98a606f16ede
+          output:
+            event: verify-fail
+            reason: "Spec verify WARNING W1 (StatusTile: per-figure definition tooltips for
+              Not started/In progress/Completed/Overdue, Behind schedule tooltip
+              missing 'Unit: enrollments'), W2 (ReportFilterBar missing 'Date
+              range' label), W5 (hard-coded rgba in ReportMetrics.scss); user
+              chose to fix before archive. W3, W4 accepted as deviations
+              (carried to change #2)."
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 60e165b96c33982fc6d7f8e97262648a69085a2a84899efee1b4c3cce3511812
+            outcomeId: c50c54c2-59b5-4d59-80e3-98a606f16ede
+        reconciliations: []
+        ref: comet-verify
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-organization-report
+        status: succeeded
+        stepId: full.verify.run
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-934086c6370af65beff4bae1bbea63fd2280b6a90fb1ed0fc60d24727a7d3591
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-organization-report:15
+        input:
+          input:
+            change: dashboard-sis-organization-report
+            changeDir: openspec/changes/dashboard-sis-organization-report
+            workspaceBaseline:
+              ref: 759953b2-e020-4a4f-8475-957942671233
+          outputs: {}
+        inputHash: 3b42b4cd5f7c9aaf5305adfa8f71915911684a89abfb978eafbfa40ee8300e42
+        outcome:
+          actionId: dashboard-sis-organization-report:15
+          attempt: 1
+          claimToken: portable-934086c6370af65beff4bae1bbea63fd2280b6a90fb1ed0fc60d24727a7d3591
+          inputHash: 3b42b4cd5f7c9aaf5305adfa8f71915911684a89abfb978eafbfa40ee8300e42
+          outcomeId: da289137-08cf-4381-aa32-3ba7fb1e2c5a
+          output:
+            designEvidence:
+              contentHash: 3e866efd8dbc2ea53eb40aada134f8c084125ac9ef0ba415713d5c13830dad5a
+              ref: openspec/changes/dashboard-sis-organization-report/design.md
+            plan: docs/superpowers/plans/2026-11-30-dashboard-sis-organization-report.md
+            planEvidence:
+              contentHash: 3b42b4cd5f7c9aaf5305adfa8f71915911684a89abfb978eafbfa40ee8300e42
+              ref: docs/superpowers/plans/2026-11-30-dashboard-sis-organization-report.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 08bf43307ca26769ffdec792ce2812d900cf13d75cacb1956cccf1d18ca2195f
+            outcomeId: da289137-08cf-4381-aa32-3ba7fb1e2c5a
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-organization-report
+        status: succeeded
+        stepId: full.build.plan
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          sessionId: sdd-2026-11-30-dashboard-sis-organization-report
+          token: portable-4eb8b56d9bcc7bbdb63f656e8f855e34c89d046f2d25420f6f21f8388f07ce64
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-organization-report:17
+        input:
+          input:
+            change: dashboard-sis-organization-report
+            changeDir: openspec/changes/dashboard-sis-organization-report
+            workspaceBaseline:
+              ref: 759953b2-e020-4a4f-8475-957942671233
+          outputs: {}
+        inputHash: af110b0af73e86b76bb91c29c92046b92fa60fe6b018f4b73ad92104b1e9d6aa
+        outcome:
+          actionId: dashboard-sis-organization-report:17
+          attempt: 1
+          claimToken: portable-4eb8b56d9bcc7bbdb63f656e8f855e34c89d046f2d25420f6f21f8388f07ce64
+          inputHash: af110b0af73e86b76bb91c29c92046b92fa60fe6b018f4b73ad92104b1e9d6aa
+          outcomeId: 5664acc1-a523-4a79-9479-0dbde53dd533
+          output:
+            checks:
+              - name: ops-fe typecheck:ops-fe (full, once at end, @74fb7d2)
+                note: Exits 2 on the repo's pre-existing baseline (1123 errors); zero new error
+                  lines vs staging. Verify fixes (98d4693..b274011) touch
+                  JSX/SCSS only; full typecheck not re-run by user decision.
+                result: passed
+              - name: ops-fe build:ops-fe @b274011
+                note: vite build succeeded after the verify fixes.
+                result: passed
+              - name: ops-fe lint-changed vs origin/staging @b274011
+                note: 67 files, 0 warnings.
+                result: passed
+              - name: Design-system hook on changed files @b274011
+                note: Exit 0.
+                result: passed
+              - name: Code review (segments, whole-branch, verify-fix diff)
+                note: Final whole-branch review fixes re-reviewed Approved; verify-fix diff (5
+                  files) reviewed by controller.
+                result: passed
+              - name: Browser checks (Keycloak + BE, 8-section checklist)
+                note: Run by the user, reported OK on 2026-11-30 (before verify fixes; W1/W2
+                  visual to recheck in verify notes).
+                result: passed
+            event: build-complete
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 35ead22c6959212f7b10c3411c8ef13f7295c7d1b920c0edc8cc352597c153dc
+            outcomeId: 5664acc1-a523-4a79-9479-0dbde53dd533
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-organization-report
+        status: succeeded
+        stepId: full.build.execute
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-5d0ce79602c07c3f57637477700ecb3c363327dfac5e577e5d1826946bd80577
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-organization-report:18
+        input:
+          input:
+            change: dashboard-sis-organization-report
+            changeDir: openspec/changes/dashboard-sis-organization-report
+            workspaceBaseline:
+              ref: 759953b2-e020-4a4f-8475-957942671233
+          outputs: {}
+        inputHash: 43bd109cba6328b9f58c77535f5aeb2f6c586e8c176da2e255709e3705f40f71
+        outcome:
+          actionId: dashboard-sis-organization-report:18
+          attempt: 1
+          claimToken: portable-5d0ce79602c07c3f57637477700ecb3c363327dfac5e577e5d1826946bd80577
+          inputHash: 43bd109cba6328b9f58c77535f5aeb2f6c586e8c176da2e255709e3705f40f71
+          outcomeId: 7d66af7f-d785-4243-a307-c444fa092133
+          output:
+            checks:
+              - name: Independent spec verification (4 capabilities, 31 requirements, 60
+                  scenarios)
+                note: 0 CRITICAL; W1, W2, W5 fixed in 98d4693..b274011; W3, W4 accepted
+                  deviations; report
+                  docs/superpowers/reports/2026-11-30-dashboard-sis-organization-report-spec-verify.md.
+                result: passed
+              - name: Final whole-branch code review (independent)
+                note: 5 Important fixed, re-review Approved; verify-fix diff reviewed by
+                  controller.
+                result: passed
+              - name: ops-fe typecheck:ops-fe (full)
+                note: "@74fb7d2: zero new error lines vs staging (1123 pre-existing). Verify
+                  fixes JSX/SCSS only; not re-run by user decision."
+                result: passed
+              - name: ops-fe lint-changed vs origin/staging @b274011
+                note: 67 files, 0 warnings; design-system hook clean.
+                result: passed
+              - name: ops-fe build:ops-fe
+                note: Re-run by this guard command.
+                result: passed
+              - name: Browser checks (Keycloak + BE)
+                note: 8-section checklist run by the user, reported OK on 2026-11-30.
+                result: passed
+              - name: AC2.4 learner account without Ops role
+                note: No suitable account in the available environment; recorded in the verify
+                  report.
+                result: not-run
+            event: verification-ready
+            verificationReport: docs/superpowers/reports/2026-11-30-dashboard-sis-organization-report-verify.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 92f7c9f0938db3f0008746faa5d920299145707f93997226e796562774a2f206
+            outcomeId: 7d66af7f-d785-4243-a307-c444fa092133
+        reconciliations: []
+        ref: comet-verify
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-organization-report
+        status: succeeded
+        stepId: full.verify.run
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-84305b067e49793d86cdd2bfc9aa595ab748e59b57b64a7da7c0249539d383ae
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-organization-report:20
+        input:
+          input:
+            change: dashboard-sis-organization-report
+            changeDir: openspec/changes/dashboard-sis-organization-report
+            workspaceBaseline:
+              ref: 759953b2-e020-4a4f-8475-957942671233
+          outputs: {}
+        inputHash: 33f4b1b65300577fe6dc87b3938789f900954aee259bef01339a08d811238041
+        outcome:
+          actionId: dashboard-sis-organization-report:20
+          attempt: 1
+          claimToken: portable-84305b067e49793d86cdd2bfc9aa595ab748e59b57b64a7da7c0249539d383ae
+          inputHash: 33f4b1b65300577fe6dc87b3938789f900954aee259bef01339a08d811238041
+          outcomeId: 78e15d35-f6f7-4278-8849-7edaa1f10533
+          output:
+            prBaseBranch: main
+            remote: origin
+            summary: "Archive LMS-F003 change #1 dashboard-sis-organization-report: move the
+              change to openspec/changes/archive/, merge 4 delta specs
+              (report-access, report-shell, organization-report,
+              report-audit-log) into openspec/specs/uplnd/dashboard-sis/,
+              register them in openspec/products.yaml, and commit with the plan
+              and reports. Code already pushed in ops-fe
+              feature/report-dashboard @b274011a3."
+            targetBranch: feature/report-dashboard
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 7714458ef2b797ed6c3e29a5e69775f2491690ef166e557a7bcb3184987058bf
+            outcomeId: 78e15d35-f6f7-4278-8849-7edaa1f10533
+        reconciliations: []
+        ref: comet-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-organization-report
+        status: succeeded
+        stepId: full.archive.prepare
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-archive-preflight
+          token: portable-d0705b7584554ebb8102b8ae8829b53d25de7ea8f790b6876e2bdcdba91d1497
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-organization-report:22
+        input:
+          input:
+            change: dashboard-sis-organization-report
+            changeDir: openspec/changes/dashboard-sis-organization-report
+            workspaceBaseline:
+              ref: 759953b2-e020-4a4f-8475-957942671233
+          outputs: {}
+        inputHash: 7daed3c4586b0f80b7fcff779dc81ded664882941cbfab5d061bb697781b2c72
+        outcome:
+          actionId: dashboard-sis-organization-report:22
+          attempt: 1
+          claimToken: portable-d0705b7584554ebb8102b8ae8829b53d25de7ea8f790b6876e2bdcdba91d1497
+          inputHash: 7daed3c4586b0f80b7fcff779dc81ded664882941cbfab5d061bb697781b2c72
+          outcomeId: 3e601f35-2a3c-4ae8-9063-8b6ed948daa5
+          output:
+            baseCommit: bc3a5d9a2f79ad5ba3561378ae067b6b62d274e6
+            deliveryAction: push
+            deliveryPaths: []
+            prBaseBranch: main
+            remote: origin
+            remoteIdentity: 3297a9e585ad2c1ee9576132a1418bc2b6cfcfb0322097abf83cde115827832e
+            targetBranch: feature/report-dashboard
+            verifiedBranch: feature/report-dashboard
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 742ecef570ead5aed89707f6f97e64e7faa81d0dcabe3267118fd6bed0ec24ae
+            outcomeId: 3e601f35-2a3c-4ae8-9063-8b6ed948daa5
+        reconciliations: []
+        ref: classic-archive-preflight
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-organization-report
+        status: succeeded
+        stepId: full.archive.preflight
+        type: call_tool
+      - attempt: 1
+        claim:
+          executorId: comet-classic-archive
+          token: portable-9bd923f845597e2257d1be8bd6d4fa25f38e640e607070c3b6c50236ff626117
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-organization-report:23
+        input:
+          input:
+            change: dashboard-sis-organization-report
+            changeDir: openspec/changes/dashboard-sis-organization-report
+            workspaceBaseline:
+              ref: 759953b2-e020-4a4f-8475-957942671233
+          outputs: {}
+        inputHash: a511de2ead7549d375014d6721741993afb310ffcfaabb823950615287daf01b
+        outcome:
+          actionId: dashboard-sis-organization-report:23
+          artifacts: []
+          attempt: 1
+          claimToken: portable-9bd923f845597e2257d1be8bd6d4fa25f38e640e607070c3b6c50236ff626117
+          inputHash: a511de2ead7549d375014d6721741993afb310ffcfaabb823950615287daf01b
+          outcomeId: 4a6c9494-6548-4af9-8719-1e7cf381d795
+          output:
+            archiveDirectory: openspec/changes/archive/2026-11-30-dashboard-sis-organization-report
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 174476d6ea26d7f209b331c2b95960f12cec4e4fd5bff31f5b347f5dfaf4c738
+            outcomeId: 4a6c9494-6548-4af9-8719-1e7cf381d795
+        reconciliations: []
+        ref: classic-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-organization-report
+        status: succeeded
+        stepId: full.archive.execute
+        type: call_tool
+      - attempt: 1
+        id: dashboard-sis-organization-report:24
+        input:
+          input:
+            change: dashboard-sis-organization-report
+            changeDir: openspec/changes/dashboard-sis-organization-report
+            workspaceBaseline:
+              ref: 759953b2-e020-4a4f-8475-957942671233
+          outputs: {}
+        inputHash: 2a63c774ad0e504d0cf63b18d26c42e4a8103232745b3d7f4dc509931bbb73ec
+        protocolVersion: 1
+        receipts: []
+        reconciliations: []
+        ref: comet-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-organization-report
+        status: pending
+        stepId: full.archive.deliver
+        type: invoke_skill
+    actionContexts:
+      dashboard-sis-organization-report:1:
+        results: {}
+        sequence: 1
+      dashboard-sis-organization-report:11:
+        results: {}
+        sequence: 11
+      dashboard-sis-organization-report:13:
+        results: {}
+        sequence: 13
+      dashboard-sis-organization-report:14:
+        results: {}
+        sequence: 14
+      dashboard-sis-organization-report:15:
+        results: {}
+        sequence: 15
+      dashboard-sis-organization-report:17:
+        results: {}
+        sequence: 17
+      dashboard-sis-organization-report:18:
+        results: {}
+        sequence: 18
+      dashboard-sis-organization-report:20:
+        results: {}
+        sequence: 20
+      dashboard-sis-organization-report:22:
+        results: {}
+        sequence: 22
+      dashboard-sis-organization-report:23:
+        results: {}
+        sequence: 23
+      dashboard-sis-organization-report:24:
+        results: {}
+        sequence: 24
+      dashboard-sis-organization-report:4:
+        results: {}
+        sequence: 4
+      dashboard-sis-organization-report:5:
+        results: {}
+        sequence: 5
+      dashboard-sis-organization-report:7:
+        results: {}
+        sequence: 7
+      dashboard-sis-organization-report:9:
+        results: {}
+        sequence: 9
+    waits:
+      - id: dashboard-sis-organization-report:3
+        stepId: full.open.confirm
+        sequence: 3
+        status: resolved
+        proposal:
+          input:
+            change: dashboard-sis-organization-report
+            changeDir: openspec/changes/dashboard-sis-organization-report
+            workspaceBaseline:
+              ref: 759953b2-e020-4a4f-8475-957942671233
+          outputs:
+            full.open:
+              event: open-complete
+            full.open.evidence:
+              contentHash: 5cea2ab02df7db55a94b33184bc0c1baa04213bb263d0e0dd70ff8e2a61e62ed
+              ref: openspec/changes/dashboard-sis-organization-report
+        proposalHash: 2e29af00f11adbaffbc87040d2c745089c5b193a1bf1d5ac4499ac71c8496c1e
+        choices:
+          - approved
+          - rejected
+        results: {}
+        decision:
+          id: classic-open-5cea2ab02df7db55a94b33184bc0c1baa04213bb263d0e0dd70ff8e2a61e62ed
+          choice: approved
+          proposalHash: 2e29af00f11adbaffbc87040d2c745089c5b193a1bf1d5ac4499ac71c8496c1e
+      - id: dashboard-sis-organization-report:6
+        stepId: full.design.confirm
+        sequence: 6
+        status: resolved
+        proposal:
+          input:
+            change: dashboard-sis-organization-report
+            changeDir: openspec/changes/dashboard-sis-organization-report
+            workspaceBaseline:
+              ref: 759953b2-e020-4a4f-8475-957942671233
+          outputs:
+            full.design.handoff:
+              handoffContext: openspec/changes/dashboard-sis-organization-report/proposal.md
+              handoffHash: f4ad99d34bc5189689854a43f4e16dd609ddd23c3ae9c5e47a12cdb46804bd63
+              proposal: "Nền build là nhánh ops-fe origin/uplnd-org-report-overview-groups của
+                anh Sơn (6 commit), rebase lên origin/staging, giữ lịch sử, sửa
+                bằng commit mới. Dùng lại 5 commit (kiểu, nhãn, form vai, khung,
+                thẻ/route/menu, các màn Organization Report, drawer, giao diện
+                prototype). Bỏ phiên giả lập dev và dữ liệu giả (services/mock,
+                dev, devSession, sửa auth.ts/UserProvider) vì lệch D1 đã duyệt.
+                Sửa 8 chỗ lệch hợp đồng Backend WP4 @025ecc0: date_from/date_to,
+                mảng id thành nhiều tham số, field=user, sort_order ASC/DESC, ẩn
+                ô tìm vì members chưa có search, tên trường chỉ số,
+                meta.total_records và date_range, mã lỗi 650007/650008. Bổ sung
+                màn nhật ký thao tác (SuperAdminRoute), quyền báo cáo ở
+                PermissionDetail, cờ tắt toast nếu interceptor toast trùng. Giữ
+                quyết định của nhánh: bộ lọc Search/Reset, drawer state trong
+                component (URL thuộc change #2), hồ sơ mở trang học viên có sẵn
+                tới khi có LMS-F004, thẻ Training mở khung trống tới change #3.
+                Spec Patch report-shell: Date range áp khi bấm Search. Rủi ro:
+                rebase conflict, bảng màu --up-report-* trong libs/styles,
+                Backend chưa có search, phân công Jira khác thực tế."
+              requirementsEvidence:
+                ref: openspec/changes/dashboard-sis-organization-report
+              sourceEvidence:
+                ref: openspec/changes/dashboard-sis-organization-report
+        proposalHash: c159e1f01b304af77ee608e3a60f62ffcdc1cadcf731f4bdccbabfcfd48b27b0
+        choices:
+          - approved
+          - rejected
+        results: {}
+        decision:
+          id: classic-design-c159e1f01b304af77ee608e3a60f62ffcdc1cadcf731f4bdccbabfcfd48b27b0-approved
+          choice: approved
+          proposalHash: c159e1f01b304af77ee608e3a60f62ffcdc1cadcf731f4bdccbabfcfd48b27b0
+      - id: dashboard-sis-organization-report:10
+        stepId: full.build.confirm
+        sequence: 10
+        status: resolved
+        proposal:
+          input:
+            change: dashboard-sis-organization-report
+            changeDir: openspec/changes/dashboard-sis-organization-report
+            workspaceBaseline:
+              ref: 759953b2-e020-4a4f-8475-957942671233
+          outputs:
+            full.build.configure:
+              boundBranch: feature/report-dashboard
+              buildMode: subagent-driven-development
+              directOverride: false
+              isolation: current
+              reviewMode: standard
+              subagentDispatch: confirmed
+              tddMode: direct
+        proposalHash: a8c035ec4c740e047bed7499e8f1cff8a0836b4b6eacf3ebad7416a39380543d
+        choices:
+          - approved
+          - rejected
+        results: {}
+        decision:
+          id: ace68e5d-4fa7-47d8-b330-9c3fb227b4cd
+          choice: approved
+          proposalHash: a8c035ec4c740e047bed7499e8f1cff8a0836b4b6eacf3ebad7416a39380543d
+      - id: dashboard-sis-organization-report:21
+        stepId: full.archive.confirm
+        sequence: 21
+        status: resolved
+        proposal:
+          input:
+            change: dashboard-sis-organization-report
+            changeDir: openspec/changes/dashboard-sis-organization-report
+            workspaceBaseline:
+              ref: 759953b2-e020-4a4f-8475-957942671233
+          outputs:
+            full.archive.prepare:
+              prBaseBranch: main
+              remote: origin
+              summary: "Archive LMS-F003 change #1 dashboard-sis-organization-report: move the
+                change to openspec/changes/archive/, merge 4 delta specs
+                (report-access, report-shell, organization-report,
+                report-audit-log) into openspec/specs/uplnd/dashboard-sis/,
+                register them in openspec/products.yaml, and commit with the
+                plan and reports. Code already pushed in ops-fe
+                feature/report-dashboard @b274011a3."
+              targetBranch: feature/report-dashboard
+        proposalHash: 496f146c77288a7cb228430d3304d680451e6ac9c8fd16b32a9950ecb990d61e
+        choices:
+          - local
+          - push
+          - pr
+          - reverify
+          - later
+        results: {}
+        decision:
+          id: classic-archive-496f146c77288a7cb228430d3304d680451e6ac9c8fd16b32a9950ecb990d61e-push
+          choice: push
+          proposalHash: 496f146c77288a7cb228430d3304d680451e6ac9c8fd16b32a9950ecb990d61e
+    evidenceWaits:
+      - id: dashboard-sis-organization-report:2
+        stepId: full.open.evidence
+        sequence: 2
+        kind: classic-open-artifacts
+        status: resolved
+        results: {}
+        receipt:
+          ref: openspec/changes/dashboard-sis-organization-report
+          contentHash: 5cea2ab02df7db55a94b33184bc0c1baa04213bb263d0e0dd70ff8e2a61e62ed
+          submissionId: 6012c834-a4d5-4f5c-901f-1e7bcb64fcc3
+      - id: dashboard-sis-organization-report:8
+        stepId: full.design.evidence
+        sequence: 8
+        kind: classic-design-document
+        status: resolved
+        results: {}
+        receipt:
+          ref: openspec/changes/dashboard-sis-organization-report/design.md
+          contentHash: 3e866efd8dbc2ea53eb40aada134f8c084125ac9ef0ba415713d5c13830dad5a
+          submissionId: 991a43f5-76e6-48a2-a03a-88c5569131a1
+      - id: dashboard-sis-organization-report:12
+        stepId: full.build.plan.evidence
+        sequence: 12
+        kind: classic-build-plan
+        status: resolved
+        results: {}
+        receipt:
+          ref: docs/superpowers/plans/2026-11-30-dashboard-sis-organization-report.md
+          contentHash: 35569957892258ae17cb870b47f226e3255116a41a13e85cff6cc0db54aee935
+          submissionId: cf9b3b81-c588-42ce-b108-e2760b05f19b
+      - id: dashboard-sis-organization-report:16
+        stepId: full.build.plan.evidence
+        sequence: 16
+        kind: classic-build-plan
+        status: resolved
+        results: {}
+        receipt:
+          ref: docs/superpowers/plans/2026-11-30-dashboard-sis-organization-report.md
+          contentHash: 3b42b4cd5f7c9aaf5305adfa8f71915911684a89abfb978eafbfa40ee8300e42
+          submissionId: 2f5717e8-5cae-4ce0-9170-7bfaa9a3128d
+      - id: dashboard-sis-organization-report:19
+        stepId: full.verify.report.evidence
+        sequence: 19
+        kind: classic-verification-report
+        status: resolved
+        results: {}
+        receipt:
+          ref: docs/superpowers/reports/2026-11-30-dashboard-sis-organization-report-verify.md
+          contentHash: 43bd109cba6328b9f58c77535f5aeb2f6c586e8c176da2e255709e3705f40f71
+          submissionId: 0886f417-39ff-4584-a624-20c7ab98e9ff
+    ready: []
+    joins: {}
+    outputs: {}
+    children: []
+    lineage: []
+  sourceRevision: 38
+  sourceHash: d2ae96c67ffefed56a201f3145994182841eb61e874769597f84bb6e72939984
+  pool:
+    version: 3
+    values:
+      - event: open-complete
+      - choice: approved
+        proposal:
+          input:
+            change: dashboard-sis-organization-report
+            changeDir: openspec/changes/dashboard-sis-organization-report
+            workspaceBaseline:
+              ref: 759953b2-e020-4a4f-8475-957942671233
+          outputs:
+            full.open:
+              event: open-complete
+            full.open.evidence:
+              contentHash: 5cea2ab02df7db55a94b33184bc0c1baa04213bb263d0e0dd70ff8e2a61e62ed
+              ref: openspec/changes/dashboard-sis-organization-report
+      - contentHash: 5cea2ab02df7db55a94b33184bc0c1baa04213bb263d0e0dd70ff8e2a61e62ed
+        ref: openspec/changes/dashboard-sis-organization-report
+      - contentHash: 19091b021bede914e0e749a8e8be73a431b5192f7253d8663ab4eef3ebd255dd
+      - choice: approved
+        proposal:
+          input:
+            change: dashboard-sis-organization-report
+            changeDir: openspec/changes/dashboard-sis-organization-report
+            workspaceBaseline:
+              ref: 759953b2-e020-4a4f-8475-957942671233
+          outputs:
+            full.design.handoff:
+              handoffContext: openspec/changes/dashboard-sis-organization-report/proposal.md
+              handoffHash: f4ad99d34bc5189689854a43f4e16dd609ddd23c3ae9c5e47a12cdb46804bd63
+              proposal: "Nền build là nhánh ops-fe origin/uplnd-org-report-overview-groups của
+                anh Sơn (6 commit), rebase lên origin/staging, giữ lịch sử, sửa
+                bằng commit mới. Dùng lại 5 commit (kiểu, nhãn, form vai, khung,
+                thẻ/route/menu, các màn Organization Report, drawer, giao diện
+                prototype). Bỏ phiên giả lập dev và dữ liệu giả (services/mock,
+                dev, devSession, sửa auth.ts/UserProvider) vì lệch D1 đã duyệt.
+                Sửa 8 chỗ lệch hợp đồng Backend WP4 @025ecc0: date_from/date_to,
+                mảng id thành nhiều tham số, field=user, sort_order ASC/DESC, ẩn
+                ô tìm vì members chưa có search, tên trường chỉ số,
+                meta.total_records và date_range, mã lỗi 650007/650008. Bổ sung
+                màn nhật ký thao tác (SuperAdminRoute), quyền báo cáo ở
+                PermissionDetail, cờ tắt toast nếu interceptor toast trùng. Giữ
+                quyết định của nhánh: bộ lọc Search/Reset, drawer state trong
+                component (URL thuộc change #2), hồ sơ mở trang học viên có sẵn
+                tới khi có LMS-F004, thẻ Training mở khung trống tới change #3.
+                Spec Patch report-shell: Date range áp khi bấm Search. Rủi ro:
+                rebase conflict, bảng màu --up-report-* trong libs/styles,
+                Backend chưa có search, phân công Jira khác thực tế."
+              requirementsEvidence:
+                ref: openspec/changes/dashboard-sis-organization-report
+              sourceEvidence:
+                ref: openspec/changes/dashboard-sis-organization-report
+      - handoffContext: openspec/changes/dashboard-sis-organization-report/proposal.md
+        handoffHash: f4ad99d34bc5189689854a43f4e16dd609ddd23c3ae9c5e47a12cdb46804bd63
+        proposal: "Nền build là nhánh ops-fe origin/uplnd-org-report-overview-groups của
+          anh Sơn (6 commit), rebase lên origin/staging, giữ lịch sử, sửa bằng
+          commit mới. Dùng lại 5 commit (kiểu, nhãn, form vai, khung,
+          thẻ/route/menu, các màn Organization Report, drawer, giao diện
+          prototype). Bỏ phiên giả lập dev và dữ liệu giả (services/mock, dev,
+          devSession, sửa auth.ts/UserProvider) vì lệch D1 đã duyệt. Sửa 8 chỗ
+          lệch hợp đồng Backend WP4 @025ecc0: date_from/date_to, mảng id thành
+          nhiều tham số, field=user, sort_order ASC/DESC, ẩn ô tìm vì members
+          chưa có search, tên trường chỉ số, meta.total_records và date_range,
+          mã lỗi 650007/650008. Bổ sung màn nhật ký thao tác (SuperAdminRoute),
+          quyền báo cáo ở PermissionDetail, cờ tắt toast nếu interceptor toast
+          trùng. Giữ quyết định của nhánh: bộ lọc Search/Reset, drawer state
+          trong component (URL thuộc change #2), hồ sơ mở trang học viên có sẵn
+          tới khi có LMS-F004, thẻ Training mở khung trống tới change #3. Spec
+          Patch report-shell: Date range áp khi bấm Search. Rủi ro: rebase
+          conflict, bảng màu --up-report-* trong libs/styles, Backend chưa có
+          search, phân công Jira khác thực tế."
+        requirementsEvidence:
+          ref: openspec/changes/dashboard-sis-organization-report
+        sourceEvidence:
+          ref: openspec/changes/dashboard-sis-organization-report
+      - designDoc: openspec/changes/dashboard-sis-organization-report/design.md
+      - contentHash: 3e866efd8dbc2ea53eb40aada134f8c084125ac9ef0ba415713d5c13830dad5a
+        ref: openspec/changes/dashboard-sis-organization-report/design.md
+      - boundBranch: feature/report-dashboard
+        buildMode: subagent-driven-development
+        directOverride: false
+        isolation: current
+        reviewMode: standard
+        subagentDispatch: confirmed
+        tddMode: direct
+      - choice: approved
+        proposal:
+          input:
+            change: dashboard-sis-organization-report
+            changeDir: openspec/changes/dashboard-sis-organization-report
+            workspaceBaseline:
+              ref: 759953b2-e020-4a4f-8475-957942671233
+          outputs:
+            full.build.configure:
+              boundBranch: feature/report-dashboard
+              buildMode: subagent-driven-development
+              directOverride: false
+              isolation: current
+              reviewMode: standard
+              subagentDispatch: confirmed
+              tddMode: direct
+      - designEvidence:
+          contentHash: 3e866efd8dbc2ea53eb40aada134f8c084125ac9ef0ba415713d5c13830dad5a
+          ref: openspec/changes/dashboard-sis-organization-report/design.md
+        plan: docs/superpowers/plans/2026-11-30-dashboard-sis-organization-report.md
+        planEvidence:
+          contentHash: 35569957892258ae17cb870b47f226e3255116a41a13e85cff6cc0db54aee935
+          ref: docs/superpowers/plans/2026-11-30-dashboard-sis-organization-report.md
+      - contentHash: 35569957892258ae17cb870b47f226e3255116a41a13e85cff6cc0db54aee935
+        ref: docs/superpowers/plans/2026-11-30-dashboard-sis-organization-report.md
+      - checks:
+          - name: ops-fe typecheck:ops-fe (full, once at end, @74fb7d2)
+            note: Command exits 2 on the repo's pre-existing baseline (1123 errors on
+              origin/staging-derived code); zero new error lines vs baseline;
+              errors in branch-changed files are only libs/core
+              types/dashboard/index.ts:175 and types/index.ts:68, both present
+              on origin/staging.
+            result: passed
+          - name: ops-fe build:ops-fe
+            note: vite build succeeded @74fb7d2.
+            result: passed
+          - name: ops-fe lint-changed vs origin/staging
+            note: "node scripts/lint-changed.mjs origin/staging: 67 files, 0 warnings."
+            result: passed
+          - name: ops-fe lint:design-system and design-system hook
+            note: 0 errors; hook clean on the 19 files of the final fix wave.
+            result: passed
+          - name: Segment and whole-branch code review
+            note: Segment A/E reviews, controller diff reviews B/C/D, final whole-branch
+              review (opus) with 5 Important fixed and re-review Approved.
+            result: passed
+          - name: Browser checks (Keycloak + BE WP0-WP4, 8-section checklist)
+            note: Run by the user, reported OK on 2026-11-30.
+            result: passed
+        event: build-complete
+      - event: verify-fail
+        reason: "Spec verify WARNING W1 (StatusTile: per-figure definition tooltips for
+          Not started/In progress/Completed/Overdue, Behind schedule tooltip
+          missing 'Unit: enrollments'), W2 (ReportFilterBar missing 'Date range'
+          label), W5 (hard-coded rgba in ReportMetrics.scss); user chose to fix
+          before archive. W3, W4 accepted as deviations (carried to change #2)."
+      - designEvidence:
+          contentHash: 3e866efd8dbc2ea53eb40aada134f8c084125ac9ef0ba415713d5c13830dad5a
+          ref: openspec/changes/dashboard-sis-organization-report/design.md
+        plan: docs/superpowers/plans/2026-11-30-dashboard-sis-organization-report.md
+        planEvidence:
+          contentHash: 3b42b4cd5f7c9aaf5305adfa8f71915911684a89abfb978eafbfa40ee8300e42
+          ref: docs/superpowers/plans/2026-11-30-dashboard-sis-organization-report.md
+      - contentHash: 3b42b4cd5f7c9aaf5305adfa8f71915911684a89abfb978eafbfa40ee8300e42
+        ref: docs/superpowers/plans/2026-11-30-dashboard-sis-organization-report.md
+      - checks:
+          - name: ops-fe typecheck:ops-fe (full, once at end, @74fb7d2)
+            note: Exits 2 on the repo's pre-existing baseline (1123 errors); zero new error
+              lines vs staging. Verify fixes (98d4693..b274011) touch JSX/SCSS
+              only; full typecheck not re-run by user decision.
+            result: passed
+          - name: ops-fe build:ops-fe @b274011
+            note: vite build succeeded after the verify fixes.
+            result: passed
+          - name: ops-fe lint-changed vs origin/staging @b274011
+            note: 67 files, 0 warnings.
+            result: passed
+          - name: Design-system hook on changed files @b274011
+            note: Exit 0.
+            result: passed
+          - name: Code review (segments, whole-branch, verify-fix diff)
+            note: Final whole-branch review fixes re-reviewed Approved; verify-fix diff (5
+              files) reviewed by controller.
+            result: passed
+          - name: Browser checks (Keycloak + BE, 8-section checklist)
+            note: Run by the user, reported OK on 2026-11-30 (before verify fixes; W1/W2
+              visual to recheck in verify notes).
+            result: passed
+        event: build-complete
+      - contentHash: 43bd109cba6328b9f58c77535f5aeb2f6c586e8c176da2e255709e3705f40f71
+        ref: docs/superpowers/reports/2026-11-30-dashboard-sis-organization-report-verify.md
+      - checks:
+          - name: Independent spec verification (4 capabilities, 31 requirements, 60
+              scenarios)
+            note: 0 CRITICAL; W1, W2, W5 fixed in 98d4693..b274011; W3, W4 accepted
+              deviations; report
+              docs/superpowers/reports/2026-11-30-dashboard-sis-organization-report-spec-verify.md.
+            result: passed
+          - name: Final whole-branch code review (independent)
+            note: 5 Important fixed, re-review Approved; verify-fix diff reviewed by
+              controller.
+            result: passed
+          - name: ops-fe typecheck:ops-fe (full)
+            note: "@74fb7d2: zero new error lines vs staging (1123 pre-existing). Verify
+              fixes JSX/SCSS only; not re-run by user decision."
+            result: passed
+          - name: ops-fe lint-changed vs origin/staging @b274011
+            note: 67 files, 0 warnings; design-system hook clean.
+            result: passed
+          - name: ops-fe build:ops-fe
+            note: Re-run by this guard command.
+            result: passed
+          - name: Browser checks (Keycloak + BE)
+            note: 8-section checklist run by the user, reported OK on 2026-11-30.
+            result: passed
+          - name: AC2.4 learner account without Ops role
+            note: No suitable account in the available environment; recorded in the verify
+              report.
+            result: not-run
+        event: verification-ready
+        verificationReport: docs/superpowers/reports/2026-11-30-dashboard-sis-organization-report-verify.md
+      - choice: push
+        proposal:
+          input:
+            change: dashboard-sis-organization-report
+            changeDir: openspec/changes/dashboard-sis-organization-report
+            workspaceBaseline:
+              ref: 759953b2-e020-4a4f-8475-957942671233
+          outputs:
+            full.archive.prepare:
+              prBaseBranch: main
+              remote: origin
+              summary: "Archive LMS-F003 change #1 dashboard-sis-organization-report: move the
+                change to openspec/changes/archive/, merge 4 delta specs
+                (report-access, report-shell, organization-report,
+                report-audit-log) into openspec/specs/uplnd/dashboard-sis/,
+                register them in openspec/products.yaml, and commit with the
+                plan and reports. Code already pushed in ops-fe
+                feature/report-dashboard @b274011a3."
+              targetBranch: feature/report-dashboard
+      - prBaseBranch: main
+        remote: origin
+        summary: "Archive LMS-F003 change #1 dashboard-sis-organization-report: move the
+          change to openspec/changes/archive/, merge 4 delta specs
+          (report-access, report-shell, organization-report, report-audit-log)
+          into openspec/specs/uplnd/dashboard-sis/, register them in
+          openspec/products.yaml, and commit with the plan and reports. Code
+          already pushed in ops-fe feature/report-dashboard @b274011a3."
+        targetBranch: feature/report-dashboard
+      - baseCommit: bc3a5d9a2f79ad5ba3561378ae067b6b62d274e6
+        deliveryAction: push
+        deliveryPaths: []
+        prBaseBranch: main
+        remote: origin
+        remoteIdentity: 3297a9e585ad2c1ee9576132a1418bc2b6cfcfb0322097abf83cde115827832e
+        targetBranch: feature/report-dashboard
+        verifiedBranch: feature/report-dashboard
+      - archiveDirectory: openspec/changes/archive/2026-11-30-dashboard-sis-organization-report
+      - sequence: 9
+        value:
+          boundBranch: feature/report-dashboard
+          buildMode: subagent-driven-development
+          directOverride: false
+          isolation: current
+          reviewMode: standard
+          subagentDispatch: confirmed
+          tddMode: direct
+      - sequence: 10
+        value:
+          choice: approved
+          proposal:
+            input:
+              change: dashboard-sis-organization-report
+              changeDir: openspec/changes/dashboard-sis-organization-report
+              workspaceBaseline:
+                ref: 759953b2-e020-4a4f-8475-957942671233
+            outputs:
+              full.build.configure:
+                boundBranch: feature/report-dashboard
+                buildMode: subagent-driven-development
+                directOverride: false
+                isolation: current
+                reviewMode: standard
+                subagentDispatch: confirmed
+                tddMode: direct
+      - sequence: 6
+        value:
+          choice: approved
+          proposal:
+            input:
+              change: dashboard-sis-organization-report
+              changeDir: openspec/changes/dashboard-sis-organization-report
+              workspaceBaseline:
+                ref: 759953b2-e020-4a4f-8475-957942671233
+            outputs:
+              full.design.handoff:
+                handoffContext: openspec/changes/dashboard-sis-organization-report/proposal.md
+                handoffHash: f4ad99d34bc5189689854a43f4e16dd609ddd23c3ae9c5e47a12cdb46804bd63
+                proposal: "Nền build là nhánh ops-fe origin/uplnd-org-report-overview-groups của
+                  anh Sơn (6 commit), rebase lên origin/staging, giữ lịch sử,
+                  sửa bằng commit mới. Dùng lại 5 commit (kiểu, nhãn, form vai,
+                  khung, thẻ/route/menu, các màn Organization Report, drawer,
+                  giao diện prototype). Bỏ phiên giả lập dev và dữ liệu giả
+                  (services/mock, dev, devSession, sửa auth.ts/UserProvider) vì
+                  lệch D1 đã duyệt. Sửa 8 chỗ lệch hợp đồng Backend WP4
+                  @025ecc0: date_from/date_to, mảng id thành nhiều tham số,
+                  field=user, sort_order ASC/DESC, ẩn ô tìm vì members chưa có
+                  search, tên trường chỉ số, meta.total_records và date_range,
+                  mã lỗi 650007/650008. Bổ sung màn nhật ký thao tác
+                  (SuperAdminRoute), quyền báo cáo ở PermissionDetail, cờ tắt
+                  toast nếu interceptor toast trùng. Giữ quyết định của nhánh:
+                  bộ lọc Search/Reset, drawer state trong component (URL thuộc
+                  change #2), hồ sơ mở trang học viên có sẵn tới khi có
+                  LMS-F004, thẻ Training mở khung trống tới change #3. Spec
+                  Patch report-shell: Date range áp khi bấm Search. Rủi ro:
+                  rebase conflict, bảng màu --up-report-* trong libs/styles,
+                  Backend chưa có search, phân công Jira khác thực tế."
+                requirementsEvidence:
+                  ref: openspec/changes/dashboard-sis-organization-report
+                sourceEvidence:
+                  ref: openspec/changes/dashboard-sis-organization-report
+      - sequence: 7
+        value:
+          designDoc: openspec/changes/dashboard-sis-organization-report/design.md
+      - sequence: 8
+        value:
+          contentHash: 3e866efd8dbc2ea53eb40aada134f8c084125ac9ef0ba415713d5c13830dad5a
+          ref: openspec/changes/dashboard-sis-organization-report/design.md
+      - sequence: 5
+        value:
+          handoffContext: openspec/changes/dashboard-sis-organization-report/proposal.md
+          handoffHash: f4ad99d34bc5189689854a43f4e16dd609ddd23c3ae9c5e47a12cdb46804bd63
+          proposal: "Nền build là nhánh ops-fe origin/uplnd-org-report-overview-groups của
+            anh Sơn (6 commit), rebase lên origin/staging, giữ lịch sử, sửa bằng
+            commit mới. Dùng lại 5 commit (kiểu, nhãn, form vai, khung,
+            thẻ/route/menu, các màn Organization Report, drawer, giao diện
+            prototype). Bỏ phiên giả lập dev và dữ liệu giả (services/mock, dev,
+            devSession, sửa auth.ts/UserProvider) vì lệch D1 đã duyệt. Sửa 8 chỗ
+            lệch hợp đồng Backend WP4 @025ecc0: date_from/date_to, mảng id thành
+            nhiều tham số, field=user, sort_order ASC/DESC, ẩn ô tìm vì members
+            chưa có search, tên trường chỉ số, meta.total_records và date_range,
+            mã lỗi 650007/650008. Bổ sung màn nhật ký thao tác
+            (SuperAdminRoute), quyền báo cáo ở PermissionDetail, cờ tắt toast
+            nếu interceptor toast trùng. Giữ quyết định của nhánh: bộ lọc
+            Search/Reset, drawer state trong component (URL thuộc change #2), hồ
+            sơ mở trang học viên có sẵn tới khi có LMS-F004, thẻ Training mở
+            khung trống tới change #3. Spec Patch report-shell: Date range áp
+            khi bấm Search. Rủi ro: rebase conflict, bảng màu --up-report-*
+            trong libs/styles, Backend chưa có search, phân công Jira khác thực
+            tế."
+          requirementsEvidence:
+            ref: openspec/changes/dashboard-sis-organization-report
+          sourceEvidence:
+            ref: openspec/changes/dashboard-sis-organization-report
+      - sequence: 1
+        value:
+          event: open-complete
+      - sequence: 3
+        value:
+          choice: approved
+          proposal:
+            input:
+              change: dashboard-sis-organization-report
+              changeDir: openspec/changes/dashboard-sis-organization-report
+              workspaceBaseline:
+                ref: 759953b2-e020-4a4f-8475-957942671233
+            outputs:
+              full.open:
+                event: open-complete
+              full.open.evidence:
+                contentHash: 5cea2ab02df7db55a94b33184bc0c1baa04213bb263d0e0dd70ff8e2a61e62ed
+                ref: openspec/changes/dashboard-sis-organization-report
+      - sequence: 2
+        value:
+          contentHash: 5cea2ab02df7db55a94b33184bc0c1baa04213bb263d0e0dd70ff8e2a61e62ed
+          ref: openspec/changes/dashboard-sis-organization-report
+      - sequence: 4
+        value:
+          contentHash: 19091b021bede914e0e749a8e8be73a431b5192f7253d8663ab4eef3ebd255dd
+      - sequence: 11
+        value:
+          designEvidence:
+            contentHash: 3e866efd8dbc2ea53eb40aada134f8c084125ac9ef0ba415713d5c13830dad5a
+            ref: openspec/changes/dashboard-sis-organization-report/design.md
+          plan: docs/superpowers/plans/2026-11-30-dashboard-sis-organization-report.md
+          planEvidence:
+            contentHash: 35569957892258ae17cb870b47f226e3255116a41a13e85cff6cc0db54aee935
+            ref: docs/superpowers/plans/2026-11-30-dashboard-sis-organization-report.md
+      - sequence: 12
+        value:
+          contentHash: 35569957892258ae17cb870b47f226e3255116a41a13e85cff6cc0db54aee935
+          ref: docs/superpowers/plans/2026-11-30-dashboard-sis-organization-report.md
+      - sequence: 13
+        value:
+          checks:
+            - name: ops-fe typecheck:ops-fe (full, once at end, @74fb7d2)
+              note: Command exits 2 on the repo's pre-existing baseline (1123 errors on
+                origin/staging-derived code); zero new error lines vs baseline;
+                errors in branch-changed files are only libs/core
+                types/dashboard/index.ts:175 and types/index.ts:68, both present
+                on origin/staging.
+              result: passed
+            - name: ops-fe build:ops-fe
+              note: vite build succeeded @74fb7d2.
+              result: passed
+            - name: ops-fe lint-changed vs origin/staging
+              note: "node scripts/lint-changed.mjs origin/staging: 67 files, 0 warnings."
+              result: passed
+            - name: ops-fe lint:design-system and design-system hook
+              note: 0 errors; hook clean on the 19 files of the final fix wave.
+              result: passed
+            - name: Segment and whole-branch code review
+              note: Segment A/E reviews, controller diff reviews B/C/D, final whole-branch
+                review (opus) with 5 Important fixed and re-review Approved.
+              result: passed
+            - name: Browser checks (Keycloak + BE WP0-WP4, 8-section checklist)
+              note: Run by the user, reported OK on 2026-11-30.
+              result: passed
+          event: build-complete
+      - sequence: 14
+        value:
+          event: verify-fail
+          reason: "Spec verify WARNING W1 (StatusTile: per-figure definition tooltips for
+            Not started/In progress/Completed/Overdue, Behind schedule tooltip
+            missing 'Unit: enrollments'), W2 (ReportFilterBar missing 'Date
+            range' label), W5 (hard-coded rgba in ReportMetrics.scss); user
+            chose to fix before archive. W3, W4 accepted as deviations (carried
+            to change #2)."
+      - sequence: 15
+        value:
+          designEvidence:
+            contentHash: 3e866efd8dbc2ea53eb40aada134f8c084125ac9ef0ba415713d5c13830dad5a
+            ref: openspec/changes/dashboard-sis-organization-report/design.md
+          plan: docs/superpowers/plans/2026-11-30-dashboard-sis-organization-report.md
+          planEvidence:
+            contentHash: 3b42b4cd5f7c9aaf5305adfa8f71915911684a89abfb978eafbfa40ee8300e42
+            ref: docs/superpowers/plans/2026-11-30-dashboard-sis-organization-report.md
+      - sequence: 16
+        value:
+          contentHash: 3b42b4cd5f7c9aaf5305adfa8f71915911684a89abfb978eafbfa40ee8300e42
+          ref: docs/superpowers/plans/2026-11-30-dashboard-sis-organization-report.md
+      - sequence: 17
+        value:
+          checks:
+            - name: ops-fe typecheck:ops-fe (full, once at end, @74fb7d2)
+              note: Exits 2 on the repo's pre-existing baseline (1123 errors); zero new error
+                lines vs staging. Verify fixes (98d4693..b274011) touch JSX/SCSS
+                only; full typecheck not re-run by user decision.
+              result: passed
+            - name: ops-fe build:ops-fe @b274011
+              note: vite build succeeded after the verify fixes.
+              result: passed
+            - name: ops-fe lint-changed vs origin/staging @b274011
+              note: 67 files, 0 warnings.
+              result: passed
+            - name: Design-system hook on changed files @b274011
+              note: Exit 0.
+              result: passed
+            - name: Code review (segments, whole-branch, verify-fix diff)
+              note: Final whole-branch review fixes re-reviewed Approved; verify-fix diff (5
+                files) reviewed by controller.
+              result: passed
+            - name: Browser checks (Keycloak + BE, 8-section checklist)
+              note: Run by the user, reported OK on 2026-11-30 (before verify fixes; W1/W2
+                visual to recheck in verify notes).
+              result: passed
+          event: build-complete
+      - sequence: 19
+        value:
+          contentHash: 43bd109cba6328b9f58c77535f5aeb2f6c586e8c176da2e255709e3705f40f71
+          ref: docs/superpowers/reports/2026-11-30-dashboard-sis-organization-report-verify.md
+      - sequence: 18
+        value:
+          checks:
+            - name: Independent spec verification (4 capabilities, 31 requirements, 60
+                scenarios)
+              note: 0 CRITICAL; W1, W2, W5 fixed in 98d4693..b274011; W3, W4 accepted
+                deviations; report
+                docs/superpowers/reports/2026-11-30-dashboard-sis-organization-report-spec-verify.md.
+              result: passed
+            - name: Final whole-branch code review (independent)
+              note: 5 Important fixed, re-review Approved; verify-fix diff reviewed by
+                controller.
+              result: passed
+            - name: ops-fe typecheck:ops-fe (full)
+              note: "@74fb7d2: zero new error lines vs staging (1123 pre-existing). Verify
+                fixes JSX/SCSS only; not re-run by user decision."
+              result: passed
+            - name: ops-fe lint-changed vs origin/staging @b274011
+              note: 67 files, 0 warnings; design-system hook clean.
+              result: passed
+            - name: ops-fe build:ops-fe
+              note: Re-run by this guard command.
+              result: passed
+            - name: Browser checks (Keycloak + BE)
+              note: 8-section checklist run by the user, reported OK on 2026-11-30.
+              result: passed
+            - name: AC2.4 learner account without Ops role
+              note: No suitable account in the available environment; recorded in the verify
+                report.
+              result: not-run
+          event: verification-ready
+          verificationReport: docs/superpowers/reports/2026-11-30-dashboard-sis-organization-report-verify.md
+      - sequence: 21
+        value:
+          choice: push
+          proposal:
+            input:
+              change: dashboard-sis-organization-report
+              changeDir: openspec/changes/dashboard-sis-organization-report
+              workspaceBaseline:
+                ref: 759953b2-e020-4a4f-8475-957942671233
+            outputs:
+              full.archive.prepare:
+                prBaseBranch: main
+                remote: origin
+                summary: "Archive LMS-F003 change #1 dashboard-sis-organization-report: move the
+                  change to openspec/changes/archive/, merge 4 delta specs
+                  (report-access, report-shell, organization-report,
+                  report-audit-log) into openspec/specs/uplnd/dashboard-sis/,
+                  register them in openspec/products.yaml, and commit with the
+                  plan and reports. Code already pushed in ops-fe
+                  feature/report-dashboard @b274011a3."
+                targetBranch: feature/report-dashboard
+      - sequence: 20
+        value:
+          prBaseBranch: main
+          remote: origin
+          summary: "Archive LMS-F003 change #1 dashboard-sis-organization-report: move the
+            change to openspec/changes/archive/, merge 4 delta specs
+            (report-access, report-shell, organization-report, report-audit-log)
+            into openspec/specs/uplnd/dashboard-sis/, register them in
+            openspec/products.yaml, and commit with the plan and reports. Code
+            already pushed in ops-fe feature/report-dashboard @b274011a3."
+          targetBranch: feature/report-dashboard
+      - sequence: 22
+        value:
+          baseCommit: bc3a5d9a2f79ad5ba3561378ae067b6b62d274e6
+          deliveryAction: push
+          deliveryPaths: []
+          prBaseBranch: main
+          remote: origin
+          remoteIdentity: 3297a9e585ad2c1ee9576132a1418bc2b6cfcfb0322097abf83cde115827832e
+          targetBranch: feature/report-dashboard
+          verifiedBranch: feature/report-dashboard
+      - sequence: 23
+        value:
+          archiveDirectory: openspec/changes/archive/2026-11-30-dashboard-sis-organization-report
+    nodes:
+      - key: full.open
+        value: 0
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 2
+        left: null
+        right: null
+        height: 1
+      - key: full.open.confirm
+        value: 1
+        left: 0
+        right: 1
+        height: 2
+      - key: full.open.revalidate
+        value: 3
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 2
+        left: null
+        right: 3
+        height: 2
+      - key: full.open.confirm
+        value: 1
+        left: 0
+        right: 4
+        height: 3
+      - key: full.design.confirm
+        value: 4
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 0
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 5
+        left: 6
+        right: 7
+        height: 2
+      - key: full.open.confirm
+        value: 1
+        left: 8
+        right: 4
+        height: 3
+      - key: full.design.confirm
+        value: 4
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 7
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 6
+        left: 10
+        right: 11
+        height: 2
+      - key: full.design.handoff
+        value: 5
+        left: 12
+        right: 7
+        height: 3
+      - key: full.open.confirm
+        value: 1
+        left: 13
+        right: 4
+        height: 4
+      - key: full.build.configure
+        value: 8
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 4
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 9
+        left: 15
+        right: 16
+        height: 2
+      - key: full.design.handoff
+        value: 5
+        left: 11
+        right: 7
+        height: 2
+      - key: full.design.document
+        value: 6
+        left: 17
+        right: 18
+        height: 3
+      - key: full.open.confirm
+        value: 1
+        left: 19
+        right: 4
+        height: 4
+      - key: full.build.plan
+        value: 10
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 4
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan.evidence
+        value: 11
+        left: 21
+        right: 22
+        height: 2
+      - key: full.build.confirm
+        value: 9
+        left: 15
+        right: 23
+        height: 3
+      - key: full.open.confirm
+        value: 1
+        left: 18
+        right: 4
+        height: 3
+      - key: full.design.document
+        value: 6
+        left: 24
+        right: 25
+        height: 4
+      - key: full.build.execute
+        value: 12
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 9
+        left: 15
+        right: 27
+        height: 2
+      - key: full.build.plan.evidence
+        value: 11
+        left: null
+        right: 22
+        height: 2
+      - key: full.build.plan
+        value: 10
+        left: 28
+        right: 29
+        height: 3
+      - key: full.design.document
+        value: 6
+        left: 30
+        right: 25
+        height: 4
+      - key: full.open.evidence
+        value: 2
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.run
+        value: 13
+        left: null
+        right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 3
+        left: 32
+        right: 33
+        height: 2
+      - key: full.open.confirm
+        value: 1
+        left: 18
+        right: 34
+        height: 3
+      - key: full.design.document
+        value: 6
+        left: 30
+        right: 35
+        height: 4
+      - key: full.build.plan.evidence
+        value: 15
+        left: null
+        right: 22
+        height: 2
+      - key: full.build.plan
+        value: 14
+        left: 28
+        right: 37
+        height: 3
+      - key: full.design.document
+        value: 6
+        left: 38
+        right: 35
+        height: 4
+      - key: full.build.execute
+        value: 16
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 9
+        left: 15
+        right: 40
+        height: 2
+      - key: full.build.plan
+        value: 14
+        left: 41
+        right: 37
+        height: 3
+      - key: full.design.document
+        value: 6
+        left: 42
+        right: 35
+        height: 4
+      - key: full.verify.report.evidence
+        value: 17
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.run
+        value: 18
+        left: 44
+        right: null
+        height: 2
+      - key: full.open.revalidate
+        value: 3
+        left: 32
+        right: 45
+        height: 3
+      - key: full.open.confirm
+        value: 1
+        left: 18
+        right: 46
+        height: 4
+      - key: full.design.document
+        value: 6
+        left: 42
+        right: 47
+        height: 5
+      - key: full.archive.confirm
+        value: 19
+        left: null
+        right: null
+        height: 1
+      - key: full.build.configure
+        value: 8
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.prepare
+        value: 20
+        left: 49
+        right: 50
+        height: 2
+      - key: full.build.confirm
+        value: 9
+        left: 51
+        right: 40
+        height: 3
+      - key: full.build.plan
+        value: 14
+        left: 52
+        right: 37
+        height: 4
+      - key: full.design.document
+        value: 6
+        left: 53
+        right: 47
+        height: 5
+      - key: full.archive.preflight
+        value: 21
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.confirm
+        value: 19
+        left: null
+        right: 55
+        height: 2
+      - key: full.build.confirm
+        value: 9
+        left: 50
+        right: 40
+        height: 2
+      - key: full.archive.prepare
+        value: 20
+        left: 56
+        right: 57
+        height: 3
+      - key: full.build.plan
+        value: 14
+        left: 58
+        right: 37
+        height: 4
+      - key: full.design.document
+        value: 6
+        left: 59
+        right: 47
+        height: 5
+      - key: full.archive.confirm
+        value: 19
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.preflight
+        value: 21
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.execute
+        value: 22
+        left: 61
+        right: 62
+        height: 2
+      - key: full.archive.prepare
+        value: 20
+        left: 63
+        right: 57
+        height: 3
+      - key: full.build.plan
+        value: 14
+        left: 64
+        right: 37
+        height: 4
+      - key: full.design.document
+        value: 6
+        left: 65
+        right: 47
+        height: 5
+      - key: full.build.configure
+        value: 23
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 25
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 24
+        left: 67
+        right: 68
+        height: 2
+      - key: full.design.evidence
+        value: 27
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 29
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 28
+        left: 70
+        right: 71
+        height: 2
+      - key: full.open.revalidate
+        value: 32
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 31
+        left: null
+        right: 73
+        height: 2
+      - key: full.open.confirm
+        value: 30
+        left: 72
+        right: 74
+        height: 3
+      - key: full.design.document
+        value: 26
+        left: 69
+        right: 75
+        height: 4
+      - key: full.build.plan
+        value: 33
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 25
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan.evidence
+        value: 34
+        left: 77
+        right: 78
+        height: 2
+      - key: full.build.confirm
+        value: 24
+        left: 67
+        right: 79
+        height: 3
+      - key: full.design.document
+        value: 26
+        left: 80
+        right: 75
+        height: 4
+      - key: full.build.execute
+        value: 35
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 24
+        left: 67
+        right: 82
+        height: 2
+      - key: full.build.plan.evidence
+        value: 34
+        left: null
+        right: 78
+        height: 2
+      - key: full.build.plan
+        value: 33
+        left: 83
+        right: 84
+        height: 3
+      - key: full.design.document
+        value: 26
+        left: 85
+        right: 75
+        height: 4
+      - key: full.open.evidence
+        value: 31
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.run
+        value: 36
+        left: null
+        right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 32
+        left: 87
+        right: 88
+        height: 2
+      - key: full.open.confirm
+        value: 30
+        left: 72
+        right: 89
+        height: 3
+      - key: full.design.document
+        value: 26
+        left: 85
+        right: 90
+        height: 4
+      - key: full.build.plan.evidence
+        value: 38
+        left: null
+        right: 78
+        height: 2
+      - key: full.build.plan
+        value: 37
+        left: 83
+        right: 92
+        height: 3
+      - key: full.design.document
+        value: 26
+        left: 93
+        right: 90
+        height: 4
+      - key: full.build.execute
+        value: 39
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 24
+        left: 67
+        right: 95
+        height: 2
+      - key: full.build.plan
+        value: 37
+        left: 96
+        right: 92
+        height: 3
+      - key: full.design.document
+        value: 26
+        left: 97
+        right: 90
+        height: 4
+      - key: full.verify.report.evidence
+        value: 40
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.run
+        value: 41
+        left: 99
+        right: null
+        height: 2
+      - key: full.open.revalidate
+        value: 32
+        left: 87
+        right: 100
+        height: 3
+      - key: full.open.confirm
+        value: 30
+        left: 72
+        right: 101
+        height: 4
+      - key: full.design.document
+        value: 26
+        left: 97
+        right: 102
+        height: 5
+      - key: full.archive.confirm
+        value: 42
+        left: null
+        right: null
+        height: 1
+      - key: full.build.configure
+        value: 23
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.prepare
+        value: 43
+        left: 104
+        right: 105
+        height: 2
+      - key: full.build.confirm
+        value: 24
+        left: 106
+        right: 95
+        height: 3
+      - key: full.build.plan
+        value: 37
+        left: 107
+        right: 92
+        height: 4
+      - key: full.design.document
+        value: 26
+        left: 108
+        right: 102
+        height: 5
+      - key: full.archive.preflight
+        value: 44
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.confirm
+        value: 42
+        left: null
+        right: 110
+        height: 2
+      - key: full.build.confirm
+        value: 24
+        left: 105
+        right: 95
+        height: 2
+      - key: full.archive.prepare
+        value: 43
+        left: 111
+        right: 112
+        height: 3
+      - key: full.build.plan
+        value: 37
+        left: 113
+        right: 92
+        height: 4
+      - key: full.design.document
+        value: 26
+        left: 114
+        right: 102
+        height: 5
+      - key: full.archive.confirm
+        value: 42
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.preflight
+        value: 44
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.execute
+        value: 45
+        left: 116
+        right: 117
+        height: 2
+      - key: full.archive.prepare
+        value: 43
+        left: 118
+        right: 112
+        height: 3
+      - key: full.build.plan
+        value: 37
+        left: 119
+        right: 92
+        height: 4
+      - key: full.design.document
+        value: 26
+        left: 120
+        right: 102
+        height: 5
+      - key: full.open
+        value: 29
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 31
+        left: null
+        right: null
+        height: 1
+      - key: full.open.confirm
+        value: 30
+        left: 122
+        right: 123
+        height: 2
+      - key: full.open.revalidate
+        value: 32
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 31
+        left: null
+        right: 125
+        height: 2
+      - key: full.open.confirm
+        value: 30
+        left: 122
+        right: 126
+        height: 3
+      - key: full.design.confirm
+        value: 25
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 29
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 28
+        left: 128
+        right: 129
+        height: 2
+      - key: full.open.confirm
+        value: 30
+        left: 130
+        right: 126
+        height: 3
+      - key: full.design.confirm
+        value: 25
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 27
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 26
+        left: 132
+        right: 133
+        height: 2
+      - key: full.design.handoff
+        value: 28
+        left: 134
+        right: 129
+        height: 3
+      - key: full.open.confirm
+        value: 30
+        left: 135
+        right: 126
+        height: 4
+      - key: full.open.evidence
+        value: 31
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 29
+        left: null
+        right: 137
+        height: 2
+      - key: full.design.handoff
+        value: 28
+        left: null
+        right: null
+        height: 1
+      - key: full.open.confirm
+        value: 30
+        left: null
+        right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 32
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 31
+        left: 140
+        right: 141
+        height: 2
+      - key: full.open
+        value: 29
+        left: 139
+        right: 142
+        height: 3
+      - key: full.build.configure
+        value: 23
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 26
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 28
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 27
+        left: 145
+        right: 146
+        height: 2
+      - key: full.design.confirm
+        value: 25
+        left: 144
+        right: 147
+        height: 3
+      - key: full.open
+        value: 29
+        left: 148
+        right: 142
+        height: 4
+      - key: full.archive.prepare
+        value: 43
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 24
+        left: null
+        right: null
+        height: 1
+      - key: full.build.configure
+        value: 23
+        left: 150
+        right: 151
+        height: 2
+      - key: full.build.plan.evidence
+        value: 38
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan
+        value: 37
+        left: null
+        right: 153
+        height: 2
+      - key: full.build.execute
+        value: 39
+        left: 152
+        right: 154
+        height: 3
+      - key: full.open.revalidate
+        value: 32
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.run
+        value: 41
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.report.evidence
+        value: 40
+        left: 156
+        right: 157
+        height: 2
+      - key: full.open.evidence
+        value: 31
+        left: 140
+        right: 158
+        height: 3
+      - key: full.open
+        value: 29
+        left: 147
+        right: 159
+        height: 4
+      - key: full.design.confirm
+        value: 25
+        left: 155
+        right: 160
+        height: 5
+      - key: full.open
+        value: 29
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 25
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 28
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 26
+        left: 163
+        right: 164
+        height: 2
+      - key: full.open.confirm
+        value: 30
+        left: null
+        right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 32
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 31
+        left: 166
+        right: 167
+        height: 2
+      - key: full.open
+        value: 29
+        left: 165
+        right: 168
+        height: 3
+      - key: full.build.configure
+        value: 23
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan
+        value: 33
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 24
+        left: 170
+        right: 171
+        height: 2
+      - key: full.design.document
+        value: 26
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 28
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 27
+        left: 173
+        right: 174
+        height: 2
+      - key: full.design.confirm
+        value: 25
+        left: 172
+        right: 175
+        height: 3
+      - key: full.open
+        value: 29
+        left: 176
+        right: 168
+        height: 4
+      - key: full.build.execute
+        value: 35
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan.evidence
+        value: 34
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan
+        value: 37
+        left: 178
+        right: 179
+        height: 2
+      - key: full.build.confirm
+        value: 24
+        left: 170
+        right: 180
+        height: 3
+      - key: full.verify.run
+        value: 36
+        left: null
+        right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 32
+        left: null
+        right: 182
+        height: 2
+      - key: full.open.evidence
+        value: 31
+        left: 166
+        right: 183
+        height: 3
+      - key: full.open
+        value: 29
+        left: 175
+        right: 184
+        height: 4
+      - key: full.design.confirm
+        value: 25
+        left: 181
+        right: 185
+        height: 5
+      - key: full.build.execute
+        value: 39
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan.evidence
+        value: 38
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan
+        value: 37
+        left: 187
+        right: 188
+        height: 2
+      - key: full.build.confirm
+        value: 24
+        left: 170
+        right: 189
+        height: 3
+      - key: full.verify.run
+        value: 41
+        left: null
+        right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 32
+        left: null
+        right: 191
+        height: 2
+      - key: full.open.evidence
+        value: 31
+        left: 166
+        right: 192
+        height: 3
+      - key: full.open
+        value: 29
+        left: 175
+        right: 193
+        height: 4
+      - key: full.design.confirm
+        value: 25
+        left: 190
+        right: 194
+        height: 5
+    maps:
+      - null
+      - 2
+      - 5
+      - 9
+      - 14
+      - 20
+      - 26
+      - 31
+      - 36
+      - 39
+      - 43
+      - 48
+      - 54
+      - 60
+      - 66
+      - 76
+      - 81
+      - 86
+      - 91
+      - 94
+      - 98
+      - 103
+      - 109
+      - 115
+      - 121
+      - 124
+      - 127
+      - 131
+      - 136
+      - 138
+      - 143
+      - 149
+      - 161
+      - 162
+      - 169
+      - 177
+      - 186
+      - 195
+    bindings:
+      - path:
+          - actions
+          - "0"
+          - input
+          - outputs
+        map: 0
+      - path:
+          - actions
+          - "1"
+          - input
+          - outputs
+        map: 1
+      - path:
+          - actions
+          - "2"
+          - input
+          - outputs
+        map: 2
+      - path:
+          - actions
+          - "3"
+          - input
+          - outputs
+        map: 3
+      - path:
+          - actions
+          - "4"
+          - input
+          - outputs
+        map: 4
+      - path:
+          - actions
+          - "5"
+          - input
+          - outputs
+        map: 5
+      - path:
+          - actions
+          - "6"
+          - input
+          - outputs
+        map: 6
+      - path:
+          - actions
+          - "7"
+          - input
+          - outputs
+        map: 7
+      - path:
+          - actions
+          - "8"
+          - input
+          - outputs
+        map: 8
+      - path:
+          - actions
+          - "9"
+          - input
+          - outputs
+        map: 9
+      - path:
+          - actions
+          - "10"
+          - input
+          - outputs
+        map: 10
+      - path:
+          - actions
+          - "11"
+          - input
+          - outputs
+        map: 11
+      - path:
+          - actions
+          - "12"
+          - input
+          - outputs
+        map: 12
+      - path:
+          - actions
+          - "13"
+          - input
+          - outputs
+        map: 13
+      - path:
+          - actions
+          - "14"
+          - input
+          - outputs
+        map: 14
+      - path:
+          - actionContexts
+          - dashboard-sis-organization-report:1
+          - results
+        map: 0
+      - path:
+          - actionContexts
+          - dashboard-sis-organization-report:11
+          - results
+        map: 15
+      - path:
+          - actionContexts
+          - dashboard-sis-organization-report:13
+          - results
+        map: 16
+      - path:
+          - actionContexts
+          - dashboard-sis-organization-report:14
+          - results
+        map: 17
+      - path:
+          - actionContexts
+          - dashboard-sis-organization-report:15
+          - results
+        map: 18
+      - path:
+          - actionContexts
+          - dashboard-sis-organization-report:17
+          - results
+        map: 19
+      - path:
+          - actionContexts
+          - dashboard-sis-organization-report:18
+          - results
+        map: 20
+      - path:
+          - actionContexts
+          - dashboard-sis-organization-report:20
+          - results
+        map: 21
+      - path:
+          - actionContexts
+          - dashboard-sis-organization-report:22
+          - results
+        map: 22
+      - path:
+          - actionContexts
+          - dashboard-sis-organization-report:23
+          - results
+        map: 23
+      - path:
+          - actionContexts
+          - dashboard-sis-organization-report:24
+          - results
+        map: 24
+      - path:
+          - actionContexts
+          - dashboard-sis-organization-report:4
+          - results
+        map: 25
+      - path:
+          - actionContexts
+          - dashboard-sis-organization-report:5
+          - results
+        map: 26
+      - path:
+          - actionContexts
+          - dashboard-sis-organization-report:7
+          - results
+        map: 27
+      - path:
+          - actionContexts
+          - dashboard-sis-organization-report:9
+          - results
+        map: 28
+      - path:
+          - outputs
+        map: 24
+      - path:
+          - waits
+          - "0"
+          - results
+        map: 29
+      - path:
+          - waits
+          - "1"
+          - results
+        map: 30
+      - path:
+          - waits
+          - "2"
+          - results
+        map: 31
+      - path:
+          - waits
+          - "3"
+          - results
+        map: 32
+      - path:
+          - evidenceWaits
+          - "0"
+          - results
+        map: 33
+      - path:
+          - evidenceWaits
+          - "1"
+          - results
+        map: 34
+      - path:
+          - evidenceWaits
+          - "2"
+          - results
+        map: 35
+      - path:
+          - evidenceWaits
+          - "3"
+          - results
+        map: 36
+      - path:
+          - evidenceWaits
+          - "4"
+          - results
+        map: 37
+  storageHash: 877f4ff06a956e8580af94362805fe9cb2a61d7948e7a19c3933cd4cb7cca221
+direct_override: false
+handoff_context: openspec/changes/archive/2026-11-30-dashboard-sis-organization-report/proposal.md
+handoff_hash: f4ad99d34bc5189689854a43f4e16dd609ddd23c3ae9c5e47a12cdb46804bd63
+classic_profile: null
+classic_migration: null
+check_epoch: 8
