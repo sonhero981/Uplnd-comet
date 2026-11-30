@@ -1,0 +1,374 @@
+# comet-execution: managed-run
+change_id: fa35d914-70f3-4b48-b5d4-ef6d1b554538
+workflow: full
+language: en
+phase: design
+context_compression: off
+build_mode: null
+build_pause: null
+subagent_dispatch: null
+tdd_mode: null
+review_mode: standard
+isolation: current
+verify_mode: null
+auto_transition: false
+base_ref: bc3a5d9a2f79ad5ba3561378ae067b6b62d274e6
+design_doc: null
+plan: null
+verify_result: pending
+verify_failures: 0
+verification_report: null
+branch_status: pending
+created_at: 2026-11-30
+verified_at: null
+archive_confirmation: null
+archived: false
+bound_branch: feature/report-dashboard
+run_checkpoint:
+  schema: comet.workflow-run-checkpoint.v1
+  hash: 08c45a6a2704e242ac0c53d2942b97f31a7f5c5cd53ac7fe502e8552e003f448
+  run:
+    protocolVersion: 1
+    schemaVersion: 1
+    runId: dashboard-sis-report-filter-export
+    revision: 1
+    workflow:
+      id: comet-classic-full
+      version: "2"
+      hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+    definitionHashes:
+      '["comet-classic-full","2"]': 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+    initialStateHash: 7fe8adfbc8cf4db70e53118202681193241044f1168864e92f9704b7a21dbb31
+    input:
+      change: dashboard-sis-report-filter-export
+      changeDir: openspec/changes/dashboard-sis-report-filter-export
+      workspaceBaseline:
+        ref: d96fe39c-19d7-470d-bfe7-6d1c80bea560
+    state:
+      archiveConfirmation: null
+      archived: false
+      autoTransition: false
+      baseRef: bc3a5d9a2f79ad5ba3561378ae067b6b62d274e6
+      boundBranch: feature/report-dashboard
+      branchStatus: pending
+      buildMode: null
+      buildPause: null
+      checkEpoch: 1
+      classicMigration: null
+      classicProfile: null
+      contextCompression: off
+      createdAt: 2026-11-30
+      designDoc: null
+      directOverride: null
+      handoffContext: null
+      handoffHash: null
+      isolation: current
+      language: en
+      phase: design
+      plan: null
+      reviewMode: standard
+      subagentDispatch: null
+      tddMode: null
+      verificationReport: null
+      verifiedAt: null
+      verifyFailures: 0
+      verifyMode: null
+      verifyResult: pending
+      workflow: full
+    status: running
+    sequence: 5
+    actions:
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-63f542f82c1625245e75603f5f5aadf413218d088a08d6ff4f2fd37caff740cb
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-report-filter-export:1
+        input:
+          input:
+            change: dashboard-sis-report-filter-export
+            changeDir: openspec/changes/dashboard-sis-report-filter-export
+            workspaceBaseline:
+              ref: d96fe39c-19d7-470d-bfe7-6d1c80bea560
+          outputs: {}
+        inputHash: b30a8a6f3640b67dde50bf5d30b8c1b947fd9718e01f2ca0dd8ff0fe9360675e
+        outcome:
+          actionId: dashboard-sis-report-filter-export:1
+          attempt: 1
+          claimToken: portable-63f542f82c1625245e75603f5f5aadf413218d088a08d6ff4f2fd37caff740cb
+          inputHash: b30a8a6f3640b67dde50bf5d30b8c1b947fd9718e01f2ca0dd8ff0fe9360675e
+          outcomeId: e76182b2-61fd-437d-8cbd-8b7f18e78dfd
+          output:
+            event: open-complete
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 103e1f1c049901da33f696166baad318a29d922db22ceb61bddde826479b9ca2
+            outcomeId: e76182b2-61fd-437d-8cbd-8b7f18e78dfd
+        reconciliations: []
+        ref: comet-open
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-report-filter-export
+        status: succeeded
+        stepId: full.open
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-open-revalidate
+          token: portable-474341b5863107e23f3dba55500d7c5b50aa7cee6555d0e6fca04ebc33a2494f
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-report-filter-export:4
+        input:
+          input:
+            change: dashboard-sis-report-filter-export
+            changeDir: openspec/changes/dashboard-sis-report-filter-export
+            workspaceBaseline:
+              ref: d96fe39c-19d7-470d-bfe7-6d1c80bea560
+          outputs:
+            full.open:
+              event: open-complete
+            full.open.confirm:
+              choice: approved
+              proposal:
+                input:
+                  change: dashboard-sis-report-filter-export
+                  changeDir: openspec/changes/dashboard-sis-report-filter-export
+                  workspaceBaseline:
+                    ref: d96fe39c-19d7-470d-bfe7-6d1c80bea560
+                outputs:
+                  full.open:
+                    event: open-complete
+                  full.open.evidence:
+                    contentHash: b30a8a6f3640b67dde50bf5d30b8c1b947fd9718e01f2ca0dd8ff0fe9360675e
+                    ref: openspec/changes/dashboard-sis-report-filter-export
+            full.open.evidence:
+              contentHash: b30a8a6f3640b67dde50bf5d30b8c1b947fd9718e01f2ca0dd8ff0fe9360675e
+              ref: openspec/changes/dashboard-sis-report-filter-export
+        inputHash: a06ca643fd21569c5be04feb408c7233f8d3a1ceebd3516ee9ca478aaa824d47
+        outcome:
+          actionId: dashboard-sis-report-filter-export:4
+          attempt: 1
+          claimToken: portable-474341b5863107e23f3dba55500d7c5b50aa7cee6555d0e6fca04ebc33a2494f
+          inputHash: a06ca643fd21569c5be04feb408c7233f8d3a1ceebd3516ee9ca478aaa824d47
+          outcomeId: dashboard-sis-report-filter-export:4:1:executor-result
+          output:
+            contentHash: a06ca643fd21569c5be04feb408c7233f8d3a1ceebd3516ee9ca478aaa824d47
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: c7dd9d403f1c9735a7746440d8eca78488a1b480f452be0f7b663110aa14a0f5
+            outcomeId: dashboard-sis-report-filter-export:4:1:executor-result
+        reconciliations: []
+        ref: classic-open-revalidate
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-report-filter-export
+        status: succeeded
+        stepId: full.open.revalidate
+        type: call_tool
+      - attempt: 1
+        id: dashboard-sis-report-filter-export:5
+        input:
+          input:
+            change: dashboard-sis-report-filter-export
+            changeDir: openspec/changes/dashboard-sis-report-filter-export
+            workspaceBaseline:
+              ref: d96fe39c-19d7-470d-bfe7-6d1c80bea560
+          outputs:
+            full.open:
+              event: open-complete
+            full.open.confirm:
+              choice: approved
+              proposal:
+                input:
+                  change: dashboard-sis-report-filter-export
+                  changeDir: openspec/changes/dashboard-sis-report-filter-export
+                  workspaceBaseline:
+                    ref: d96fe39c-19d7-470d-bfe7-6d1c80bea560
+                outputs:
+                  full.open:
+                    event: open-complete
+                  full.open.evidence:
+                    contentHash: b30a8a6f3640b67dde50bf5d30b8c1b947fd9718e01f2ca0dd8ff0fe9360675e
+                    ref: openspec/changes/dashboard-sis-report-filter-export
+            full.open.evidence:
+              contentHash: b30a8a6f3640b67dde50bf5d30b8c1b947fd9718e01f2ca0dd8ff0fe9360675e
+              ref: openspec/changes/dashboard-sis-report-filter-export
+            full.open.revalidate:
+              contentHash: a06ca643fd21569c5be04feb408c7233f8d3a1ceebd3516ee9ca478aaa824d47
+        inputHash: 05ffb0b1dc7d24e3db1c729ac328d69039731cd939f05c60e49c89da42dfd096
+        protocolVersion: 1
+        receipts: []
+        reconciliations: []
+        ref: comet-design
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-report-filter-export
+        status: pending
+        stepId: full.design.handoff
+        type: invoke_skill
+    actionContexts:
+      dashboard-sis-report-filter-export:1:
+        results: {}
+        sequence: 1
+      dashboard-sis-report-filter-export:4:
+        results:
+          full.open:
+            sequence: 1
+            value:
+              event: open-complete
+          full.open.confirm:
+            sequence: 3
+            value:
+              choice: approved
+              proposal:
+                input:
+                  change: dashboard-sis-report-filter-export
+                  changeDir: openspec/changes/dashboard-sis-report-filter-export
+                  workspaceBaseline:
+                    ref: d96fe39c-19d7-470d-bfe7-6d1c80bea560
+                outputs:
+                  full.open:
+                    event: open-complete
+                  full.open.evidence:
+                    contentHash: b30a8a6f3640b67dde50bf5d30b8c1b947fd9718e01f2ca0dd8ff0fe9360675e
+                    ref: openspec/changes/dashboard-sis-report-filter-export
+          full.open.evidence:
+            sequence: 2
+            value:
+              contentHash: b30a8a6f3640b67dde50bf5d30b8c1b947fd9718e01f2ca0dd8ff0fe9360675e
+              ref: openspec/changes/dashboard-sis-report-filter-export
+        sequence: 4
+      dashboard-sis-report-filter-export:5:
+        results:
+          full.open:
+            sequence: 1
+            value:
+              event: open-complete
+          full.open.confirm:
+            sequence: 3
+            value:
+              choice: approved
+              proposal:
+                input:
+                  change: dashboard-sis-report-filter-export
+                  changeDir: openspec/changes/dashboard-sis-report-filter-export
+                  workspaceBaseline:
+                    ref: d96fe39c-19d7-470d-bfe7-6d1c80bea560
+                outputs:
+                  full.open:
+                    event: open-complete
+                  full.open.evidence:
+                    contentHash: b30a8a6f3640b67dde50bf5d30b8c1b947fd9718e01f2ca0dd8ff0fe9360675e
+                    ref: openspec/changes/dashboard-sis-report-filter-export
+          full.open.evidence:
+            sequence: 2
+            value:
+              contentHash: b30a8a6f3640b67dde50bf5d30b8c1b947fd9718e01f2ca0dd8ff0fe9360675e
+              ref: openspec/changes/dashboard-sis-report-filter-export
+          full.open.revalidate:
+            sequence: 4
+            value:
+              contentHash: a06ca643fd21569c5be04feb408c7233f8d3a1ceebd3516ee9ca478aaa824d47
+        sequence: 5
+    waits:
+      - id: dashboard-sis-report-filter-export:3
+        stepId: full.open.confirm
+        sequence: 3
+        status: resolved
+        proposal:
+          input:
+            change: dashboard-sis-report-filter-export
+            changeDir: openspec/changes/dashboard-sis-report-filter-export
+            workspaceBaseline:
+              ref: d96fe39c-19d7-470d-bfe7-6d1c80bea560
+          outputs:
+            full.open:
+              event: open-complete
+            full.open.evidence:
+              contentHash: b30a8a6f3640b67dde50bf5d30b8c1b947fd9718e01f2ca0dd8ff0fe9360675e
+              ref: openspec/changes/dashboard-sis-report-filter-export
+        proposalHash: 4551f0e3b97282c333f3195f0703ea78cc4abf8b478b56b2a4f9f05eb8c7596d
+        choices:
+          - approved
+          - rejected
+        results:
+          full.open:
+            sequence: 1
+            value:
+              event: open-complete
+          full.open.evidence:
+            sequence: 2
+            value:
+              contentHash: b30a8a6f3640b67dde50bf5d30b8c1b947fd9718e01f2ca0dd8ff0fe9360675e
+              ref: openspec/changes/dashboard-sis-report-filter-export
+        decision:
+          id: classic-open-b30a8a6f3640b67dde50bf5d30b8c1b947fd9718e01f2ca0dd8ff0fe9360675e
+          choice: approved
+          proposalHash: 4551f0e3b97282c333f3195f0703ea78cc4abf8b478b56b2a4f9f05eb8c7596d
+    evidenceWaits:
+      - id: dashboard-sis-report-filter-export:2
+        stepId: full.open.evidence
+        sequence: 2
+        kind: classic-open-artifacts
+        status: resolved
+        results:
+          full.open:
+            sequence: 1
+            value:
+              event: open-complete
+        receipt:
+          ref: openspec/changes/dashboard-sis-report-filter-export
+          contentHash: b30a8a6f3640b67dde50bf5d30b8c1b947fd9718e01f2ca0dd8ff0fe9360675e
+          submissionId: 3d356457-a6e3-4d01-9be6-e8ad033280bb
+    ready: []
+    joins: {}
+    outputs:
+      full.open:
+        sequence: 1
+        value:
+          event: open-complete
+      full.open.confirm:
+        sequence: 3
+        value:
+          choice: approved
+          proposal:
+            input:
+              change: dashboard-sis-report-filter-export
+              changeDir: openspec/changes/dashboard-sis-report-filter-export
+              workspaceBaseline:
+                ref: d96fe39c-19d7-470d-bfe7-6d1c80bea560
+            outputs:
+              full.open:
+                event: open-complete
+              full.open.evidence:
+                contentHash: b30a8a6f3640b67dde50bf5d30b8c1b947fd9718e01f2ca0dd8ff0fe9360675e
+                ref: openspec/changes/dashboard-sis-report-filter-export
+      full.open.evidence:
+        sequence: 2
+        value:
+          contentHash: b30a8a6f3640b67dde50bf5d30b8c1b947fd9718e01f2ca0dd8ff0fe9360675e
+          ref: openspec/changes/dashboard-sis-report-filter-export
+      full.open.revalidate:
+        sequence: 4
+        value:
+          contentHash: a06ca643fd21569c5be04feb408c7233f8d3a1ceebd3516ee9ca478aaa824d47
+    children: []
+    lineage: []
+  sourceRevision: 7
+  sourceHash: 3544e57d35c6b57b25e7232170cf19e016774b95b0fb041d61575432b26a535d
+direct_override: null
+handoff_context: null
+handoff_hash: null
+classic_profile: null
+classic_migration: null
+check_epoch: 1

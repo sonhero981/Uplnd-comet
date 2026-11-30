@@ -1,0 +1,374 @@
+# comet-execution: managed-run
+change_id: 92d3aadd-8fa9-4357-91fc-73d2a5ccd2df
+workflow: full
+language: en
+phase: design
+context_compression: off
+build_mode: null
+build_pause: null
+subagent_dispatch: null
+tdd_mode: null
+review_mode: standard
+isolation: current
+verify_mode: null
+auto_transition: false
+base_ref: bc3a5d9a2f79ad5ba3561378ae067b6b62d274e6
+design_doc: null
+plan: null
+verify_result: pending
+verify_failures: 0
+verification_report: null
+branch_status: pending
+created_at: 2026-11-30
+verified_at: null
+archive_confirmation: null
+archived: false
+bound_branch: feature/report-dashboard
+run_checkpoint:
+  schema: comet.workflow-run-checkpoint.v1
+  hash: 4a7632d33a62f7343705cdf057c523196e537771cd43ea5f28f07cf7496e4a0b
+  run:
+    protocolVersion: 1
+    schemaVersion: 1
+    runId: dashboard-sis-training-test-section
+    revision: 1
+    workflow:
+      id: comet-classic-full
+      version: "2"
+      hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+    definitionHashes:
+      '["comet-classic-full","2"]': 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+    initialStateHash: 7fe8adfbc8cf4db70e53118202681193241044f1168864e92f9704b7a21dbb31
+    input:
+      change: dashboard-sis-training-test-section
+      changeDir: openspec/changes/dashboard-sis-training-test-section
+      workspaceBaseline:
+        ref: 73d5e48f-ab40-46e8-a13f-a873fb3ad20b
+    state:
+      archiveConfirmation: null
+      archived: false
+      autoTransition: false
+      baseRef: bc3a5d9a2f79ad5ba3561378ae067b6b62d274e6
+      boundBranch: feature/report-dashboard
+      branchStatus: pending
+      buildMode: null
+      buildPause: null
+      checkEpoch: 1
+      classicMigration: null
+      classicProfile: null
+      contextCompression: off
+      createdAt: 2026-11-30
+      designDoc: null
+      directOverride: null
+      handoffContext: null
+      handoffHash: null
+      isolation: current
+      language: en
+      phase: design
+      plan: null
+      reviewMode: standard
+      subagentDispatch: null
+      tddMode: null
+      verificationReport: null
+      verifiedAt: null
+      verifyFailures: 0
+      verifyMode: null
+      verifyResult: pending
+      workflow: full
+    status: running
+    sequence: 5
+    actions:
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-2f4c16a2a1b6bf12c601d3f5498ffb370e4c4f5d2521afe6db6b90c4ef3b4225
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-training-test-section:1
+        input:
+          input:
+            change: dashboard-sis-training-test-section
+            changeDir: openspec/changes/dashboard-sis-training-test-section
+            workspaceBaseline:
+              ref: 73d5e48f-ab40-46e8-a13f-a873fb3ad20b
+          outputs: {}
+        inputHash: eba436de20f0ab1c5f48ebc20a7903f43635a0fcba9d8d0bedf8894463902b8b
+        outcome:
+          actionId: dashboard-sis-training-test-section:1
+          attempt: 1
+          claimToken: portable-2f4c16a2a1b6bf12c601d3f5498ffb370e4c4f5d2521afe6db6b90c4ef3b4225
+          inputHash: eba436de20f0ab1c5f48ebc20a7903f43635a0fcba9d8d0bedf8894463902b8b
+          outcomeId: c2ca02a6-6c20-488f-bc6d-20db78895b2b
+          output:
+            event: open-complete
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 3c394196b219f39a95adfcb9b840bf977abc5d076d241ae0297c2d5652950ee9
+            outcomeId: c2ca02a6-6c20-488f-bc6d-20db78895b2b
+        reconciliations: []
+        ref: comet-open
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-training-test-section
+        status: succeeded
+        stepId: full.open
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-open-revalidate
+          token: portable-d87f5288be2bd231dea3d121e99aec18792bfc0c6b071b17a5a94004a20e0425
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-training-test-section:4
+        input:
+          input:
+            change: dashboard-sis-training-test-section
+            changeDir: openspec/changes/dashboard-sis-training-test-section
+            workspaceBaseline:
+              ref: 73d5e48f-ab40-46e8-a13f-a873fb3ad20b
+          outputs:
+            full.open:
+              event: open-complete
+            full.open.confirm:
+              choice: approved
+              proposal:
+                input:
+                  change: dashboard-sis-training-test-section
+                  changeDir: openspec/changes/dashboard-sis-training-test-section
+                  workspaceBaseline:
+                    ref: 73d5e48f-ab40-46e8-a13f-a873fb3ad20b
+                outputs:
+                  full.open:
+                    event: open-complete
+                  full.open.evidence:
+                    contentHash: eba436de20f0ab1c5f48ebc20a7903f43635a0fcba9d8d0bedf8894463902b8b
+                    ref: openspec/changes/dashboard-sis-training-test-section
+            full.open.evidence:
+              contentHash: eba436de20f0ab1c5f48ebc20a7903f43635a0fcba9d8d0bedf8894463902b8b
+              ref: openspec/changes/dashboard-sis-training-test-section
+        inputHash: f82b43b7c494380109364d87e9dec1c2ad1cd5c46a3a5d52edd8f17ab172b2bb
+        outcome:
+          actionId: dashboard-sis-training-test-section:4
+          attempt: 1
+          claimToken: portable-d87f5288be2bd231dea3d121e99aec18792bfc0c6b071b17a5a94004a20e0425
+          inputHash: f82b43b7c494380109364d87e9dec1c2ad1cd5c46a3a5d52edd8f17ab172b2bb
+          outcomeId: dashboard-sis-training-test-section:4:1:executor-result
+          output:
+            contentHash: f82b43b7c494380109364d87e9dec1c2ad1cd5c46a3a5d52edd8f17ab172b2bb
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 32a723a3fa959102ca5eb3a307a5232250bf006fdcea8f40bc00d6419bf4527b
+            outcomeId: dashboard-sis-training-test-section:4:1:executor-result
+        reconciliations: []
+        ref: classic-open-revalidate
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-training-test-section
+        status: succeeded
+        stepId: full.open.revalidate
+        type: call_tool
+      - attempt: 1
+        id: dashboard-sis-training-test-section:5
+        input:
+          input:
+            change: dashboard-sis-training-test-section
+            changeDir: openspec/changes/dashboard-sis-training-test-section
+            workspaceBaseline:
+              ref: 73d5e48f-ab40-46e8-a13f-a873fb3ad20b
+          outputs:
+            full.open:
+              event: open-complete
+            full.open.confirm:
+              choice: approved
+              proposal:
+                input:
+                  change: dashboard-sis-training-test-section
+                  changeDir: openspec/changes/dashboard-sis-training-test-section
+                  workspaceBaseline:
+                    ref: 73d5e48f-ab40-46e8-a13f-a873fb3ad20b
+                outputs:
+                  full.open:
+                    event: open-complete
+                  full.open.evidence:
+                    contentHash: eba436de20f0ab1c5f48ebc20a7903f43635a0fcba9d8d0bedf8894463902b8b
+                    ref: openspec/changes/dashboard-sis-training-test-section
+            full.open.evidence:
+              contentHash: eba436de20f0ab1c5f48ebc20a7903f43635a0fcba9d8d0bedf8894463902b8b
+              ref: openspec/changes/dashboard-sis-training-test-section
+            full.open.revalidate:
+              contentHash: f82b43b7c494380109364d87e9dec1c2ad1cd5c46a3a5d52edd8f17ab172b2bb
+        inputHash: 89e4612618ce9edb65d8d488f9bf99498d8c09854fa82184739c7d34b26fa07f
+        protocolVersion: 1
+        receipts: []
+        reconciliations: []
+        ref: comet-design
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-training-test-section
+        status: pending
+        stepId: full.design.handoff
+        type: invoke_skill
+    actionContexts:
+      dashboard-sis-training-test-section:1:
+        results: {}
+        sequence: 1
+      dashboard-sis-training-test-section:4:
+        results:
+          full.open:
+            sequence: 1
+            value:
+              event: open-complete
+          full.open.confirm:
+            sequence: 3
+            value:
+              choice: approved
+              proposal:
+                input:
+                  change: dashboard-sis-training-test-section
+                  changeDir: openspec/changes/dashboard-sis-training-test-section
+                  workspaceBaseline:
+                    ref: 73d5e48f-ab40-46e8-a13f-a873fb3ad20b
+                outputs:
+                  full.open:
+                    event: open-complete
+                  full.open.evidence:
+                    contentHash: eba436de20f0ab1c5f48ebc20a7903f43635a0fcba9d8d0bedf8894463902b8b
+                    ref: openspec/changes/dashboard-sis-training-test-section
+          full.open.evidence:
+            sequence: 2
+            value:
+              contentHash: eba436de20f0ab1c5f48ebc20a7903f43635a0fcba9d8d0bedf8894463902b8b
+              ref: openspec/changes/dashboard-sis-training-test-section
+        sequence: 4
+      dashboard-sis-training-test-section:5:
+        results:
+          full.open:
+            sequence: 1
+            value:
+              event: open-complete
+          full.open.confirm:
+            sequence: 3
+            value:
+              choice: approved
+              proposal:
+                input:
+                  change: dashboard-sis-training-test-section
+                  changeDir: openspec/changes/dashboard-sis-training-test-section
+                  workspaceBaseline:
+                    ref: 73d5e48f-ab40-46e8-a13f-a873fb3ad20b
+                outputs:
+                  full.open:
+                    event: open-complete
+                  full.open.evidence:
+                    contentHash: eba436de20f0ab1c5f48ebc20a7903f43635a0fcba9d8d0bedf8894463902b8b
+                    ref: openspec/changes/dashboard-sis-training-test-section
+          full.open.evidence:
+            sequence: 2
+            value:
+              contentHash: eba436de20f0ab1c5f48ebc20a7903f43635a0fcba9d8d0bedf8894463902b8b
+              ref: openspec/changes/dashboard-sis-training-test-section
+          full.open.revalidate:
+            sequence: 4
+            value:
+              contentHash: f82b43b7c494380109364d87e9dec1c2ad1cd5c46a3a5d52edd8f17ab172b2bb
+        sequence: 5
+    waits:
+      - id: dashboard-sis-training-test-section:3
+        stepId: full.open.confirm
+        sequence: 3
+        status: resolved
+        proposal:
+          input:
+            change: dashboard-sis-training-test-section
+            changeDir: openspec/changes/dashboard-sis-training-test-section
+            workspaceBaseline:
+              ref: 73d5e48f-ab40-46e8-a13f-a873fb3ad20b
+          outputs:
+            full.open:
+              event: open-complete
+            full.open.evidence:
+              contentHash: eba436de20f0ab1c5f48ebc20a7903f43635a0fcba9d8d0bedf8894463902b8b
+              ref: openspec/changes/dashboard-sis-training-test-section
+        proposalHash: 92e99bab68663cd666c5d543dc6b968bfbc24f21219097a5fc8ac8f22f7702ab
+        choices:
+          - approved
+          - rejected
+        results:
+          full.open:
+            sequence: 1
+            value:
+              event: open-complete
+          full.open.evidence:
+            sequence: 2
+            value:
+              contentHash: eba436de20f0ab1c5f48ebc20a7903f43635a0fcba9d8d0bedf8894463902b8b
+              ref: openspec/changes/dashboard-sis-training-test-section
+        decision:
+          id: classic-open-eba436de20f0ab1c5f48ebc20a7903f43635a0fcba9d8d0bedf8894463902b8b
+          choice: approved
+          proposalHash: 92e99bab68663cd666c5d543dc6b968bfbc24f21219097a5fc8ac8f22f7702ab
+    evidenceWaits:
+      - id: dashboard-sis-training-test-section:2
+        stepId: full.open.evidence
+        sequence: 2
+        kind: classic-open-artifacts
+        status: resolved
+        results:
+          full.open:
+            sequence: 1
+            value:
+              event: open-complete
+        receipt:
+          ref: openspec/changes/dashboard-sis-training-test-section
+          contentHash: eba436de20f0ab1c5f48ebc20a7903f43635a0fcba9d8d0bedf8894463902b8b
+          submissionId: 8e1134f0-b846-4da8-8648-2c425fee970a
+    ready: []
+    joins: {}
+    outputs:
+      full.open:
+        sequence: 1
+        value:
+          event: open-complete
+      full.open.confirm:
+        sequence: 3
+        value:
+          choice: approved
+          proposal:
+            input:
+              change: dashboard-sis-training-test-section
+              changeDir: openspec/changes/dashboard-sis-training-test-section
+              workspaceBaseline:
+                ref: 73d5e48f-ab40-46e8-a13f-a873fb3ad20b
+            outputs:
+              full.open:
+                event: open-complete
+              full.open.evidence:
+                contentHash: eba436de20f0ab1c5f48ebc20a7903f43635a0fcba9d8d0bedf8894463902b8b
+                ref: openspec/changes/dashboard-sis-training-test-section
+      full.open.evidence:
+        sequence: 2
+        value:
+          contentHash: eba436de20f0ab1c5f48ebc20a7903f43635a0fcba9d8d0bedf8894463902b8b
+          ref: openspec/changes/dashboard-sis-training-test-section
+      full.open.revalidate:
+        sequence: 4
+        value:
+          contentHash: f82b43b7c494380109364d87e9dec1c2ad1cd5c46a3a5d52edd8f17ab172b2bb
+    children: []
+    lineage: []
+  sourceRevision: 7
+  sourceHash: f15b1c8f470d4da0c24136e2d2b03779695fcb45647206d8eeb88b081558a89d
+direct_override: null
+handoff_context: null
+handoff_hash: null
+classic_profile: null
+classic_migration: null
+check_epoch: 1

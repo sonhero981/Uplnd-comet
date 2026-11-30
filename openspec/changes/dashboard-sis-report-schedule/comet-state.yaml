@@ -1,0 +1,374 @@
+# comet-execution: managed-run
+change_id: 64552c41-0517-4bc5-9296-085c46b1f1da
+workflow: full
+language: en
+phase: design
+context_compression: off
+build_mode: null
+build_pause: null
+subagent_dispatch: null
+tdd_mode: null
+review_mode: standard
+isolation: current
+verify_mode: null
+auto_transition: false
+base_ref: bc3a5d9a2f79ad5ba3561378ae067b6b62d274e6
+design_doc: null
+plan: null
+verify_result: pending
+verify_failures: 0
+verification_report: null
+branch_status: pending
+created_at: 2026-11-30
+verified_at: null
+archive_confirmation: null
+archived: false
+bound_branch: feature/report-dashboard
+run_checkpoint:
+  schema: comet.workflow-run-checkpoint.v1
+  hash: d574cf6a2321610f19173351672f52ff6f0a4bbeff9b3fef718ba084339c221d
+  run:
+    protocolVersion: 1
+    schemaVersion: 1
+    runId: dashboard-sis-report-schedule
+    revision: 1
+    workflow:
+      id: comet-classic-full
+      version: "2"
+      hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+    definitionHashes:
+      '["comet-classic-full","2"]': 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+    initialStateHash: 7fe8adfbc8cf4db70e53118202681193241044f1168864e92f9704b7a21dbb31
+    input:
+      change: dashboard-sis-report-schedule
+      changeDir: openspec/changes/dashboard-sis-report-schedule
+      workspaceBaseline:
+        ref: ee880d02-2a6e-46b7-8834-fa4aa683ec25
+    state:
+      archiveConfirmation: null
+      archived: false
+      autoTransition: false
+      baseRef: bc3a5d9a2f79ad5ba3561378ae067b6b62d274e6
+      boundBranch: feature/report-dashboard
+      branchStatus: pending
+      buildMode: null
+      buildPause: null
+      checkEpoch: 1
+      classicMigration: null
+      classicProfile: null
+      contextCompression: off
+      createdAt: 2026-11-30
+      designDoc: null
+      directOverride: null
+      handoffContext: null
+      handoffHash: null
+      isolation: current
+      language: en
+      phase: design
+      plan: null
+      reviewMode: standard
+      subagentDispatch: null
+      tddMode: null
+      verificationReport: null
+      verifiedAt: null
+      verifyFailures: 0
+      verifyMode: null
+      verifyResult: pending
+      workflow: full
+    status: running
+    sequence: 5
+    actions:
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-346278be868c91a9e15860ed2163acaa078104ad5028dcd04f74d1981215f349
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-report-schedule:1
+        input:
+          input:
+            change: dashboard-sis-report-schedule
+            changeDir: openspec/changes/dashboard-sis-report-schedule
+            workspaceBaseline:
+              ref: ee880d02-2a6e-46b7-8834-fa4aa683ec25
+          outputs: {}
+        inputHash: 19385b7ed92f53964927bf732444d4be185de095bd9604b221bf27d2d54e7ade
+        outcome:
+          actionId: dashboard-sis-report-schedule:1
+          attempt: 1
+          claimToken: portable-346278be868c91a9e15860ed2163acaa078104ad5028dcd04f74d1981215f349
+          inputHash: 19385b7ed92f53964927bf732444d4be185de095bd9604b221bf27d2d54e7ade
+          outcomeId: 061674d2-d136-4dca-947b-af6f2e54b271
+          output:
+            event: open-complete
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 4424e16663f36c932b9e2886b2e98d1c8c941b68600e22d04eeb0b3f680917cb
+            outcomeId: 061674d2-d136-4dca-947b-af6f2e54b271
+        reconciliations: []
+        ref: comet-open
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-report-schedule
+        status: succeeded
+        stepId: full.open
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-open-revalidate
+          token: portable-e906349b41bd451c5f7463aa8cb3398e4826f5b07bbba71d19f521902c8963be
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-report-schedule:4
+        input:
+          input:
+            change: dashboard-sis-report-schedule
+            changeDir: openspec/changes/dashboard-sis-report-schedule
+            workspaceBaseline:
+              ref: ee880d02-2a6e-46b7-8834-fa4aa683ec25
+          outputs:
+            full.open:
+              event: open-complete
+            full.open.confirm:
+              choice: approved
+              proposal:
+                input:
+                  change: dashboard-sis-report-schedule
+                  changeDir: openspec/changes/dashboard-sis-report-schedule
+                  workspaceBaseline:
+                    ref: ee880d02-2a6e-46b7-8834-fa4aa683ec25
+                outputs:
+                  full.open:
+                    event: open-complete
+                  full.open.evidence:
+                    contentHash: 19385b7ed92f53964927bf732444d4be185de095bd9604b221bf27d2d54e7ade
+                    ref: openspec/changes/dashboard-sis-report-schedule
+            full.open.evidence:
+              contentHash: 19385b7ed92f53964927bf732444d4be185de095bd9604b221bf27d2d54e7ade
+              ref: openspec/changes/dashboard-sis-report-schedule
+        inputHash: 0ec847d93d795f33f68e66863720bbbed232c2a599ea257f22ceafd92319be89
+        outcome:
+          actionId: dashboard-sis-report-schedule:4
+          attempt: 1
+          claimToken: portable-e906349b41bd451c5f7463aa8cb3398e4826f5b07bbba71d19f521902c8963be
+          inputHash: 0ec847d93d795f33f68e66863720bbbed232c2a599ea257f22ceafd92319be89
+          outcomeId: dashboard-sis-report-schedule:4:1:executor-result
+          output:
+            contentHash: 0ec847d93d795f33f68e66863720bbbed232c2a599ea257f22ceafd92319be89
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: b8f372f27a49a1db54ec3b034beceef27b0b80664748765d3631b44e503537c7
+            outcomeId: dashboard-sis-report-schedule:4:1:executor-result
+        reconciliations: []
+        ref: classic-open-revalidate
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-report-schedule
+        status: succeeded
+        stepId: full.open.revalidate
+        type: call_tool
+      - attempt: 1
+        id: dashboard-sis-report-schedule:5
+        input:
+          input:
+            change: dashboard-sis-report-schedule
+            changeDir: openspec/changes/dashboard-sis-report-schedule
+            workspaceBaseline:
+              ref: ee880d02-2a6e-46b7-8834-fa4aa683ec25
+          outputs:
+            full.open:
+              event: open-complete
+            full.open.confirm:
+              choice: approved
+              proposal:
+                input:
+                  change: dashboard-sis-report-schedule
+                  changeDir: openspec/changes/dashboard-sis-report-schedule
+                  workspaceBaseline:
+                    ref: ee880d02-2a6e-46b7-8834-fa4aa683ec25
+                outputs:
+                  full.open:
+                    event: open-complete
+                  full.open.evidence:
+                    contentHash: 19385b7ed92f53964927bf732444d4be185de095bd9604b221bf27d2d54e7ade
+                    ref: openspec/changes/dashboard-sis-report-schedule
+            full.open.evidence:
+              contentHash: 19385b7ed92f53964927bf732444d4be185de095bd9604b221bf27d2d54e7ade
+              ref: openspec/changes/dashboard-sis-report-schedule
+            full.open.revalidate:
+              contentHash: 0ec847d93d795f33f68e66863720bbbed232c2a599ea257f22ceafd92319be89
+        inputHash: 3177a849baeab8c31c41ce575a2354cb9cc1b9db4dbed5d7ced2cb607603a740
+        protocolVersion: 1
+        receipts: []
+        reconciliations: []
+        ref: comet-design
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-report-schedule
+        status: pending
+        stepId: full.design.handoff
+        type: invoke_skill
+    actionContexts:
+      dashboard-sis-report-schedule:1:
+        results: {}
+        sequence: 1
+      dashboard-sis-report-schedule:4:
+        results:
+          full.open:
+            sequence: 1
+            value:
+              event: open-complete
+          full.open.confirm:
+            sequence: 3
+            value:
+              choice: approved
+              proposal:
+                input:
+                  change: dashboard-sis-report-schedule
+                  changeDir: openspec/changes/dashboard-sis-report-schedule
+                  workspaceBaseline:
+                    ref: ee880d02-2a6e-46b7-8834-fa4aa683ec25
+                outputs:
+                  full.open:
+                    event: open-complete
+                  full.open.evidence:
+                    contentHash: 19385b7ed92f53964927bf732444d4be185de095bd9604b221bf27d2d54e7ade
+                    ref: openspec/changes/dashboard-sis-report-schedule
+          full.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 19385b7ed92f53964927bf732444d4be185de095bd9604b221bf27d2d54e7ade
+              ref: openspec/changes/dashboard-sis-report-schedule
+        sequence: 4
+      dashboard-sis-report-schedule:5:
+        results:
+          full.open:
+            sequence: 1
+            value:
+              event: open-complete
+          full.open.confirm:
+            sequence: 3
+            value:
+              choice: approved
+              proposal:
+                input:
+                  change: dashboard-sis-report-schedule
+                  changeDir: openspec/changes/dashboard-sis-report-schedule
+                  workspaceBaseline:
+                    ref: ee880d02-2a6e-46b7-8834-fa4aa683ec25
+                outputs:
+                  full.open:
+                    event: open-complete
+                  full.open.evidence:
+                    contentHash: 19385b7ed92f53964927bf732444d4be185de095bd9604b221bf27d2d54e7ade
+                    ref: openspec/changes/dashboard-sis-report-schedule
+          full.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 19385b7ed92f53964927bf732444d4be185de095bd9604b221bf27d2d54e7ade
+              ref: openspec/changes/dashboard-sis-report-schedule
+          full.open.revalidate:
+            sequence: 4
+            value:
+              contentHash: 0ec847d93d795f33f68e66863720bbbed232c2a599ea257f22ceafd92319be89
+        sequence: 5
+    waits:
+      - id: dashboard-sis-report-schedule:3
+        stepId: full.open.confirm
+        sequence: 3
+        status: resolved
+        proposal:
+          input:
+            change: dashboard-sis-report-schedule
+            changeDir: openspec/changes/dashboard-sis-report-schedule
+            workspaceBaseline:
+              ref: ee880d02-2a6e-46b7-8834-fa4aa683ec25
+          outputs:
+            full.open:
+              event: open-complete
+            full.open.evidence:
+              contentHash: 19385b7ed92f53964927bf732444d4be185de095bd9604b221bf27d2d54e7ade
+              ref: openspec/changes/dashboard-sis-report-schedule
+        proposalHash: d9fbb2dbf72557abe93294feef47e925154e565f3caebf371594d11e4ecb59b7
+        choices:
+          - approved
+          - rejected
+        results:
+          full.open:
+            sequence: 1
+            value:
+              event: open-complete
+          full.open.evidence:
+            sequence: 2
+            value:
+              contentHash: 19385b7ed92f53964927bf732444d4be185de095bd9604b221bf27d2d54e7ade
+              ref: openspec/changes/dashboard-sis-report-schedule
+        decision:
+          id: classic-open-19385b7ed92f53964927bf732444d4be185de095bd9604b221bf27d2d54e7ade
+          choice: approved
+          proposalHash: d9fbb2dbf72557abe93294feef47e925154e565f3caebf371594d11e4ecb59b7
+    evidenceWaits:
+      - id: dashboard-sis-report-schedule:2
+        stepId: full.open.evidence
+        sequence: 2
+        kind: classic-open-artifacts
+        status: resolved
+        results:
+          full.open:
+            sequence: 1
+            value:
+              event: open-complete
+        receipt:
+          ref: openspec/changes/dashboard-sis-report-schedule
+          contentHash: 19385b7ed92f53964927bf732444d4be185de095bd9604b221bf27d2d54e7ade
+          submissionId: 22d66b36-2c6a-40c0-b1f0-1ec1eb79c1eb
+    ready: []
+    joins: {}
+    outputs:
+      full.open:
+        sequence: 1
+        value:
+          event: open-complete
+      full.open.confirm:
+        sequence: 3
+        value:
+          choice: approved
+          proposal:
+            input:
+              change: dashboard-sis-report-schedule
+              changeDir: openspec/changes/dashboard-sis-report-schedule
+              workspaceBaseline:
+                ref: ee880d02-2a6e-46b7-8834-fa4aa683ec25
+            outputs:
+              full.open:
+                event: open-complete
+              full.open.evidence:
+                contentHash: 19385b7ed92f53964927bf732444d4be185de095bd9604b221bf27d2d54e7ade
+                ref: openspec/changes/dashboard-sis-report-schedule
+      full.open.evidence:
+        sequence: 2
+        value:
+          contentHash: 19385b7ed92f53964927bf732444d4be185de095bd9604b221bf27d2d54e7ade
+          ref: openspec/changes/dashboard-sis-report-schedule
+      full.open.revalidate:
+        sequence: 4
+        value:
+          contentHash: 0ec847d93d795f33f68e66863720bbbed232c2a599ea257f22ceafd92319be89
+    children: []
+    lineage: []
+  sourceRevision: 7
+  sourceHash: 1dadb86286680f9fa72d2ba6eaf3a2e8a87e7ad73eb206c1ce218119208aeae9
+direct_override: null
+handoff_context: null
+handoff_hash: null
+classic_profile: null
+classic_migration: null
+check_epoch: 1
