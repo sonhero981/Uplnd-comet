@@ -2,7 +2,7 @@
 change_id: fa35d914-70f3-4b48-b5d4-ef6d1b554538
 workflow: full
 language: en
-phase: build
+phase: verify
 context_compression: off
 build_mode: subagent-driven-development
 build_pause: null
@@ -26,7 +26,7 @@ archived: false
 bound_branch: feature/report-dashboard
 run_checkpoint:
   schema: comet.workflow-run-checkpoint.v2
-  hash: 59a704e0a54947042df839f30f50cc492060472b974867a1d3bc4c4f01ec3943
+  hash: 0211b7232abfa44a5accdf1a5a07e5a8cf75c716921cb86b5c90e3ce95e24a6b
   run:
     protocolVersion: 1
     schemaVersion: 1
@@ -53,7 +53,7 @@ run_checkpoint:
       branchStatus: pending
       buildMode: subagent-driven-development
       buildPause: null
-      checkEpoch: 2
+      checkEpoch: 3
       classicMigration: null
       classicProfile: null
       contextCompression: off
@@ -64,7 +64,7 @@ run_checkpoint:
       handoffHash: 41bd3edc6af7512776b67a0786f6cc5a43b6f9a9d3b64aaee4f0067437fe94d7
       isolation: current
       language: en
-      phase: build
+      phase: verify
       plan: docs/superpowers/plans/dashboard-sis-report-filter-export.md
       reviewMode: standard
       subagentDispatch: confirmed
@@ -76,7 +76,7 @@ run_checkpoint:
       verifyResult: pending
       workflow: full
     status: running
-    sequence: 17
+    sequence: 18
     actions:
       - attempt: 1
         claim:
@@ -490,6 +490,15 @@ run_checkpoint:
         stepId: full.build.plan
         type: invoke_skill
       - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          sessionId: cc-filter-export-build
+          token: portable-cfca46d57dfe1c06a3a95303d4493943a1ecd2b3d9420cdd570fa94e17717bc5
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
         id: dashboard-sis-report-filter-export:17
         input:
           input:
@@ -499,15 +508,78 @@ run_checkpoint:
               ref: d96fe39c-19d7-470d-bfe7-6d1c80bea560
           outputs: {}
         inputHash: fffb6b37c4c68be3668da76c88b8965def8a0b09293d010197fadb4f36832562
+        outcome:
+          actionId: dashboard-sis-report-filter-export:17
+          attempt: 1
+          claimToken: portable-cfca46d57dfe1c06a3a95303d4493943a1ecd2b3d9420cdd570fa94e17717bc5
+          inputHash: fffb6b37c4c68be3668da76c88b8965def8a0b09293d010197fadb4f36832562
+          outcomeId: 7c1bbfc0-825d-4c87-a33c-5135fdb2a2c1
+          output:
+            checks:
+              - name: pnpm lint:changed (base 5163b8148)
+                note: 18 file, sạch, chạy sau commit cuối của nhóm 1-4
+                result: passed
+              - name: node scripts/design-system-hook.mjs trên file đã sửa
+                note: exit 0, không màu cứng, không import antd thô
+                result: passed
+              - name: pnpm lint:design-system (toàn repo)
+                note: 0 lỗi; 539 cảnh báo màu cứng ở mã cũ, 0 cảnh báo trong
+                  features/dashboard/src/report
+                result: passed
+              - name: tsc -p tsconfig.checker.json (typecheck đầy đủ)
+                note: 1120 lỗi có sẵn ở libs/ui, libs/utils, pages/shop, components/charts; 0
+                  lỗi trong features/dashboard/src/report và các tệp kiểu báo
+                  cáo
+                result: passed
+              - name: pnpm build:ops-fe
+                note: built in 1m 18s, exit 0, chạy sau các commit cuối (dd6c7e784)
+                result: passed
+              - name: Kiểm tay trên trình duyệt (nhóm 2-4)
+                note: "người giao việc xác nhận đã test UI ok: Search, Back/Close drawer, thứ tự
+                  chọn nhiều, gạch chân và ghi chú dưới bảng"
+                result: passed
+              - name: Review độc lập từng task (hai vòng)
+                note: hai reviewer, đã sửa các phát hiện Important (Back/Close, phạm vi gạch
+                  chân, ghi chú có điều kiện)
+                result: passed
+              - name: Kiểm trên môi trường có WP4 và tài khoản thật (AC8.2, AC8.5, AC8.6, AC8.1,
+                  AC8.9)
+                note: chưa chạy, cần môi trường có WP4 và tài khoản My branches; ghi vào báo cáo
+                  Verify
+                result: not-run
+            event: build-complete
+          status: succeeded
         protocolVersion: 1
-        receipts: []
+        receipts:
+          - hash: 2e9f97a5bc1b5a300ea3bb08be67a8f205d53f097786e77547809831cdf80db3
+            outcomeId: 7c1bbfc0-825d-4c87-a33c-5135fdb2a2c1
         reconciliations: []
         ref: comet-build
         requiredCapabilities: []
         retry: manual
         runId: dashboard-sis-report-filter-export
-        status: pending
+        status: succeeded
         stepId: full.build.execute
+        type: invoke_skill
+      - attempt: 1
+        id: dashboard-sis-report-filter-export:18
+        input:
+          input:
+            change: dashboard-sis-report-filter-export
+            changeDir: openspec/changes/dashboard-sis-report-filter-export
+            workspaceBaseline:
+              ref: d96fe39c-19d7-470d-bfe7-6d1c80bea560
+          outputs: {}
+        inputHash: c206926e282d054ea2f87521a4d8b0b8b47bcc3378dc554f75b4c4c88e2292a7
+        protocolVersion: 1
+        receipts: []
+        reconciliations: []
+        ref: comet-verify
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-report-filter-export
+        status: pending
+        stepId: full.verify.run
         type: invoke_skill
     actionContexts:
       dashboard-sis-report-filter-export:1:
@@ -525,6 +597,9 @@ run_checkpoint:
       dashboard-sis-report-filter-export:17:
         results: {}
         sequence: 17
+      dashboard-sis-report-filter-export:18:
+        results: {}
+        sequence: 18
       dashboard-sis-report-filter-export:4:
         results: {}
         sequence: 4
@@ -783,8 +858,8 @@ run_checkpoint:
     outputs: {}
     children: []
     lineage: []
-  sourceRevision: 25
-  sourceHash: c651f74e5253902ff14e76ea349043a152accabef3c8018e7c0fcdb19232e392
+  sourceRevision: 27
+  sourceHash: 9f34a1a266f3675876beb02c1a82f5c774020cefa03c7a6897708711b006694e
   pool:
     version: 3
     values:
@@ -1047,6 +1122,38 @@ run_checkpoint:
           ref: docs/superpowers/plans/dashboard-sis-report-filter-export.md
       - contentHash: bdad51c00d7d3f2b236a3c3e47eeaa3239977d5f46c6cbebdd74a6a1a0800441
         ref: docs/superpowers/plans/dashboard-sis-report-filter-export.md
+      - checks:
+          - name: pnpm lint:changed (base 5163b8148)
+            note: 18 file, sạch, chạy sau commit cuối của nhóm 1-4
+            result: passed
+          - name: node scripts/design-system-hook.mjs trên file đã sửa
+            note: exit 0, không màu cứng, không import antd thô
+            result: passed
+          - name: pnpm lint:design-system (toàn repo)
+            note: 0 lỗi; 539 cảnh báo màu cứng ở mã cũ, 0 cảnh báo trong
+              features/dashboard/src/report
+            result: passed
+          - name: tsc -p tsconfig.checker.json (typecheck đầy đủ)
+            note: 1120 lỗi có sẵn ở libs/ui, libs/utils, pages/shop, components/charts; 0
+              lỗi trong features/dashboard/src/report và các tệp kiểu báo cáo
+            result: passed
+          - name: pnpm build:ops-fe
+            note: built in 1m 18s, exit 0, chạy sau các commit cuối (dd6c7e784)
+            result: passed
+          - name: Kiểm tay trên trình duyệt (nhóm 2-4)
+            note: "người giao việc xác nhận đã test UI ok: Search, Back/Close drawer, thứ tự
+              chọn nhiều, gạch chân và ghi chú dưới bảng"
+            result: passed
+          - name: Review độc lập từng task (hai vòng)
+            note: hai reviewer, đã sửa các phát hiện Important (Back/Close, phạm vi gạch
+              chân, ghi chú có điều kiện)
+            result: passed
+          - name: Kiểm trên môi trường có WP4 và tài khoản thật (AC8.2, AC8.5, AC8.6, AC8.1,
+              AC8.9)
+            note: chưa chạy, cần môi trường có WP4 và tài khoản My branches; ghi vào báo cáo
+              Verify
+            result: not-run
+        event: build-complete
       - sequence: 10
         value:
           choice: approved
@@ -1190,6 +1297,40 @@ run_checkpoint:
         value:
           contentHash: bdad51c00d7d3f2b236a3c3e47eeaa3239977d5f46c6cbebdd74a6a1a0800441
           ref: docs/superpowers/plans/dashboard-sis-report-filter-export.md
+      - sequence: 17
+        value:
+          checks:
+            - name: pnpm lint:changed (base 5163b8148)
+              note: 18 file, sạch, chạy sau commit cuối của nhóm 1-4
+              result: passed
+            - name: node scripts/design-system-hook.mjs trên file đã sửa
+              note: exit 0, không màu cứng, không import antd thô
+              result: passed
+            - name: pnpm lint:design-system (toàn repo)
+              note: 0 lỗi; 539 cảnh báo màu cứng ở mã cũ, 0 cảnh báo trong
+                features/dashboard/src/report
+              result: passed
+            - name: tsc -p tsconfig.checker.json (typecheck đầy đủ)
+              note: 1120 lỗi có sẵn ở libs/ui, libs/utils, pages/shop, components/charts; 0
+                lỗi trong features/dashboard/src/report và các tệp kiểu báo cáo
+              result: passed
+            - name: pnpm build:ops-fe
+              note: built in 1m 18s, exit 0, chạy sau các commit cuối (dd6c7e784)
+              result: passed
+            - name: Kiểm tay trên trình duyệt (nhóm 2-4)
+              note: "người giao việc xác nhận đã test UI ok: Search, Back/Close drawer, thứ tự
+                chọn nhiều, gạch chân và ghi chú dưới bảng"
+              result: passed
+            - name: Review độc lập từng task (hai vòng)
+              note: hai reviewer, đã sửa các phát hiện Important (Back/Close, phạm vi gạch
+                chân, ghi chú có điều kiện)
+              result: passed
+            - name: Kiểm trên môi trường có WP4 và tài khoản thật (AC8.2, AC8.5, AC8.6, AC8.1,
+                AC8.9)
+              note: chưa chạy, cần môi trường có WP4 và tài khoản My branches; ghi vào báo cáo
+                Verify
+              result: not-run
+          event: build-complete
       - sequence: 6
         value:
           choice: rejected
@@ -1506,235 +1647,270 @@ run_checkpoint:
         left: 30
         right: 31
         height: 4
-      - key: full.design.confirm
-        value: 16
-        left: null
-        right: null
-        height: 1
-      - key: full.open
-        value: 18
-        left: null
-        right: null
-        height: 1
-      - key: full.design.handoff
-        value: 17
-        left: 33
-        right: 34
-        height: 2
-      - key: full.open.revalidate
-        value: 21
-        left: null
-        right: null
-        height: 1
-      - key: full.open.evidence
-        value: 20
-        left: null
-        right: 36
-        height: 2
-      - key: full.open.confirm
-        value: 19
-        left: 35
-        right: 37
-        height: 3
-      - key: full.design.confirm
-        value: 16
-        left: null
-        right: null
-        height: 1
-      - key: full.design.evidence
-        value: 23
-        left: null
-        right: null
-        height: 1
-      - key: full.design.document
-        value: 22
-        left: 39
-        right: 40
-        height: 2
-      - key: full.design.handoff
-        value: 17
-        left: 41
-        right: 34
-        height: 3
-      - key: full.open.confirm
-        value: 19
-        left: 42
-        right: 37
-        height: 4
-      - key: full.build.configure
-        value: 24
-        left: null
-        right: null
-        height: 1
-      - key: full.design.confirm
+      - key: full.build.execute
         value: 16
         left: null
         right: null
         height: 1
       - key: full.build.confirm
-        value: 25
+        value: 13
+        left: 21
+        right: 33
+        height: 2
+      - key: full.build.plan.evidence
+        value: 15
+        left: null
+        right: 28
+        height: 2
+      - key: full.build.plan
+        value: 14
+        left: 34
+        right: 35
+        height: 3
+      - key: full.design.document
+        value: 10
+        left: 36
+        right: 31
+        height: 4
+      - key: full.design.confirm
+        value: 17
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 19
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 18
+        left: 38
+        right: 39
+        height: 2
+      - key: full.open.revalidate
+        value: 22
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 21
+        left: null
+        right: 41
+        height: 2
+      - key: full.open.confirm
+        value: 20
+        left: 40
+        right: 42
+        height: 3
+      - key: full.design.confirm
+        value: 17
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 24
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 23
         left: 44
         right: 45
         height: 2
       - key: full.design.handoff
-        value: 17
-        left: 40
-        right: 34
-        height: 2
-      - key: full.design.document
-        value: 22
+        value: 18
         left: 46
-        right: 47
+        right: 39
         height: 3
       - key: full.open.confirm
-        value: 19
-        left: 48
-        right: 37
+        value: 20
+        left: 47
+        right: 42
         height: 4
-      - key: full.build.plan
-        value: 26
+      - key: full.build.configure
+        value: 25
         left: null
         right: null
         height: 1
       - key: full.design.confirm
-        value: 16
+        value: 17
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 26
+        left: 49
+        right: 50
+        height: 2
+      - key: full.design.handoff
+        value: 18
+        left: 45
+        right: 39
+        height: 2
+      - key: full.design.document
+        value: 23
+        left: 51
+        right: 52
+        height: 3
+      - key: full.open.confirm
+        value: 20
+        left: 53
+        right: 42
+        height: 4
+      - key: full.build.plan
+        value: 27
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 17
         left: null
         right: null
         height: 1
       - key: full.build.plan.evidence
-        value: 27
-        left: 50
-        right: 51
+        value: 28
+        left: 55
+        right: 56
         height: 2
       - key: full.build.confirm
-        value: 25
-        left: 44
-        right: 52
+        value: 26
+        left: 49
+        right: 57
         height: 3
       - key: full.open.confirm
-        value: 19
-        left: 47
-        right: 37
+        value: 20
+        left: 52
+        right: 42
         height: 3
       - key: full.design.document
-        value: 22
-        left: 53
-        right: 54
+        value: 23
+        left: 58
+        right: 59
+        height: 4
+      - key: full.build.execute
+        value: 29
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 26
+        left: 49
+        right: 61
+        height: 2
+      - key: full.build.plan.evidence
+        value: 28
+        left: null
+        right: 56
+        height: 2
+      - key: full.build.plan
+        value: 27
+        left: 62
+        right: 63
+        height: 3
+      - key: full.design.document
+        value: 23
+        left: 64
+        right: 59
         height: 4
       - key: full.open
-        value: 18
+        value: 19
         left: null
         right: null
         height: 1
       - key: full.open.evidence
-        value: 20
-        left: null
-        right: null
-        height: 1
-      - key: full.open.confirm
-        value: 19
-        left: 56
-        right: 57
-        height: 2
-      - key: full.open.revalidate
         value: 21
         left: null
         right: null
         height: 1
-      - key: full.open.evidence
+      - key: full.open.confirm
         value: 20
-        left: null
-        right: 59
-        height: 2
-      - key: full.open.confirm
-        value: 19
-        left: 56
-        right: 60
-        height: 3
-      - key: full.design.confirm
-        value: 28
-        left: null
-        right: null
-        height: 1
-      - key: full.open
-        value: 18
-        left: null
-        right: null
-        height: 1
-      - key: full.design.handoff
-        value: 29
-        left: 62
-        right: 63
-        height: 2
-      - key: full.open.confirm
-        value: 19
-        left: 64
-        right: 60
-        height: 3
-      - key: full.design.confirm
-        value: 30
-        left: null
-        right: null
-        height: 1
-      - key: full.design.handoff
-        value: 31
         left: 66
-        right: 63
+        right: 67
         height: 2
-      - key: full.open.confirm
-        value: 19
-        left: 67
-        right: 60
-        height: 3
-      - key: full.open.evidence
-        value: 20
+      - key: full.open.revalidate
+        value: 22
         left: null
         right: null
         height: 1
-      - key: full.open
-        value: 18
+      - key: full.open.evidence
+        value: 21
         left: null
         right: 69
         height: 2
-      - key: full.design.handoff
-        value: 29
-        left: null
-        right: null
-        height: 1
       - key: full.open.confirm
-        value: 19
-        left: null
-        right: null
-        height: 1
-      - key: full.open.revalidate
-        value: 21
-        left: null
-        right: null
-        height: 1
-      - key: full.open.evidence
         value: 20
-        left: 72
-        right: 73
-        height: 2
-      - key: full.open
-        value: 18
-        left: 71
-        right: 74
+        left: 66
+        right: 70
         height: 3
       - key: full.design.confirm
-        value: 28
+        value: 30
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 19
         left: null
         right: null
         height: 1
       - key: full.design.handoff
         value: 31
-        left: 76
+        left: 72
+        right: 73
+        height: 2
+      - key: full.open.confirm
+        value: 20
+        left: 74
+        right: 70
+        height: 3
+      - key: full.design.confirm
+        value: 32
+        left: null
         right: null
+        height: 1
+      - key: full.design.handoff
+        value: 33
+        left: 76
+        right: 73
+        height: 2
+      - key: full.open.confirm
+        value: 20
+        left: 77
+        right: 70
+        height: 3
+      - key: full.open.evidence
+        value: 21
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 19
+        left: null
+        right: 79
+        height: 2
+      - key: full.design.handoff
+        value: 31
+        left: null
+        right: null
+        height: 1
+      - key: full.open.confirm
+        value: 20
+        left: null
+        right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 22
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 21
+        left: 82
+        right: 83
         height: 2
       - key: full.open
-        value: 18
-        left: 77
-        right: 74
+        value: 19
+        left: 81
+        right: 84
         height: 3
       - key: full.design.confirm
         value: 30
@@ -1742,124 +1918,139 @@ run_checkpoint:
         right: null
         height: 1
       - key: full.design.handoff
-        value: 17
-        left: 79
+        value: 33
+        left: 86
         right: null
         height: 2
       - key: full.open
-        value: 18
-        left: 80
-        right: 74
+        value: 19
+        left: 87
+        right: 84
         height: 3
-      - key: full.build.configure
-        value: 24
-        left: null
-        right: null
-        height: 1
-      - key: full.design.document
-        value: 22
+      - key: full.design.confirm
+        value: 32
         left: null
         right: null
         height: 1
       - key: full.design.handoff
-        value: 17
+        value: 18
+        left: 89
+        right: null
+        height: 2
+      - key: full.open
+        value: 19
+        left: 90
+        right: 84
+        height: 3
+      - key: full.build.configure
+        value: 25
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 23
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 18
         left: null
         right: null
         height: 1
       - key: full.design.evidence
-        value: 23
-        left: 83
-        right: 84
+        value: 24
+        left: 93
+        right: 94
         height: 2
       - key: full.design.confirm
-        value: 16
-        left: 82
-        right: 85
+        value: 17
+        left: 92
+        right: 95
         height: 3
       - key: full.open
-        value: 18
-        left: 86
-        right: 74
+        value: 19
+        left: 96
+        right: 84
         height: 4
       - key: full.open
-        value: 18
-        left: null
-        right: null
-        height: 1
-      - key: full.design.confirm
-        value: 16
-        left: null
-        right: null
-        height: 1
-      - key: full.design.handoff
-        value: 17
-        left: null
-        right: null
-        height: 1
-      - key: full.design.document
-        value: 22
-        left: 89
-        right: 90
-        height: 2
-      - key: full.open.confirm
         value: 19
         left: null
         right: null
         height: 1
-      - key: full.open.revalidate
-        value: 21
-        left: null
-        right: null
-        height: 1
-      - key: full.open.evidence
-        value: 20
-        left: 92
-        right: 93
-        height: 2
-      - key: full.open
-        value: 18
-        left: 91
-        right: 94
-        height: 3
-      - key: full.build.configure
-        value: 24
-        left: null
-        right: null
-        height: 1
-      - key: full.build.plan
-        value: 26
-        left: null
-        right: null
-        height: 1
-      - key: full.build.confirm
-        value: 25
-        left: 96
-        right: 97
-        height: 2
-      - key: full.design.document
-        value: 22
-        left: null
-        right: null
-        height: 1
-      - key: full.design.handoff
+      - key: full.design.confirm
         value: 17
         left: null
         right: null
         height: 1
-      - key: full.design.evidence
+      - key: full.design.handoff
+        value: 18
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
         value: 23
         left: 99
         right: 100
         height: 2
+      - key: full.open.confirm
+        value: 20
+        left: null
+        right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 22
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 21
+        left: 102
+        right: 103
+        height: 2
+      - key: full.open
+        value: 19
+        left: 101
+        right: 104
+        height: 3
+      - key: full.build.configure
+        value: 25
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan
+        value: 27
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 26
+        left: 106
+        right: 107
+        height: 2
+      - key: full.design.document
+        value: 23
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 18
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 24
+        left: 109
+        right: 110
+        height: 2
       - key: full.design.confirm
-        value: 16
-        left: 98
-        right: 101
+        value: 17
+        left: 108
+        right: 111
         height: 3
       - key: full.open
-        value: 18
-        left: 102
-        right: 94
+        value: 19
+        left: 112
+        right: 104
         height: 4
     maps:
       - null
@@ -1871,22 +2062,24 @@ run_checkpoint:
       - 20
       - 26
       - 32
-      - 38
+      - 37
       - 43
-      - 49
-      - 55
-      - 58
-      - 61
+      - 48
+      - 54
+      - 60
       - 65
       - 68
-      - 70
+      - 71
       - 75
       - 78
-      - 81
-      - 87
+      - 80
+      - 85
       - 88
-      - 95
-      - 103
+      - 91
+      - 97
+      - 98
+      - 105
+      - 113
     bindings:
       - path:
           - actions
@@ -1943,6 +2136,12 @@ run_checkpoint:
           - outputs
         map: 8
       - path:
+          - actions
+          - "9"
+          - input
+          - outputs
+        map: 9
+      - path:
           - actionContexts
           - dashboard-sis-report-filter-export:1
           - results
@@ -1951,89 +2150,94 @@ run_checkpoint:
           - actionContexts
           - dashboard-sis-report-filter-export:11
           - results
-        map: 9
+        map: 10
       - path:
           - actionContexts
           - dashboard-sis-report-filter-export:13
           - results
-        map: 10
+        map: 11
       - path:
           - actionContexts
           - dashboard-sis-report-filter-export:15
           - results
-        map: 11
+        map: 12
       - path:
           - actionContexts
           - dashboard-sis-report-filter-export:17
           - results
-        map: 12
-      - path:
-          - actionContexts
-          - dashboard-sis-report-filter-export:4
-          - results
         map: 13
       - path:
           - actionContexts
-          - dashboard-sis-report-filter-export:5
+          - dashboard-sis-report-filter-export:18
           - results
         map: 14
       - path:
           - actionContexts
-          - dashboard-sis-report-filter-export:7
+          - dashboard-sis-report-filter-export:4
           - results
         map: 15
       - path:
           - actionContexts
-          - dashboard-sis-report-filter-export:9
+          - dashboard-sis-report-filter-export:5
           - results
         map: 16
       - path:
-          - outputs
-        map: 12
-      - path:
-          - waits
-          - "0"
+          - actionContexts
+          - dashboard-sis-report-filter-export:7
           - results
         map: 17
       - path:
-          - waits
-          - "1"
+          - actionContexts
+          - dashboard-sis-report-filter-export:9
           - results
         map: 18
       - path:
+          - outputs
+        map: 14
+      - path:
           - waits
-          - "2"
+          - "0"
           - results
         map: 19
       - path:
           - waits
-          - "3"
+          - "1"
           - results
         map: 20
       - path:
           - waits
-          - "4"
+          - "2"
           - results
         map: 21
       - path:
-          - evidenceWaits
-          - "0"
+          - waits
+          - "3"
           - results
         map: 22
       - path:
-          - evidenceWaits
-          - "1"
+          - waits
+          - "4"
           - results
         map: 23
       - path:
           - evidenceWaits
-          - "2"
+          - "0"
           - results
         map: 24
-  storageHash: 0ff042967c1a90f08d5ea2183034d007bcb452cdbf595d275e0ae02ae7b91dbf
+      - path:
+          - evidenceWaits
+          - "1"
+          - results
+        map: 25
+      - path:
+          - evidenceWaits
+          - "2"
+          - results
+        map: 26
+  storageHash: 15477f75afa4c79f644a6eb8d9833bf9f1b2955b3ef07a48c0efa1b5851ef6a1
 direct_override: false
 handoff_context: openspec/changes/dashboard-sis-report-filter-export/proposal.md
 handoff_hash: 41bd3edc6af7512776b67a0786f6cc5a43b6f9a9d3b64aaee4f0067437fe94d7
 classic_profile: null
 classic_migration: null
-check_epoch: 2
+check_epoch: 3
