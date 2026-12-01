@@ -1,0 +1,1523 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Report & Dashboard, colour</title>
+<!-- COLOUR VARIANT: same screens and data as index.html, with a report-dashboard colour layer inspired by Metronic 9 Tailwind demo1 (keenthemes.com/metronic/tailwind/demo1): tinted KPI icons, stacked status bars, in-cell meters, a Points column chart. The ops-fe kit still sets the shell, buttons (tenant brand), forms, tables and overlays.
+     Prototype for intent 261112-report-dashboard (PRD v1.4, approved 2026-11-26). All Must stories with a screen:
+     US1 US2 US3 US4 US5 US6 US7 US8 US9 US10 US11 US17 US18 US19 US20 US21 US22.
+     Built from aidlc/spaces/uplnd/knowledge/aidlc-design-agent/ui-kit.md, section "Ops admin (ops-fe)" (third pass 2026-11-26).
+     Fake data, generated with a fixed seed and computed with the PRD rules (BR0.x). Not a design deliverable for Figma. -->
+<link rel="stylesheet" href="assets/keenicons-outline.css"> <!-- Keenicons outline from ops-fe; ui-kit "Icons (ops-fe)" -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#EF5941;--brand-hv:#D94A33;--canvas:#F9F9F9;--border:#F1F1F4;--rail:#111424;--t:#181C32;--th:#252F4A;--mut:#99A1B7;--mut2:#A1A5B7;--meta:#B5B5C3;--sec:#78829D;--inb:#DBDFE9;--selb:#E1E3EA;--err:#F14C41}
+html{font-size:13px}
+@media(max-width:991px){html{font-size:12px}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);font-family:Inter,sans-serif;color:var(--t);font-size:14px;line-height:22px}
+a{color:inherit;text-decoration:none}
+svg{flex:none}
+button{font-family:inherit}
+/* shell (ui-kit 4) */
+.main{margin-left:82px;min-height:100vh;display:flex;flex-direction:column;transition:margin-left .3s ease}
+.wrap{max-width:1440px;padding:0 30px;width:100%;margin:0 auto} /* container-xxl: max 1440, centred */
+.ph{height:100px;position:relative}
+.bc{position:absolute;top:22px;font-size:14px;font-weight:500;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.bc a:hover{color:var(--brand)}
+.ph h1{position:absolute;top:49px;margin:0;font-size:26px;line-height:31.2px;font-weight:600;color:var(--th)}
+.topbar{display:none}
+footer{height:60px;display:flex;align-items:center;justify-content:space-between;color:var(--mut);font-weight:500;margin-top:auto}
+.mask-rail{display:none}
+@media(max-width:991px){
+ .mask-rail.open{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:19}
+ .main{margin-left:0}
+ .topbar{display:flex;height:70px;background:#fff;align-items:center;padding:0 20px;gap:14px;position:sticky;top:0;z-index:15;border-bottom:1px solid var(--border)}
+ .topbar img.logo{width:30px;height:31px}
+ .ph{display:none}
+ .wrap{padding:0 20px}
+ .content{padding-top:12px}
+}
+/* card */
+.card{background:#fff;border:1px solid var(--border);border-radius:9.75px;margin-bottom:24px}
+.card-h{min-height:70px;padding:12px 29.25px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.card-h h3{margin:0;font-size:17.55px;font-weight:600;color:var(--t)}
+.card-h .sub{font-size:13.975px;font-weight:500;color:var(--meta)}
+.card-b{padding:24px 29.25px}
+.card-f{padding:16px 29.25px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:12px}
+@media(max-width:767px){.card-b{padding:16px 12px}.card-h{padding:12px 16px}.card-f{padding:12px 16px}}
+.hcard{padding:25px 29.25px 0}
+.etitle{font-size:19.5px;font-weight:600;margin:0 0 8px;color:var(--t)}
+.emeta{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13.975px;font-weight:500;color:var(--meta);margin-bottom:20px;align-items:center}
+.emeta span{display:inline-flex;gap:6px;align-items:center}
+.emeta a{color:var(--sec)}.emeta a:hover{color:var(--brand)}
+/* buttons */
+.btn{height:40px;padding:0 20.5px;border-radius:8.45px;border:0;font:500 14px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;transition:background-color .15s ease-in-out,color .15s ease-in-out}
+.btn-p{background:var(--brand);color:#fff}.btn-p:hover{background:var(--brand-hv)}
+.btn-s{background:#F9F9F9;color:var(--sec)}.btn-s:hover{background:#F1F1F2}
+.btn-o{background:#fff;border:1px solid var(--selb);color:var(--t)}
+.btn[disabled]{opacity:.65;cursor:not-allowed}
+.btn-w{min-width:100px}
+.spb{width:16px;height:16px;border:2px solid rgba(255,255,255,.5);border-top-color:#fff;border-radius:50%;animation:rot .75s linear infinite}
+/* filters */
+.fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:1199px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.frow{display:flex;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap}
+.frow>div{display:flex;gap:12px;flex-wrap:wrap}
+.fbtn{display:none!important}
+@media(max-width:767px){.fgrid{grid-template-columns:1fr;display:none}.fgrid.open{display:grid}.fbtn{display:inline-flex!important}.lbl-x{display:none}}
+.ctl{height:40px;border:1px solid var(--selb);border-radius:8.45px;padding:0 12px;display:flex;align-items:center;gap:8px;background:#fff;cursor:pointer;color:var(--mut2);font-size:14px;position:relative;user-select:none}
+.ctl .v{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ctl.has{color:rgba(0,0,0,.88);font-weight:500}
+.ctl.open{border-color:var(--brand)}.ctl.open .v{color:rgba(0,0,0,.25)}
+.dd{position:absolute;top:44px;left:-1px;right:-1px;background:#fff;border-radius:8px;box-shadow:0 6px 16px rgba(0,0,0,.08),0 3px 6px -4px rgba(0,0,0,.12),0 9px 28px 8px rgba(0,0,0,.05);padding:0;z-index:30;max-height:300px;overflow:auto;cursor:default;color:rgba(0,0,0,.88);font-weight:400}
+.dd input.q{width:calc(100% - 16px);margin:8px;height:32px;border:1px solid var(--inb);border-radius:6px;padding:0 10px;outline:0;font:14px -apple-system,"Segoe UI",Roboto,sans-serif}
+.dd input.q:focus{border-color:var(--brand)}
+.dd label,.dd .opt{display:flex;gap:8px;align-items:flex-start;min-height:36px;padding:6.5px 12px 7.15px;cursor:pointer;line-height:22px;font-size:14px}
+.dd label:hover,.dd .opt:hover{background:rgba(255,187,0,.07);color:var(--brand);font-weight:500}
+.dd label.sel,.dd .opt.sel{color:var(--brand);font-weight:500}
+.dd label small{display:block;color:var(--mut);font-size:12px;font-weight:400;line-height:16px}
+.dd .none{height:32px;padding:5px 12px;color:rgba(0,0,0,.25)}
+input[type=checkbox],input[type=radio]{accent-color:var(--brand);width:16px;height:16px;margin:3px 0 0;flex:none}
+.dr{display:flex;align-items:center;gap:6px;height:40px;border:1px solid var(--inb);border-radius:6px;padding:0 10px;background:#fff;transition:border-color .2s}
+.dr:focus-within{border-color:var(--brand)}
+.dr input{border:0;outline:0;width:100%;min-width:0;font:14px -apple-system,"Segoe UI",Roboto,sans-serif;color:var(--t)}
+.dr input::placeholder{color:var(--mut)}
+.dr.bad{border-color:#FF4D4F}
+.ferr{color:var(--err);font-size:12.25px;display:flex;gap:4px;align-items:center;margin-top:4px;line-height:16px}
+.meta{display:flex;gap:6px;align-items:center;font-size:13.975px;font-weight:500;color:var(--meta);margin-top:16px}
+.callout{border:1px dashed #FFA800;border-radius:8.45px;padding:12px 16px;display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:13.975px;line-height:20px;color:var(--t)}
+.callout.info{border-color:var(--inb)}
+.note{font-size:13px;color:var(--sec);margin-top:12px;display:flex;gap:6px;align-items:flex-start;line-height:19px}
+.nsel{height:40px;border:1px solid var(--selb);border-radius:8.45px;padding:0 10px;font:14px Inter;color:rgba(0,0,0,.88);background:#fff;min-width:200px}
+.nsel:focus{outline:0;border-color:var(--brand)}
+/* kpi (GAP: no KPI tile in the ops kit) */
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.kpis.k4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1199px){.kpis,.kpis.k4{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:767px){.kpis,.kpis.k4{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.kpi{border:1px solid var(--border);border-radius:9.75px;padding:16px 18px;min-width:0}
+.kpi.w2{grid-column:span 2}.kpi.w3{grid-column:span 3}
+@media(max-width:1199px){.kpi.w2,.kpi.w3{grid-column:span 3}}
+@media(max-width:767px){.kpi.w2,.kpi.w3{grid-column:span 2}}
+.kpi .l{font-size:13.975px;font-weight:500;color:var(--sec);display:flex;gap:6px;align-items:center;line-height:18px}
+.kpi .v{font-size:24px;font-weight:600;color:var(--th);margin-top:10px;line-height:30px}
+.kpi .v.nd{font-size:16px;color:var(--mut)}
+.kpi .u{font-size:12px;color:var(--mut);margin-top:2px;line-height:16px}
+.kpi .cmp{font-size:12px;color:var(--sec);margin-top:4px;line-height:16px}
+.st4{display:grid;grid-template-columns:repeat(4,1fr) 1.3fr;gap:8px;margin-top:10px}
+.st4 .s{font-size:12px;color:var(--sec);line-height:16px}
+.st4 .s b{display:block;font-size:20px;line-height:28px;color:var(--th);font-weight:600}
+.st4 .s.bh{border-left:1px solid var(--border);padding-left:12px}
+@media(max-width:767px){.st4{grid-template-columns:repeat(2,1fr)}.st4 .s.bh{border-left:0;padding-left:0}}
+/* links: dark, primary on hover (Class List class name) */
+.clk{cursor:pointer;color:#252F4A}
+.clk:hover{color:var(--brand)!important}
+.sk{height:22px;border-radius:4px;background:linear-gradient(90deg,rgba(0,0,0,.06) 25%,rgba(0,0,0,.15) 37%,rgba(0,0,0,.06) 63%);background-size:400% 100%;animation:sk 1.4s ease infinite;margin-top:10px}
+@keyframes sk{0%{background-position:100% 50%}100%{background-position:0 50%}}
+/* table (ui-kit 5) */
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:#FAFAFA;height:55px;padding:0 16px;font-weight:600;color:rgba(0,0,0,.88);text-align:left;white-space:nowrap;position:relative}
+th+th::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:1px;height:22px;background:#F0F0F0}
+th.so{cursor:pointer}th.so:hover{background:#F0F0F0}
+th .ar{display:inline-flex;flex-direction:column;vertical-align:middle;margin-left:6px;font-size:8px;line-height:7px;color:#BFBFBF}
+th .ar .on{color:var(--brand)}
+td{padding:14px 16px;border-bottom:1px solid #F0F0F0;white-space:nowrap;vertical-align:middle}
+td.wrapc{white-space:normal;min-width:260px;max-width:420px}
+.num{text-align:right}
+tbody tr:hover>td{background:#FAFAFA}
+tr.sub>td{background:#FCFCFD}
+tr.foot>td{background:#FCFCFD;color:var(--sec)}
+.tsearch{display:flex;align-items:center;gap:8px;height:40px;border:1px solid var(--inb);border-radius:6px;padding:0 12px;width:293px;max-width:100%;margin-bottom:16px;transition:border-color .2s}
+.tsearch:focus-within{border-color:var(--brand)}
+.tsearch input{border:0;outline:0;flex:1;min-width:0;font:14px -apple-system,"Segoe UI",Roboto,sans-serif}
+.pg{display:flex;justify-content:flex-end;gap:8px;align-items:center;margin-top:16px;flex-wrap:wrap;font-size:13px}
+.pg b{min-width:32px;height:32px;border-radius:6px;display:grid;place-items:center;font-weight:500;cursor:pointer;color:rgba(0,0,0,.88)}
+.pg b:hover{background:rgba(0,0,0,.06)}
+.pg b.on,.pg b.on:hover{background:var(--brand);color:#fff}
+.pg b.dis,.pg b.dis:hover{color:rgba(0,0,0,.25);cursor:not-allowed;background:none}
+.pg .sz{height:32px;border:1px solid var(--selb);border-radius:6px;padding:0 10px;display:flex;align-items:center;gap:6px;color:rgba(0,0,0,.88)}
+.pg .tot{margin-right:auto;color:var(--sec)}
+.empty{padding:32px 16px;text-align:center;color:rgba(0,0,0,.45);font-size:14px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.mini{font-size:12px;color:var(--mut)}
+.gp{color:var(--mut);font-size:12px;display:block;line-height:16px}
+.bd{display:inline-flex;align-items:center;height:27px;padding:0 8px;border-radius:3px;font-size:12px;font-weight:500;white-space:nowrap}
+.b-ok{color:#07AF17;background:rgba(7,175,23,.05)}.b-info{color:#176CDD;background:rgba(23,108,221,.05)}.b-err{color:#F01919;background:rgba(240,25,25,.05)}.b-warn{color:#F89707;background:rgba(248,151,7,.05)}.b-neu{color:#78829D;background:rgba(153,161,183,.1)}
+.score{display:inline-flex;gap:8px;align-items:center}
+.score b{font-weight:500;min-width:28px;text-align:right}
+.trunc{display:inline-block;max-width:360px;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
+.path{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.975px;font-weight:500;color:var(--meta)}
+.path a{color:var(--sec)}.path a:hover{color:var(--brand)}
+.path .cur{color:var(--t);font-weight:600}
+/* tabs (nav-line-tabs) */
+.seg{display:flex;gap:32px;overflow-x:auto}
+.seg span{padding:12px 0;font-weight:600;color:#A1A5B7;cursor:pointer;position:relative;white-space:nowrap;transition:color .2s}
+.seg span:hover{color:#141414}
+.seg span.on{color:#141414}.seg span.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--brand)}
+/* charts (GAP: the ops kit has no chart spec) */
+.dist{display:grid;grid-template-columns:repeat(10,1fr);gap:10px;align-items:end;height:200px;padding-top:24px}
+.dist .bar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;cursor:pointer}
+.dist .bar i{display:block;width:100%;max-width:56px;background:var(--brand);border-radius:4px 4px 0 0;min-height:2px;transition:opacity .15s}
+.dist .bar:hover i{opacity:.8}
+.dist .bar b{font-size:13px;font-weight:600;color:var(--th)}
+.dist .bar.zero{cursor:default}.dist .bar.zero i{background:#F1F1F4}
+.dlab{display:grid;grid-template-columns:repeat(10,1fr);gap:10px;font-size:12px;color:var(--sec);text-align:center;margin-top:8px;border-top:1px solid #F0F0F0;padding-top:8px}
+@media(max-width:767px){.dist,.dlab{gap:3px}.dlab{font-size:9px}}
+.ans{display:grid;grid-template-columns:minmax(160px,1fr) 2fr 60px;gap:8px 16px;align-items:center;padding:8px 0 4px 32px;max-width:900px}
+.ans .t{white-space:normal;line-height:20px}
+.ans .t.ok{color:#07AF17;font-weight:500}
+.ans .track{height:8px;background:#F1F1F2;border-radius:4px;overflow:hidden}
+.ans .track i{display:block;height:100%;background:var(--brand)}
+.ans .track i.ok{background:#50CD89}
+.caret{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:4px;color:var(--sec);cursor:pointer;margin-right:6px;transition:transform .15s}
+.caret.open{transform:rotate(90deg)}
+/* form controls in drawers (notched label) */
+.nf{position:relative;margin-bottom:24px}
+.nf>label.nl{position:absolute;top:-8px;left:10px;background:#fff;padding:0 4px;font-size:12px;line-height:16px;color:#374151;z-index:1}
+.nf>label.nl i{color:var(--err);font-style:normal}
+.nf .fi{height:45px;border:1px solid var(--inb);border-radius:6px;padding:0 12px;display:flex;align-items:center;gap:8px;background:#fff;font-size:14px;width:100%}
+.nf .fi.sel{border-color:var(--selb);border-radius:8.45px;cursor:pointer;position:relative}
+.nf .fi.sel.open{border-color:var(--brand)}
+.nf .fi select{border:0;outline:0;width:100%;font:14px Inter;background:transparent;color:rgba(0,0,0,.88);height:100%}
+.nf .ro{background:#FCFCFD;color:var(--sec);height:auto;min-height:45px;padding:10px 12px;line-height:20px}
+.tags{display:flex;flex-wrap:wrap;gap:4px;flex:1;padding:6px 0}
+.tag{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 6px 0 8px;border-radius:4px;background:#F1F1F2;font-size:12.5px;color:var(--t)}
+.tag button{border:0;background:none;cursor:pointer;color:var(--mut);padding:0;display:grid;place-items:center}
+.radios{display:flex;gap:24px;height:45px;align-items:center;padding:0 4px}
+.radios label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.radios input{margin:0}
+.sw{width:45px;height:30px;border-radius:15px;background:#E1E3EA;position:relative;cursor:pointer;border:0;flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.sw.on{background:var(--brand)}.sw.on::after{left:18px}
+.sw[disabled]{opacity:.5;cursor:not-allowed}
+/* row menu (O2) */
+.kebab{width:35px;height:44px;border:0;background:none;cursor:pointer;color:var(--sec);border-radius:6px;position:relative}
+.kebab:hover{color:var(--brand)}
+.rmenu{position:absolute;right:36px;top:4px;width:200px;background:#fff;border-radius:8.45px;padding:6px 0;box-shadow:1px 2px 11px #DFDFDF;z-index:25;text-align:left}
+.rmenu div{margin:0 6px;height:36px;padding:8.45px 6px;border-radius:8.45px;font-size:12.35px;font-weight:500;color:var(--sec);cursor:pointer;line-height:19px}
+.rmenu div:hover{color:var(--brand);background:#FFF5F3}
+/* role tree (O5) */
+.rgrid{display:grid;grid-template-columns:418px 1fr;gap:16px;align-items:start}
+@media(max-width:1199px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+.rgrid>*{min-width:0}
+.tree .grp{border-bottom:1px dashed #E1E3EA}
+.tree .gh{display:flex;align-items:center;gap:8px;min-height:47px;cursor:pointer;font-weight:500}
+.tree .gh .cnt{color:var(--mut);font-weight:400}
+.tree .perm{display:flex;flex-direction:column;gap:6px;padding:8px 0 8px 28px}
+.tree .perm label{display:flex;gap:8px;align-items:flex-start;cursor:pointer;line-height:22px}
+.tree .perm label.dis{color:var(--mut);cursor:default}
+.scope{margin:2px 0 8px 52px}
+.scope .lbl{font-size:12px;color:var(--sec);display:flex;gap:4px;align-items:center;margin-bottom:4px}
+.scope .radios{height:auto;gap:16px;flex-wrap:wrap}
+.scope.bad .radios{outline:1px solid #FF4D4F;outline-offset:4px;border-radius:4px}
+/* overlays */
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:50%;background:#fff;z-index:41;display:flex;flex-direction:column}
+@media(max-width:991px){.drawer{width:100%}}
+.drawer .dh{height:70px;padding:0 29.25px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none}
+.drawer .dh h4{margin:0;font-size:18px;font-weight:600;color:var(--th);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drawer .db{flex:1;overflow:auto;padding:24px 29.25px}
+.drawer .df{height:67px;padding:13px 29.25px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:12px;flex:none}
+@media(max-width:767px){.drawer .dh,.drawer .db,.drawer .df{padding-left:16px;padding-right:16px}}
+.x{width:32px;height:32px;border:0;background:none;cursor:pointer;color:var(--mut);display:grid;place-items:center;border-radius:6px}
+.x:hover{background:#F5F5F5;color:var(--t)}
+.wait{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:60;display:grid;place-items:center;padding:16px}
+.wait .box,.cfm .box{background:#fff;border-radius:8.45px;box-shadow:0 6.5px 13px rgba(0,0,0,.1);width:391px;max-width:100%;padding:26px 22.75px;text-align:center}
+.wait p,.cfm p{font-size:15.75px;margin:16px 0 22px;line-height:24px}
+.cfm{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:65;display:grid;place-items:center;padding:16px}
+.cfm .ic{width:76px;height:76px;border-radius:50%;border:3px solid #FFA800;color:#FFA800;display:grid;place-items:center;margin:0 auto;font-size:40px;font-weight:300}
+.cfm .row{display:flex;gap:12px;justify-content:center}
+.cfm .btn{height:44px;min-width:90px;font-weight:600;font-size:14.3px}
+.spin{width:40px;height:40px;margin:auto;border:3px solid #FBD5CF;border-top-color:var(--brand);border-radius:50%;animation:rot .8s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.ldg{position:relative}.ldg>.inner{opacity:.5;pointer-events:none}
+.dots{position:absolute;inset:0;display:flex;gap:6px;justify-content:center;align-items:center;z-index:3}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--brand);animation:dp 1s infinite alternate}
+.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}.dots i:nth-child(4){animation-delay:.6s}
+@keyframes dp{to{opacity:.25}}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#fff;border-radius:8px;padding:8px 10px;box-shadow:0 3px 10px rgba(0,0,0,.1),0 3px 3px rgba(0,0,0,.05);max-width:350px;display:flex;gap:8px;align-items:center;font-size:13px;color:#363636;z-index:80;line-height:18px}
+#tip{position:fixed;z-index:90;background:#fff;color:#000;box-shadow:0 6px 16px rgba(0,0,0,.08),0 3px 6px -4px rgba(0,0,0,.12),0 9px 28px 8px rgba(0,0,0,.05);border-radius:6px;padding:6px 8px;font-size:12.5px;line-height:18px;max-width:300px;pointer-events:none;white-space:pre-line;display:none}
+.ii{display:inline-grid;place-items:center;color:var(--mut2);cursor:help}
+/* O13 picker */
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,371px));gap:24px;justify-content:center;padding:16px 0 32px}
+@media(max-width:1199px){.pick{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:767px){.pick{grid-template-columns:1fr}}
+.tile{border:2px solid var(--border);border-radius:12px;height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;cursor:pointer;transition:border-color .15s;padding:16px;text-align:center}
+.tile:hover{border-color:var(--brand)}
+.tile b{font-size:16px;font-weight:600;color:#8F95B2}
+.tile small{font-size:13px;color:var(--mut);max-width:260px;line-height:18px}
+.tile .new{font-size:11px;font-weight:600;color:var(--brand);background:#FFF5F3;padding:2px 8px;border-radius:4px}
+/* GAP markers */
+.gap{outline:1px dashed #7239EA;outline-offset:3px;position:relative}
+.gtag{position:absolute;top:-11px;right:10px;background:#7239EA;color:#fff;font-size:11px;padding:0 6px;border-radius:3px;line-height:18px;z-index:2;font-weight:500;cursor:help}
+body.nogap .gap{outline:0}body.nogap .gtag{display:none}
+/* prototype panel (not part of the design) */
+.pp{position:fixed;right:16px;bottom:16px;z-index:70;background:#1E1E2D;color:#fff;border-radius:10px;font-size:12.5px;width:270px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.pp .h{padding:8px 12px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between}
+.pp .b{padding:4px 12px 12px;display:none;max-height:70vh;overflow:auto}
+.pp.open .b{display:block}
+.pp label{display:block;margin-top:8px;color:#A1A5B7}
+.pp select{width:100%;margin-top:3px;height:28px;border-radius:6px;border:0;font:12.5px Inter}
+.pp .ck{display:flex;gap:6px;align-items:center;color:#fff}
+.pp a{color:#FFB8A8;display:block;line-height:20px}
+
+/* ===== Colour layer (Metronic 9 demo1 inspired; status palette validated: adjacent CVD dE >= 27, contrast >= 3:1) ===== */
+:root{--c-blue:#1B84FF;--c-blue-l:#EFF6FF;--c-green:#12A150;--c-green-l:#EAFFF1;--c-red:#E8174F;--c-red-l:#FFEEF3;--c-amber:#F6B100;--c-amber-d:#B87F00;--c-amber-l:#FFF8DD;--c-violet:#7239EA;--c-violet-l:#F8F5FF;--c-gray:#C4CADA;--c-gray-l:#F1F1F4;--c-ink:#071437}
+.card{border-radius:12px;box-shadow:0 3px 4px rgba(0,0,0,.03)}
+.kpi{border-radius:12px;padding:18px 20px;background:#fff;display:flex;flex-direction:column}
+.kpi .top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.kpi .ico{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;flex:none}
+.kpi .v{font-size:28px;font-weight:600;color:var(--c-ink);margin-top:18px;line-height:32px;letter-spacing:-.01em}
+.kpi>.l{margin-top:4px;font-size:14px;color:#4B5675;font-weight:400}
+.kpi>.u{margin-top:auto;padding-top:6px}
+.kpi .v.clk{color:var(--c-ink)}
+.kpi .v.nd{font-size:16px;font-weight:500;color:var(--mut)}
+.kpi .l{color:#4B5675;font-weight:500}
+.meter{height:6px;border-radius:3px;background:var(--c-gray-l);margin-top:10px;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:3px}
+.t-blue{background:var(--c-blue-l);color:var(--c-blue)}.t-green{background:var(--c-green-l);color:var(--c-green)}.t-red{background:var(--c-red-l);color:var(--c-red)}.t-amber{background:var(--c-amber-l);color:var(--c-amber-d)}.t-violet{background:var(--c-violet-l);color:var(--c-violet)}.t-gray{background:var(--c-gray-l);color:#4B5675}
+/* stacked status bar (Metronic "Highlights") */
+.stk{display:flex;gap:4px;height:8px;margin-top:16px}
+.stk i{display:block;height:100%;min-width:4px;border-radius:4px;cursor:pointer;transition:opacity .15s}
+.stk i:hover{opacity:.8}
+.stk.sm{height:6px;margin-top:0;min-width:120px;gap:2px}.stk.sm i{border-radius:3px}
+.lgd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 16px;margin-top:14px}
+@media(max-width:767px){.lgd{grid-template-columns:repeat(2,1fr)}}
+.lgd .it{display:flex;flex-direction:column;gap:2px;font-size:12.5px;color:#4B5675;line-height:16px}
+.lgd .it .nm{display:flex;gap:6px;align-items:center}
+.lgd .dot{width:8px;height:8px;border-radius:2px;flex:none}
+.lgd .it b{font-size:18px;color:var(--c-ink);font-weight:700;line-height:24px}
+.lgd .it b.clk{color:var(--c-ink)}
+.lgd .it small{color:var(--mut);font-size:12px}
+.lgd .flag{grid-column:1/-1;flex-direction:row;align-items:center;gap:10px;border-top:1px dashed var(--border);padding-top:10px}
+.lgd .flag b{font-size:16px}.lgd .it .nm{white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:600}
+/* in-cell meters */
+.cm{display:inline-flex;align-items:center;gap:10px;justify-content:flex-end;min-width:150px}
+.cm .bar{width:72px;height:6px;border-radius:3px;background:var(--c-gray-l);overflow:hidden;flex:none}
+.cm .bar i{display:block;height:100%;border-radius:3px}
+.cm span{min-width:48px;text-align:right}
+/* Metronic light badges */
+.bd{border-radius:6px;font-weight:600}
+.b-ok{color:var(--c-green);background:var(--c-green-l)}.b-info{color:var(--c-blue);background:var(--c-blue-l)}.b-err{color:var(--c-red);background:var(--c-red-l)}.b-warn{color:var(--c-amber-d);background:var(--c-amber-l)}.b-neu{color:#4B5675;background:var(--c-gray-l)}
+/* Points column chart */
+.colc{position:relative;height:180px;margin-top:8px}
+.colc svg{width:100%;height:100%;overflow:visible}
+.colc .lbl{font-size:11px;fill:#99A1B7}
+.colc rect.bar{fill:var(--c-violet);cursor:pointer}
+.colc rect.bar:hover{fill:#5014D0}
+.colc line{stroke:#F1F1F4}
+.dist .bar i{background:var(--c-violet)}
+.ans .track i{background:var(--c-blue)}.ans .track i.ok{background:var(--c-green)}
+.etitle{color:var(--c-ink)}
+.hero{background:linear-gradient(110deg,#FFF5F3 0%,#FFFFFF 55%,#EFF6FF 100%);border-radius:12px;border:1px solid var(--border);padding:18px 24px;margin-bottom:24px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.hero .h-t{font-size:16px;font-weight:600;color:var(--c-ink)}
+.hero .h-s{font-size:13px;color:var(--sec);margin-top:2px}
+.hero .pills{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
+.hero .pill{background:#fff;border:1px solid var(--border);border-radius:10px;padding:8px 14px;display:flex;gap:10px;align-items:center}
+.hero .pill b{font-size:18px;color:var(--c-ink)}
+.hero .pill span{font-size:12px;color:var(--sec);line-height:15px}
+
+/* ===== ui-kit v2 (2026-11-26): Keenicons, logo, sidebar open / closed, global loading ===== */
+.ki-outline{line-height:1;display:inline-block;vertical-align:middle}
+.side{position:fixed;left:0;top:0;bottom:0;z-index:20;display:flex}
+.rail{position:relative;width:82px;background:#111424;display:flex;flex-direction:column;align-items:center;padding:24px 0 16px}
+.rail .lg{display:block;margin-bottom:8px}.rail .lg img{width:44px;height:45px;display:block}
+.rail .it{width:81px;height:54px;display:flex;align-items:center;justify-content:center;color:#7F8892;transition:color .3s}
+.rail .it .ib{width:44px;height:44px;border-radius:8.45px;display:grid;place-items:center}
+.rail .it i{font-size:22px}
+.rail .it:hover{color:#fff}
+.rail .it.on{color:var(--brand)}.rail .it.on .ib{background:#191C2F}
+.rail .bot{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:18px;padding-bottom:20px}
+.rail .av{width:40px;height:40px;border-radius:8px;background:#E1E3EA;display:grid;place-items:center;color:#78829D;font-weight:600;font-size:14px}
+.rail .bot .lo{font-size:23px;color:#A1A5B7}
+.pane{width:0;overflow:hidden;background:#111424;transition:width .3s ease}
+.side.open .pane{width:258px}
+.pane .in{width:258px;padding:30px 16px}
+.pane .gt{font-size:14.95px;font-weight:700;color:#78829D;padding:0 15px 12px;white-space:nowrap}
+.pane a{display:flex;align-items:center;gap:10px;height:38px;padding:0 15px;border-radius:8.45px;color:#5E6278;font-size:13.975px;font-weight:500;margin-bottom:4px;white-space:nowrap;transition:color .3s,background .3s}
+.pane a i{font-size:18px}
+.pane a:hover{color:#fff}
+.pane a.on{background:var(--brand);color:#fff}
+.stg{position:absolute;bottom:22px;right:-17px;width:35px;height:35px;border-radius:5.5px;background:#fff;border:0;box-shadow:0 .1rem 1rem .25rem rgba(0,0,0,.05);display:grid;place-items:center;color:var(--brand);cursor:pointer;z-index:2}
+.stg i{font-size:19.5px;transition:transform .3s}
+.side:not(.open) .stg i{transform:rotate(180deg)}
+body.side-open .main{margin-left:340px}
+@media(max-width:991px){
+ .side{display:none}
+ .side.mob{display:flex}
+ .side.mob .pane{width:213px}
+ .stg{display:none}
+ .main,body.side-open .main{margin-left:0}
+}
+.pgload{position:fixed;inset:0;background:#fff;z-index:95;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px}
+.pgload img{width:54px;height:55px}
+.pgload .d3{display:flex;gap:8px}
+.pgload .d3 i{width:12px;height:12px;border-radius:50%;background:var(--brand);animation:dp .9s infinite alternate}
+.pgload .d3 i:nth-child(2){animation-delay:.3s}.pgload .d3 i:nth-child(3){animation-delay:.6s}
+
+/* O17 Edit Role: full-screen permission form */
+.fsm{position:fixed;inset:0;background:#fff;z-index:50;display:flex;flex-direction:column}
+.fbar{height:56px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:8px 20px;background:#fff;box-shadow:0 1.3px 9.75px 3.25px rgba(0,0,0,.05);position:relative;z-index:1}
+.fbar b{font-size:17.55px;font-weight:600;color:rgba(0,0,0,.88)}
+.fbody{flex:1;overflow:auto;padding:48px 28px 40px}
+.pcols{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+@media(max-width:767px){.pcols{grid-template-columns:1fr}}
+.pcard{background:rgba(0,0,0,.02);border:1px solid #D9D9D9;border-radius:8px;margin-bottom:32px;overflow:hidden}
+.ph2{height:48px;padding:12px 16px;display:flex;align-items:center;gap:8px;cursor:pointer}
+.ph2 .pt{font-size:13.975px;font-weight:500;color:rgba(0,0,0,.88)}
+.pb{background:#fff;border-top:1px solid #D9D9D9;padding:16px}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
+.pk{display:flex;align-items:center;gap:10px;min-height:41px;font-size:14px;font-weight:500;cursor:pointer}
+input.mck{appearance:none;-webkit-appearance:none;width:23px;height:23px;border-radius:6.3px;background:#F1F1F4;border:0;margin:0;flex:none;cursor:pointer}
+input.mck:checked{background:var(--brand) url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 11' width='13' height='11' fill='none'%3e%3cpath d='M11.04 1.03a.79.79 0 0 1 1.21 1.03L5.52 9.97a.79.79 0 0 1-1.13.08L.83 6.88a.79.79 0 1 1 1.05-1.18l2.96 2.63z' fill='%23ffffff'/%3e%3c/svg%3e") center/13px 11px no-repeat}
+</style>
+</head>
+<body>
+<div class="mask-rail" id="maskRail"></div>
+<div class="side" id="side"><nav class="rail" id="rail"></nav><div class="pane"><div class="in" id="pane"></div></div><button class="stg" id="stg" aria-label="Open or close the menu"><i class="ki-outline ki-arrow-left"></i></button></div>
+<div class="main">
+  <div class="topbar"><button class="x" id="burger" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#252F4A" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><img class="logo" src="assets/ops-logo.png" alt="Logo"></div>
+  <div class="wrap content" id="page"></div>
+  <div class="wrap"><footer><span>2026© UpBase</span><span>About</span></footer></div>
+</div>
+<div id="layer"></div>
+<div id="tip"></div>
+<div class="pp" id="pp"></div>
+
+<script>
+/* =====================================================================
+   Icons (stand-ins for Keenicons)
+   ===================================================================== */
+const I={
+ info:'<i class="ki-outline ki-information-5" style="font-size:14px"></i>',
+ clock:'<i class="ki-outline ki-time" style="font-size:16px"></i>',
+ down:'<i class="ki-outline ki-down" style="font-size:12px"></i>',
+ right:'<i class="ki-outline ki-right" style="font-size:12px"></i>',
+ cal:'<i class="ki-outline ki-calendar-8" style="font-size:16px;color:#A1A5B7"></i>',
+ xls:'<i class="ki-outline ki-file-down" style="font-size:16px"></i>',
+ mail:'<i class="ki-outline ki-sms" style="font-size:16px"></i>',
+ close:'<i class="ki-outline ki-cross" style="font-size:18px"></i>',
+ x12:'<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+ search:'<i class="ki-outline ki-magnifier" style="font-size:16px;color:#99A1B7"></i>',
+ warn:'<i class="ki-outline ki-information-2" style="font-size:18px;color:#FFA800"></i>',
+ errs:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#F14C41" stroke-width="2.5"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>',
+ ok:'<svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#61D345"/><path d="m7.5 12.5 3 3 6-6" stroke="#fff" stroke-width="2.2" fill="none"/></svg>',
+ bad:'<svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#FF4B4B"/><path d="m8.5 8.5 7 7m0-7-7 7" stroke="#fff" stroke-width="2.2"/></svg>',
+ inf:'<svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#176CDD"/><path d="M12 16v-5M12 8h.01" stroke="#fff" stroke-width="2.4"/></svg>',
+ empty:'<svg width="64" height="41" viewBox="0 0 64 41"><g fill="none" fill-rule="evenodd"><ellipse cx="32" cy="33" rx="32" ry="7" fill="#F5F5F5"/><path d="M55 13.4 44.9 2c-.5-.5-1.2-.8-1.9-.8H21c-.7 0-1.4.3-1.9.8L9 13.4V22h46z" stroke="#D9D9D9" fill="#fff"/><path d="M41.6 16.4c0-1.6 1-2.9 2.2-2.9H55v18.1c0 2.1-1.3 3.9-3 3.9H12c-1.7 0-3-1.8-3-3.9V13.5h11.2c1.2 0 2.2 1.3 2.2 2.9 0 1.6 1 2.9 2.2 2.9h14.8c1.2 0 2.2-1.3 2.2-2.9z" fill="#FAFAFA" stroke="#D9D9D9"/></g></svg>',
+ filter:'<i class="ki-outline ki-filter" style="font-size:16px"></i>',
+ kebab:'<i class="ki-outline ki-dots-vertical" style="font-size:18px"></i>',
+ plus:'<i class="ki-outline ki-plus" style="font-size:14px"></i>',
+ book:'<i class="ki-outline ki-book" style="font-size:16px"></i>',
+ users:'<i class="ki-outline ki-people" style="font-size:16px"></i>'
+};
+const RAIL=[['Home','#/x-home','home'],['Classes','#/x-classes','book'],['Dashboard','#/','chart-simple'],['Roles','#/roles','shield-tick'],['Settings','#/x-settings','setting-2']];
+const PANE=[['Dashboard','#/','element-11'],['Organization Report','#/org','people'],['Training Report','#/training','book'],['Scheduled reports','#/schedules','calendar'],['Activity log','#/log','time']];
+function sideOpen(){try{return localStorage.getItem('proto-sidebar')==='open'}catch(e){return false}} // kit: remembered in localStorage, default closed
+function setSide(o){try{localStorage.setItem('proto-sidebar',o?'open':'closed')}catch(e){}applySide()}
+function applySide(){const o=sideOpen()&&innerWidth>=992;document.getElementById('side').classList.toggle('open',o);document.body.classList.toggle('side-open',o)}
+function drawRail(){
+ const h=location.hash||'#/';
+ const railAct=h.startsWith('#/roles')?'#/roles':'#/';
+ const paneAct=h.startsWith('#/org')?'#/org':h.startsWith('#/training')?'#/training':h.startsWith('#/schedules')?'#/schedules':h.startsWith('#/log')?'#/log':h.startsWith('#/roles')?'':'#/';
+ document.getElementById('rail').innerHTML=`<a class="lg" href="#/" title="Dashboard"><img src="assets/ops-logo.png" alt="Logo"></a>`
+  +RAIL.map(r=>`<a class="it ${r[1]===railAct?'on':''}" href="${r[1]}" title="${r[0]}" aria-label="${r[0]}"><span class="ib"><i class="ki-outline ki-${r[2]}"></i></span></a>`).join('')
+  +`<div class="bot"><span class="av">DN</span><i class="ki-outline ki-exit-right lo" title="Log out"></i></div>`;
+ document.getElementById('pane').innerHTML=`<div class="gt">Reports &amp; Dashboard</div>`
+  +PANE.filter(r=>r[1]!=='#/log'||S.scope==='all').filter(r=>r[1]!=='#/schedules'||S.scope==='all').map(r=>`<a class="${r[1]===paneAct?'on':''}" href="${r[1]}"><i class="ki-outline ki-${r[2]}"></i>${r[0]}</a>`).join('');
+ applySide();
+}
+document.getElementById('stg').onclick=()=>setSide(!sideOpen());
+addEventListener('resize',applySide);
+const toggleRail=o=>{document.getElementById('side').classList.toggle('mob',o);document.getElementById('maskRail').classList.toggle('open',o)};
+document.getElementById('burger').onclick=()=>toggleRail(true);
+document.getElementById('maskRail').onclick=()=>toggleRail(false);
+
+/* =====================================================================
+   Fake data (fixed seed). Statuses, flags and results follow BR0.1-BR0.27.
+   ===================================================================== */
+let seed=20261126;
+function rnd(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}
+const ri=(a,b)=>a+Math.floor(rnd()*(b-a+1));
+const pick=a=>a[Math.floor(rnd()*a.length)];
+const DAY=864e5;
+const UPDATE=new Date(2026,10,26,2,0);
+const TODAY=new Date(2026,10,26,10,0);
+const GAMI_START=new Date(2026,6,1);
+const ROOT='UpBase';
+const G=[
+ {id:'sales',name:'Sales',parent:null},{id:'sales-n',name:'Sales North',parent:'sales'},{id:'sales-n1',name:'Hanoi Team',parent:'sales-n'},{id:'sales-n2',name:'Hai Phong Team',parent:'sales-n'},{id:'sales-s',name:'Sales South',parent:'sales'},
+ {id:'ops',name:'Operations',parent:null},{id:'tech',name:'Technology',parent:null},{id:'tech-p',name:'Platform',parent:'tech'},{id:'tech-d',name:'Data',parent:'tech'},
+ {id:'hr',name:'Human Resources',parent:null},{id:'fin',name:'Finance',parent:null},{id:'legacy',name:'Legacy Projects',parent:null,archived:true}
+];
+const gById=Object.fromEntries(G.map(g=>[g.id,g]));
+const kids=id=>G.filter(g=>g.parent===id&&!g.archived);
+function subtree(id){const s=new Set([id]);let ch=true;while(ch){ch=false;for(const g of G)if(g.parent&&s.has(g.parent)&&!s.has(g.id)){s.add(g.id);ch=true}}return s}
+const gPath=id=>{const a=[];let g=gById[id];while(g){a.unshift(g);g=gById[g.parent]}return a};
+const gPathStr=id=>[ROOT,...gPath(id).map(g=>g.name)].join(' / ');
+const FAM=['Nguyễn','Trần','Lê','Phạm','Hoàng','Vũ','Đặng','Bùi','Đỗ','Hồ','Ngô','Dương','Lý'];
+const MID=['Thị','Văn','Minh','Thu','Quốc','Ngọc','Hữu','Thanh','Đức','Bảo'];
+const GIV=['Anh','Bình','Châu','Dũng','Giang','Hà','Hải','Hạnh','Hiếu','Hoa','Hùng','Khánh','Lan','Linh','Long','Mai','Nam','Nga','Phong','Phương','Quân','Sơn','Tâm','Thảo','Trang','Trung','Tú','Vy','Yến','Đạt'];
+const leaf=['sales','sales-n1','sales-n1','sales-n2','sales-s','sales-s','ops','ops','tech-p','tech-p','tech-d','hr','fin','legacy'];
+const P=[];
+for(let i=1;i<=72;i++){let groups=i<=69?[pick(leaf)]:[];if(i%17===0&&groups.length)groups.push('ops');P.push({id:'p'+i,name:`${pick(FAM)} ${pick(MID)} ${pick(GIV)}`,groups,events:[],locked:false})}
+P[0].name='Nguyễn Minh Anh';P[0].groups=['sales'];P[1].groups=['sales-n'];P[2].groups=['sales-s'];P[5].locked=true;
+const pById=Object.fromEntries(P.map(p=>[p.id,p]));
+const SECTIONS=['Introduction','Core concepts','Practice','Case studies','Wrap-up'];
+const TOPICS=['Policies','Communication','Tools','Customers','Risk','Process'];
+const QTYPES=['Single choice','Multiple choice','True / False','Matching','Fill in the blank'];
+const TEST_TPL=[
+ {kind:'Section Test',name:'Section 1 Test',type:'Multiple Choice',max:10,pass:5,manual:false,scored:true},
+ {kind:'Quiz',name:'Quick check',type:'Multiple Choice',max:5,pass:null,manual:false,scored:true},
+ {kind:'Midterm Test',name:'Midterm Test',type:'Mixed',max:10,pass:6,manual:true,scored:true},
+ {kind:'Final Test',name:'Final Test',type:'Constructed',max:10,pass:7,manual:true,scored:true},
+ {kind:'Section Test',name:'Self-reflection',type:'Constructed',max:null,pass:null,manual:false,scored:false}
+];
+const C=[['c1','Company Onboarding','Onboarding'],['c2','Information Security Essentials','Compliance'],['c3','Consultative Selling','Sales Skills'],['c4','Negotiation Basics','Sales Skills'],['c5','First-time Manager','Leadership'],['c6','Cloud Fundamentals','Technical'],['c7','Data Literacy','Technical'],['c8','Code of Conduct','Compliance']]
+ .map(([id,name,cat],ci)=>{
+  const abbr=name.split(' ').map(w=>w[0]).join('').toUpperCase();
+  const tests=(ci===4?[0,2,4]:ci===7?[1]:ci%3===0?[0,1,3]:[0,2]).map((k,i)=>({...TEST_TPL[k],id:id+'-t'+i,course:id}));
+  tests.forEach(t=>{
+   const mcOnly=t.type==='Multiple Choice',essOnly=t.type==='Constructed';
+   t.questions=Array.from({length:essOnly?4:6},(_,qi)=>{
+    const essay=essOnly||(!mcOnly&&qi>=4);
+    const type=essay?'Essay':pick(QTYPES);
+    const nopt=type==='True / False'?2:4;
+    const opts=Array.from({length:nopt},(_,k)=>type==='True / False'?(k?'False':'True'):['Always ask for written approval','Escalate to the team lead','Record it in the system the same day','Share it only with your manager','Wait for the next review','Follow the checklist in the handbook'][(qi+k)%6]);
+    const correct=type==='Multiple choice'?[0,2]:[ri(0,nopt-1)];
+    return {id:t.id+'-q'+qi,no:qi+1,type,essay,topic:qi%5===4?null:TOPICS[(ci+qi)%TOPICS.length],max:essay?(essOnly?2.5:2):null,
+     text:essay?['Describe how you would handle a customer who asks for an exception to the policy.','Explain the main risk in the case study and how you would reduce it.','Summarise what you will do differently after this course.','Write a short plan for your first week applying the process.'][qi%4]:({'Single choice':['Which step comes first when you receive a request that is outside the standard process described in the handbook?','What should you do when the data in the report looks wrong?'],'Multiple choice':['Which of these are required before closing a ticket?','Which actions need written approval?'],'True / False':['It is allowed to share a customer file outside the company.','A late task can be closed without a comment.'],'Matching':['Match each role with its responsibility.','Match each document with its owner.'],'Fill in the blank':['Fill in the missing step of the approval flow.','Complete the sentence about the escalation rule.']}[type])[qi%2],
+     opts:(type==='Matching'||type==='Fill in the blank'||essay)?null:opts,correct,diff:.45+rnd()*.5,edited:ci===2&&qi===1};
+   });
+  });
+  return {id,name,cat,abbr,classes:Array.from({length:ri(2,3)},(_,k)=>({id:id+'-k'+k,name:abbr+'-2'+(609+k)})),
+   sections:SECTIONS.slice(0,ci%2?5:4),tests};
+ });
+const cById=Object.fromEntries(C.map(c=>[c.id,c]));
+const clById={};C.forEach(c=>c.classes.forEach(k=>clById[k.id]={...k,course:c.id}));
+const tById={};C.forEach(c=>c.tests.forEach(t=>tById[t.id]=t));
+const E=[];
+P.forEach((p,pi)=>{
+ const n=pi%11===5?0:ri(1,4);
+ [...C].sort(()=>rnd()-.5).slice(0,n).forEach(c=>{
+  const enroll=rnd()<.05?null:new Date(2026,8,1+ri(0,84));
+  const start=enroll;
+  const dueDays=pick([30,45,60,60,null]);
+  const due=start&&dueDays?new Date(+start+dueDays*DAY):null;
+  const r=rnd();const progress=r<.27?100:r<.47?0:ri(5,95);
+  const status=progress===100?'Completed':(due&&UPDATE>due)?'Overdue':progress>0?'In progress':'Not started';
+  let behind=false;
+  if((status==='Not started'||status==='In progress')&&due&&UPDATE>=start){const el=due-start<=0?100:(UPDATE-start)/(due-start)*100;behind=progress<el}
+  // sections (BR19.2, BR19.4)
+  const ns=c.sections.length;let done=status==='Completed'?ns:Math.floor(progress/100*ns);if(status!=='Completed'&&progress>=90)done=ns;
+  const sec=c.sections.map((_,i)=>i<done?'Completed':(i===done&&progress>0)?'In progress':'Not started');
+  const stop=status==='Completed'?null:progress===0?'not-started':done>=ns?'all-done':done;
+  // tests (BR18.2, BR18.3, BR0.17)
+  const res={},ans={};
+  c.tests.forEach((t,i)=>{
+   const th=(i+1)/(c.tests.length+1)*100;
+   if(status==='Completed'||progress>=th){
+    const pend=t.manual&&status!=='Completed'&&rnd()<.3;
+    const score=t.scored&&!pend?Math.round((0.3+0.7*rnd())*t.max*2)/2:null;
+    res[t.id]={st:pend?'Pending grading':'Done',score,att:ri(1,3)};
+    ans[t.id]=t.questions.map(q=>{
+     if(rnd()<.07)return {o:'Blank',sel:[]};
+     if(q.essay){if(!t.manual)return {o:'Not graded',txt:'I would check the policy first and then ask my lead.'};if(pend)return {o:'Pending grading',txt:'I would explain the policy and offer the closest option.'};return {o:'Score',score:Math.round(rnd()*q.max*2)/2,txt:'I would explain the policy and offer the closest option.'}}
+     const ok=rnd()<q.diff;
+     if(!q.opts)return {o:ok?'Correct':'Incorrect',sel:[],txt:ok?'Correct pairs':'2 of 4 pairs wrong'};
+     const wrong=[...Array(q.opts.length).keys()].filter(k=>!q.correct.includes(k));
+     return {o:ok?'Correct':'Incorrect',sel:ok?q.correct:[pick(wrong)]};
+    });
+   } else res[t.id]={st:'Not attempted',score:null,att:0};
+  });
+  E.push({id:'e'+E.length,pid:p.id,course:c.id,cls:pick(c.classes).id,enroll,due,progress,status,behind,sec,stop,res,ans});
+ });
+});
+P.forEach(p=>{const n=ri(0,26);for(let i=0;i<n;i++){const d=new Date(+GAMI_START+ri(0,147)*DAY+ri(0,23)*36e5);if(d>UPDATE)continue;p.events.push({d,pts:rnd()<.15?0:ri(5,30),act:rnd()<.6?1:0})}});
+// roles, schedules, log
+const ROLES=[
+ {id:'r1',name:'System Administrator',users:3,perms:{org:'all',tr:'all'},system:true},
+ {id:'r2',name:'L&D Team',users:6,perms:{org:'all',tr:'all'}},
+ {id:'r3',name:'Line Manager',users:14,perms:{org:'branch',tr:null}},
+ {id:'r4',name:'Academic Staff',users:9,perms:{org:null,tr:null}}
+];
+let SCHED=[
+ {id:'s1',type:'Organization Report',groups:['sales','ops'],freq:'Weekly',day:'Monday',by:'p4',on:true},
+ {id:'s2',type:'Training Report',groups:['tech'],freq:'Monthly',day:'1',by:'p6',on:true},
+ {id:'s3',type:'Organization Report',groups:['hr','legacy'],freq:'Monthly',day:'31',by:'p4',on:false}
+];
+let LOG=[
+ ['26/11/2026 09:12','Trần Thu Hà','Export file','Organization Report · Company overview · Date range 01/10/2026 – 31/10/2026'],
+ ['26/11/2026 08:00','System','Scheduled send','Sales · to Nguyễn Minh Anh'],
+ ['26/11/2026 08:00','System','Scheduled send','Operations · to Lê Văn Nam, Phạm Thị Lan'],
+ ['25/11/2026 17:40','Trần Thu Hà','Change scope','Line Manager · View Organization Report · Entire company → My branches'],
+ ['25/11/2026 16:05','Trần Thu Hà','Grant access','L&D Team · View Training Report · Entire company'],
+ ['25/11/2026 15:30','Bùi Đức Long','Create schedule','Training Report · Technology · Monthly, day 1'],
+ ['24/11/2026 10:22','Bùi Đức Long','Turn off schedule','Organization Report · Human Resources, Legacy Projects · Monthly, day 31'],
+ ['24/11/2026 09:01','Trần Thu Hà','Export file','Training Report · Consultative Selling · By test · drawer "Final Test · Pending grading"'],
+ ['23/11/2026 14:44','Trần Thu Hà','Revoke access','Academic Staff · View Training Report'],
+ ['23/11/2026 11:10','Bùi Đức Long','Edit schedule','Organization Report · Sales, Operations · Weekly, Monday'],
+ ['22/11/2026 08:00','System','Scheduled send','Sales · to Nguyễn Minh Anh'],
+ ['21/11/2026 16:20','Trần Thu Hà','Delete schedule','Training Report · Finance · Weekly, Friday']
+];
+
+/* =====================================================================
+   State
+   ===================================================================== */
+const empty=()=>({from:'',to:'',groups:[],people:[],courses:[],cats:[],classes:[]});
+const S={draft:empty(),applied:empty(),err:{},data:'normal',scope:'all',gaps:true,tbl:{},q:{},fOpen:false,view:{},expanded:{},roleSel:'r2',roleDraft:null,roleErr:false,gamiView:'groups',gamiOnly:false,searching:false};
+const fmtD=d=>d?`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`:'';
+const fmtT=d=>`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+const lastUpdate=()=>S.data==='stale'?new Date(2026,10,24,2,0):UPDATE;
+const n0=n=>Number(n).toLocaleString('en-US');
+const pct=(a,b)=>b?(Math.round(a/b*1000)/10).toFixed(1)+'%':'No data';
+const avg=a=>a.length?(Math.round(a.reduce((s,x)=>s+x,0)/a.length*10)/10).toFixed(1)+'%':'No data';
+const avgN=a=>a.length?(Math.round(a.reduce((s,x)=>s+x,0)/a.length*10)/10).toFixed(1):'No data';
+const ratio=(a,b)=>b?a/b:-1;
+const mean=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:-1;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function parseD(s){const m=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec((s||'').trim());if(!m)return null;const d=new Date(+m[3],+m[2]-1,+m[1]);return d.getDate()==+m[1]&&d.getMonth()==+m[2]-1?d:null}
+const hasOrg=()=>true,hasTr=()=>true; // both dashboards granted to every viewer in this prototype
+
+/* =====================================================================
+   Scope and filters (BR0.11, BR0.12, BR8.1, BR17.x)
+   ===================================================================== */
+function scopePeople(){if(S.scope==='none')return [];if(S.scope==='all')return P;const sub=subtree('sales');return P.filter(p=>p.id!=='p1'&&p.groups.some(g=>sub.has(g)))}
+function scopeGroups(){if(S.scope==='all')return G.filter(g=>!g.archived);if(S.scope==='none')return [];return [...subtree('sales')].map(id=>gById[id])}
+const topGroups=()=>S.scope==='branch'?[gById['sales']]:kids(null);
+const inG=(p,gid)=>{const s=subtree(gid);return p.groups.some(g=>s.has(g))};
+function range(f){if(!f.from||!f.to)return null;return [parseD(f.from),new Date(+parseD(f.to)+DAY-1)]}
+function basePeople(f,gid){let ps=scopePeople();if(gid)ps=ps.filter(p=>inG(p,gid));if(f.groups.length)ps=ps.filter(p=>f.groups.some(g=>inG(p,g)));if(f.people.length)ps=ps.filter(p=>f.people.includes(p.id));return ps}
+function matchE(ps,f,o={}){
+ const ids=new Set(ps.map(p=>p.id));const r=range(f);
+ return E.filter(e=>ids.has(e.pid)
+  &&(o.course?e.course===o.course:true)&&(o.cls?e.cls===o.cls:true)
+  &&(o.noCourse||o.course||!f.courses.length||f.courses.includes(e.course))
+  &&(o.noCourse||o.course||!f.cats.length||f.cats.includes(cById[e.course].cat))
+  &&(o.noCourse||o.cls||!f.classes.length||f.classes.includes(e.cls))
+  &&(!r||(e.enroll&&e.enroll>=r[0]&&e.enroll<=r[1])));
+}
+function noDateCount(es0){return es0.filter(e=>!e.enroll).length}
+function metrics(ps,f){
+ const es=matchE(ps,f);
+ const st={};['Not started','In progress','Completed','Overdue'].forEach(s=>st[s]=es.filter(e=>e.status===s));
+ return {ps,es,total:ps.length,assigned:new Set(es.map(e=>e.pid)).size,cov:new Set(matchE(ps,f,{noCourse:true}).map(e=>e.pid)).size,enr:es.length,st,
+  done:st['Completed'].length,part:new Set(es.filter(e=>e.progress>0).map(e=>e.pid)).size,prog:es.map(e=>e.progress),overdueP:new Set(st['Overdue'].map(e=>e.pid)),behind:es.filter(e=>e.behind)};
+}
+function passStats(es,tests){ // BR11.1
+ let pass=0,valid=0;
+ es.forEach(e=>(tests||cById[e.course].tests).forEach(t=>{if(t.course!==e.course||t.pass==null)return;const r=e.res[t.id];if(r&&r.st==='Done'&&r.score!=null){valid++;if(r.score>=t.pass)pass++}}));
+ return {pass,valid};
+}
+function trMetrics(es){
+ const st={};['Not started','In progress','Completed','Overdue'].forEach(s=>st[s]=es.filter(e=>e.status===s));
+ const ps=passStats(es);
+ return {es,st,courses:new Set(es.map(e=>e.course)).size,classes:new Set(es.map(e=>e.cls)).size,learners:new Set(es.map(e=>e.pid)).size,enr:es.length,
+  done:st['Completed'].length,prog:es.map(e=>e.progress),behind:es.filter(e=>e.behind),pass:ps.pass,valid:ps.valid,
+  groups:topGroups().filter(g=>es.some(e=>inG(pById[e.pid],g.id))).length};
+}
+function gami(ps,f){
+ const r=range(f);const inR=(d,a,b)=>!a||(d>=a&&d<=b);
+ const calc=(a,b)=>{let pts=0,act=0,who=new Set();ps.forEach(p=>p.events.forEach(ev=>{if(inR(ev.d,a,b)){pts+=ev.pts;act+=ev.act;if(ev.pts>0||ev.act)who.add(p.id)}}));return {pts,act,who}};
+ const cur=r?calc(r[0],r[1]):calc();let prev=null,prevR=null;
+ if(r){const len=r[1]-r[0]+1;prevR=[new Date(+r[0]-len),new Date(+r[0]-1)];prev=calc(prevR[0],prevR[1])}
+ return {cur,prev,prevR,r};
+}
+
+/* =====================================================================
+   Small renderers, tooltip, toast, delegation
+   ===================================================================== */
+let H=[];const on=fn=>{H.push(fn);return `data-h="${H.length-1}"`};
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-h]');if(el){H[el.dataset.h](e,el)}
+ if(!e.target.closest('.ctl')&&!e.target.closest('.fi.sel')){document.querySelectorAll('.dd').forEach(d=>d.remove());document.querySelectorAll('.ctl.open,.fi.open').forEach(c=>c.classList.remove('open'))}
+ if(!e.target.closest('.kebab'))document.querySelectorAll('.rmenu').forEach(m=>m.remove());
+});
+const tipEl=document.getElementById('tip');
+document.addEventListener('mouseover',e=>{const t=e.target.closest('[data-tip]');if(!t){tipEl.style.display='none';return}
+ tipEl.textContent=t.dataset.tip;tipEl.style.display='block';const b=t.getBoundingClientRect();
+ let x=Math.min(b.left,innerWidth-tipEl.offsetWidth-8),y=b.top-tipEl.offsetHeight-6;if(y<4)y=b.bottom+6;tipEl.style.left=Math.max(8,x)+'px';tipEl.style.top=y+'px'});
+const ii=t=>`<span class="ii" data-tip="${esc(t)}">${I.info}</span>`;
+const gapTag=t=>`<span class="gtag" data-tip="${esc(t)}">GAP</span>`;
+const badge=s=>{const m={'Completed':'ok','In progress':'info','Overdue':'err','Not started':'neu','Passed':'ok','Failed':'err','Pending grading':'warn','N/A':'neu','Not attempted':'neu','Done':'ok','Not graded':'neu','Correct':'ok','Incorrect':'err','Blank':'neu','Graded':'ok','On':'ok','Off':'neu'};return `<span class="bd b-${m[s]||'neu'}">${s}</span>`};
+function toast(msg,icon=I.ok){const t=document.createElement('div');t.className='toast';t.innerHTML=icon+`<span>${msg}</span>`;document.body.appendChild(t);setTimeout(()=>t.remove(),2800)}
+function openProfile(pid){const p=pById[pid];if(p.id==='p9'){toast("This person doesn't have a learning profile yet.",I.inf);return}if(S.scope==='branch'&&p.id==='p20'){toast("You don't have permission to view this person's learning profile.",I.inf);return}toast(`Opens the learning profile of ${p.name} (LMS-F004).`,I.inf)}
+const personGroups=p=>{const vis=new Set(scopeGroups().map(g=>g.id));const gs=p.groups.filter(g=>vis.has(g)&&!gById[g].archived);return gs.length?gs.map(g=>gById[g].name).join(', '):'—'};
+const nameCell=pid=>`<a class="clk" ${on(()=>openProfile(pid))}>${esc(pById[pid].name)}</a>`;
+const nameTip=()=>range(S.applied)?"The learning profile shows all enrollments, regardless of the date range.":null;
+function confirmBox(text,yes){const c=document.createElement('div');c.className='cfm';c.innerHTML=`<div class="box"><div class="ic">!</div><p>${esc(text)}</p><div class="row"><button class="btn btn-p" ${on(()=>{c.remove();yes()})}>Yes</button><button class="btn btn-o" ${on(()=>c.remove())}>No</button></div></div>`;document.body.appendChild(c)}
+const ldg=html=>html.replace('<div class="card-b">','<div class="card-b ldg"><div class="dots"><i></i><i></i><i></i><i></i></div><div class="inner">').replace(/<\/div><\/div>\s*$/,'</div></div></div>');
+
+/* generic table */
+const TF={};
+function table(id,cols,rows,o={}){
+ TF[id]=()=>{
+  const st=S.tbl[id]||(S.tbl[id]={sort:o.sort||null,dir:o.dir||1,page:1,size:o.size||10});
+  let rs=rows;
+  if(o.search){const q=(S.q[id]||'').trim().toLowerCase();if(q)rs=rs.filter(r=>o.search(r).toLowerCase().includes(q))}
+  if(st.sort){const c=cols.find(c=>c.k===st.sort);if(c&&c.sv)rs=[...rs].sort((a,b)=>{const x=c.sv(a),y=c.sv(b);if(c.last){if(c.last(a)&&!c.last(b))return 1;if(c.last(b)&&!c.last(a))return -1}return (x<y?-1:x>y?1:(o.tie?o.tie(a,b):0))*st.dir})}
+  const pages=Math.max(1,Math.ceil(rs.length/st.size));if(st.page>pages)st.page=pages;
+  const view=o.noPage?rs:rs.slice((st.page-1)*st.size,st.page*st.size);
+  const head=cols.map(c=>{const so=c.sv&&!o.noSort?`class="so ${c.num?'num':''}" ${on(()=>{if(st.sort===c.k)st.dir*=-1;else{st.sort=c.k;st.dir=c.desc?-1:1}rerenderTable(id)})}`:`class="${c.num?'num':''}"`;
+   const ar=c.sv&&!o.noSort?`<span class="ar"><span class="${st.sort===c.k&&st.dir===1?'on':''}">▲</span><span class="${st.sort===c.k&&st.dir===-1?'on':''}">▼</span></span>`:'';
+   return `<th ${so}>${c.h}${c.tip?' '+ii(c.tip):''}${ar}</th>`}).join('');
+  const body=view.length?view.map(r=>`<tr>${cols.map(c=>`<td class="${c.num?'num':''} ${c.cls||''}">${c.r(r)}</td>`).join('')}</tr>${o.after?o.after(r,cols.length):''}`).join('')+(o.foot?o.foot(cols.length):'')
+   :`<tr><td colspan="${cols.length}"><div class="empty">${I.empty}<span>${o.emptyText||'No data'}</span></div></td></tr>`;
+  let pg='';
+  if(!o.noPage&&(rs.length>st.size||o.alwaysTotal)&&rs.length){
+   const btn=(lbl,p,cls='')=>`<b class="${cls}" ${cls.includes('dis')?'':on(()=>{st.page=p;rerenderTable(id)})}>${lbl}</b>`;
+   let b=btn('‹',st.page-1,st.page===1?'dis':'');
+   for(let i=1;i<=pages;i++)if(i===1||i===pages||Math.abs(i-st.page)<=1)b+=btn(i,i,i===st.page?'on':'');else if(Math.abs(i-st.page)===2)b+='<b class="dis">…</b>';
+   b+=btn('›',st.page+1,st.page===pages?'dis':'');
+   pg=`<div class="pg"><span class="tot">Total ${n0(rs.length)}</span>${b}<span class="sz">${st.size} / page ${I.down}</span></div>`;
+  }
+  return `<div class="tw"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>${pg}`;
+ };
+ const srch=o.search?`<div class="tsearch">${I.search}<input placeholder="${o.placeholder}" value="${esc(S.q[id]||'')}" data-q="${id}"></div>`:'';
+ return `${srch}<div id="t-${id}">${TF[id]()}</div>`;
+}
+function rerenderTable(id){const el=document.getElementById('t-'+id);if(el)el.innerHTML=TF[id]()}
+document.addEventListener('input',e=>{const id=e.target.dataset.q;if(id){S.q[id]=e.target.value;(S.tbl[id]||{}).page=1;rerenderTable(id)}const k=e.target.dataset.d;if(k)S.draft[k]=e.target.value});
+
+/* multi-select dropdown (GAP: no multi-select filter measured in ops-fe) */
+function multi(key,label,opts){
+ const sel=S.draft[key];
+ const txt=sel.length?(sel.length===1?((opts.find(o=>o.v===sel[0])||{}).l||label):`${sel.length} selected`):label;
+ return `<div class="ctl ${sel.length?'has':''}" ${on((e,el)=>{if(e.target.closest('.dd'))return;closeDDs();openDD(el,opts,()=>S.draft[key],v=>{const a=S.draft[key];const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);return a},label)})}><span class="v">${esc(txt)}</span>${I.down}</div>`;
+}
+function closeDDs(){document.querySelectorAll('.dd').forEach(d=>d.remove());document.querySelectorAll('.ctl.open,.fi.open').forEach(c=>c.classList.remove('open'))}
+function openDD(el,opts,get,toggle,label,onDone){
+ const dd=document.createElement('div');dd.className='dd';
+ const draw=q=>{const ql=q.toLowerCase();const os=opts.filter(o=>(o.l+' '+(o.sub||'')).toLowerCase().includes(ql));
+  return os.length?os.map(o=>`<label class="${get().includes(o.v)?'sel':''}"><input type="checkbox" value="${o.v}" ${get().includes(o.v)?'checked':''}><span>${esc(o.l)}${o.sub?`<small>${esc(o.sub)}</small>`:''}</span></label>`).join(''):'<div class="none">No data</div>'};
+ dd.innerHTML=`<input class="q" placeholder="Search ${label.toLowerCase()}"><div class="ls">${draw('')}</div>`;
+ el.appendChild(dd);el.classList.add('open');
+ const inp=dd.querySelector('input.q');inp.focus();
+ inp.oninput=()=>dd.querySelector('.ls').innerHTML=draw(inp.value);
+ dd.onchange=e=>{if(e.target.type!=='checkbox')return;const a=toggle(e.target.value);e.target.closest('label').classList.toggle('sel',a.includes(e.target.value));
+  const lbl=el.querySelector('.v');if(lbl){lbl.textContent=a.length?(a.length===1?opts.find(o=>o.v===a[0]).l:`${a.length} selected`):label;el.classList.toggle('has',a.length>0)}
+  if(onDone)onDone(a)};
+}
+function dateRange(tipText){
+ const bad=!!S.err.date;
+ return `<div><div class="dr ${bad?'bad':''}" data-tip="${esc(tipText)}">${I.cal}<input placeholder="Start date" value="${esc(S.draft.from)}" data-d="from" aria-label="Start date"><span style="color:#99A1B7">→</span><input placeholder="End date" value="${esc(S.draft.to)}" data-d="to" aria-label="End date"></div>${bad?`<div class="ferr">${I.errs}${S.err.date}</div>`:''}</div>`;
+}
+function applyFilters(){
+ const f=S.draft;S.err={};
+ if((f.from&&!f.to)||(!f.from&&f.to))S.err.date='Select both a start date and an end date.';
+ else if(f.from&&f.to){const a=parseD(f.from),b=parseD(f.to);
+  if(!a||!b)S.err.date='Enter dates as dd/mm/yyyy.';else if(a>b)S.err.date='The start date must be on or before the end date.';else if(b>TODAY)S.err.date="Dates after today can't be selected.";}
+ if(!S.err.date){S.applied=JSON.parse(JSON.stringify(f));Object.values(S.tbl).forEach(t=>t.page=1);
+  if(S.data==='normal'){S.data='loading';S.searching=true;render();setTimeout(()=>{S.data='normal';S.searching=false;render()},700);return}}
+ render();
+}
+function clearFilters(){S.draft=empty();S.applied=empty();S.err={};render()}
+
+function exportExcel(dash,what){
+ const fname=`${dash} ${UPDATE.getFullYear()}-${String(UPDATE.getMonth()+1).padStart(2,'0')}-${UPDATE.getDate()} ${fmtT(lastUpdate()).replace(':','')}.xlsx`;
+ const w=document.createElement('div');w.className='wait';let tm;
+ w.innerHTML=`<div class="box"><div class="spin"></div><p>Preparing data for export. Please wait.</p><button class="btn btn-s btn-w" ${on(()=>{clearTimeout(tm);w.remove()})}>Cancel</button></div>`;
+ document.body.appendChild(w);
+ tm=setTimeout(()=>{w.remove();
+  if(S.forceExportErr){toast("Couldn't export the file. Please try again.",I.bad);return}
+  toast(`Downloaded “${fname}” (${what}).`);
+  LOG.unshift([`${fmtD(TODAY)} ${fmtT(new Date())}`,'You','Export file',`${dash} · ${what}${range(S.applied)?` · Date range ${S.applied.from} – ${S.applied.to}`:''}`]);
+ },2000);
+}
+
+/* =====================================================================
+   Shared blocks
+   ===================================================================== */
+const TIP={
+ total:"People in your scope who have a learner account, excluding test accounts and people who have left. People in no group count at company level.\nUnit: unique people",
+ assigned:"People with at least one counted enrollment.\nUnit: unique people",
+ cov:"Employees assigned training divided by Total employees in scope.\nUnit: unique people",
+ enr:"Counted enrollments, excluding cancelled ones.\nUnit: enrollments",
+ st:"Each counted enrollment is in exactly one status. The four numbers add up to the total.\nUnit: enrollments",
+ rate:"Completed enrollments divided by Assigned enrollments.\nUnit: enrollments",
+ part:"Assigned people who have started learning in at least one enrollment, divided by Employees assigned training.\nUnit: unique people",
+ prog:"Sum of the progress of counted enrollments divided by their number; overdue enrollments are included.\nUnit: enrollments",
+ odp:"People with at least one overdue enrollment.\nUnit: unique people",
+ beh:"Not started or in-progress enrollments whose progress is below the share of time elapsed until the due date.\nUnit: enrollments",
+ pass:"Passed results divided by scored results, counting only tests with a pass mark and using the highest-scoring attempt. The pass mark doesn't affect course completion.",
+ courses:"Courses with at least one matching enrollment.\nUnit: courses",
+ classes:"Classes with at least one matching enrollment.\nUnit: classes",
+ learners:"Unique learners with at least one matching enrollment.\nUnit: unique people",
+ lcr:"Learners who completed the course divided by Assigned learners.\nUnit: unique people",
+ grp:"Top-level groups with at least one learner in this course.\nUnit: groups"
+};
+const DR_ORG="Counts only enrollments with an enrollment date in this range. Figures still reflect the status at the last update. The Points and Activity block counts points awarded and activities completed in this range.";
+const DR_TR="Counts only enrollments with an enrollment date in this range. Figures still reflect the status at the last update.";
+const TEST_NOTE="Passed and Failed are based on the pass mark currently set on the test, using the highest-scoring attempt. The pass mark doesn't affect course completion; a finished test counts toward progress.";
+function blocked(){
+ if(S.scope==='none')return `<div class="empty">${I.empty}<span>You don't manage any branch in the group structure yet, so there is no data to show.</span></div>`;
+ if(S.data==='first')return `<div class="empty">${I.empty}<span>Data is being calculated for the first time. Please check back later.</span></div>`;
+ if(S.data==='error')return `<div class="empty">${I.empty}<span>Couldn't load data. Please reload the page.</span><button class="btn btn-p" ${on(()=>{S.data='loading';render();setTimeout(()=>{S.data='normal';syncPanel();render()},900)})}>Reload</button></div>`;
+ return '';
+}
+const blockedCard=()=>{const b=blocked();return b?`<div class="card"><div class="card-b">${b}</div></div>`:''};
+const filteredEmpty=()=>`<div class="card"><div class="card-b"><div class="empty">${I.empty}<span>No data matches the filters. Try removing some filters.</span></div></div></div>`;
+const anyFilter=f=>!!(range(f)||f.groups.length||f.people.length||f.courses.length||f.cats.length||f.classes.length);
+/* filter card: o = {fields, dash, what, gid, course, es0 (enrollments ignoring date, for the no-date note), tip, org} */
+function filterCard(o){
+ const vis=scopeGroups();
+ const opts={
+  groups:()=>multi('groups','Group',vis.filter(g=>!o.gid||(subtree(o.gid).has(g.id)&&g.id!==o.gid)).map(g=>({v:g.id,l:g.name,sub:gPathStr(g.id)}))),
+  people:()=>multi('people','Person',scopePeople().filter(p=>!o.gid||inG(p,o.gid)).map(p=>({v:p.id,l:p.name,sub:personGroups(p)}))),
+  courses:()=>multi('courses','Course',C.map(c=>({v:c.id,l:c.name,sub:c.cat}))),
+  cats:()=>multi('cats','Course category',[...new Set(C.map(c=>c.cat))].map(c=>({v:c,l:c}))),
+  classes:()=>multi('classes','Class',C.filter(c=>!o.course||c.id===o.course).flatMap(c=>c.classes.map(k=>({v:k.id,l:k.name,sub:c.name}))))
+ };
+ const off=S.scope==='none'||S.data==='first';
+ const f=S.applied,r=range(f),lu=lastUpdate();
+ let notes='';
+ if(r&&!off){
+  notes+=`<div class="callout info">${I.info}<span>Counting enrollments with an enrollment date from ${f.from} to ${f.to}. Figures reflect the status at the update at ${fmtT(lu)} on ${fmtD(lu)}, not the figures on ${f.to}.</span></div>`;
+  const nd=o.es0?noDateCount(o.es0):0;
+  if(nd)notes+=`<div class="note">${I.info}<span>${nd} enrollment${nd>1?'s have':' has'} no enrollment date and ${nd>1?'are':'is'} excluded when filtering by date range.</span></div>`;
+ }
+ if(o.org&&(f.courses.length||f.classes.length||f.cats.length)&&!off)notes+=`<div class="note">${I.info}<span>Total employees in scope and Training coverage follow the group structure and your scope, not the Course or Class filters. Coverage counts people assigned any course, within the date range if one is set, so it may not equal Employees assigned training divided by Total employees.</span></div>`;
+ return `<div class="card"><div class="card-b">
+  ${S.data==='stale'?`<div class="callout" style="margin:0 0 16px">${I.warn}<span>Data has not been updated since ${fmtT(lu)} on ${fmtD(lu)}. The figures below are from that update.</span></div>`:''}
+  <div class="fgrid ${S.fOpen?'open':''}"><div>${dateRange(o.tip)}</div>${o.fields.map(k=>`<div>${opts[k]()}</div>`).join('')}</div>
+  <div class="frow">
+   <div><button class="btn btn-s" ${on(clearFilters)}>Clear filters</button>
+    <button class="btn btn-p" style="min-width:88px;${S.searching?'opacity:.65':''}" ${S.searching?'disabled':on(applyFilters)}>${S.searching?'<span class="spb"></span>':'Search'}</button>
+    <button class="btn btn-s fbtn" ${on(()=>{S.fOpen=!S.fOpen;render()})}>${I.filter}Filter</button></div>
+   <div>
+    <button class="btn btn-p" ${off?'disabled':''} data-tip="Exports the data shown with the current filters, including all pages. Clear the filters to export all data for what you're viewing." ${off?'':on(()=>exportExcel(o.dash,o.what))}>${I.xls}<span class="lbl-x">Export Excel</span></button>
+    ${S.scope==='all'?`<button class="btn btn-p" ${off?'disabled':''} ${off?'':on(()=>scheduleForm(null,o.dash))}>${I.mail}<span class="lbl-x">Schedule report</span></button>`:''}
+   </div>
+  </div>
+  <div class="meta">${I.clock}${S.data==='first'?'Updated at —':`Updated at ${fmtT(lu)} on ${fmtD(lu)}`}</div>
+  ${notes}
+ </div></div>`;
+}
+const kv=(val,drill)=>S.data==='loading'?'<div class="sk"></div>':`<div class="v ${val==='No data'||val==='N/A'?'nd':''} ${drill&&val!=='0'&&val!=='No data'?'clk':''}" ${drill&&val!=='0'&&val!=='No data'?on(drill):''}>${val}</div>`;
+const KICON={
+ people:['t-blue','<i class="ki-outline ki-people" style="font-size:20px"></i>'],
+ assigned:['t-violet','<i class="ki-outline ki-profile-user" style="font-size:20px"></i>'],
+ rate:['t-green','<i class="ki-outline ki-check-circle" style="font-size:20px"></i>'],
+ enr:['t-blue','<i class="ki-outline ki-book" style="font-size:20px"></i>'],
+ overdue:['t-red','<i class="ki-outline ki-time" style="font-size:20px"></i>'],
+ cov:['t-blue','<i class="ki-outline ki-chart-pie-simple" style="font-size:20px"></i>'],
+ part:['t-violet','<i class="ki-outline ki-pulse" style="font-size:20px"></i>'],
+ prog:['t-blue','<i class="ki-outline ki-chart-line-up" style="font-size:20px"></i>'],
+ pass:['t-violet','<i class="ki-outline ki-medal-star" style="font-size:20px"></i>'],
+ course:['t-amber','<i class="ki-outline ki-book-open" style="font-size:20px"></i>'],
+ cls:['t-gray','<i class="ki-outline ki-teacher" style="font-size:20px"></i>'],
+ group:['t-gray','<i class="ki-outline ki-abstract-26" style="font-size:20px"></i>'],
+ points:['t-amber','<i class="ki-outline ki-star" style="font-size:20px"></i>'],
+ act:['t-green','<i class="ki-outline ki-pulse" style="font-size:20px"></i>'],
+ test:['t-violet','<i class="ki-outline ki-questionnaire-tablet" style="font-size:20px"></i>'],
+ pend:['t-amber','<i class="ki-outline ki-time" style="font-size:20px"></i>'],
+ none:['t-gray','<i class="ki-outline ki-minus-circle" style="font-size:20px"></i>']
+};
+const KMAP=[[/^Total employees|^Learners$|^Assigned learners/,'people'],[/^Employees assigned/,'assigned'],[/^Training coverage/,'cov'],[/completion rate/,'rate'],[/^Assigned enrollments/,'enr'],[/overdue/i,'overdue'],[/^Participation/,'part'],[/^Average progress/,'prog'],[/pass rate/i,'pass'],[/^Courses/,'course'],[/^Classes|^Tests in/,'cls'],[/^Groups/,'group'],[/Points/,'points'],[/Activities/,'act'],[/^Done/,'rate'],[/^Pending/,'pend'],[/^Not attempted/,'none'],[/score|attempts/i,'test']];
+const METER={cov:'var(--c-blue)',part:'var(--c-violet)',rate:'var(--c-green)',prog:'var(--c-blue)',pass:'var(--c-violet)'};
+const kIcon=l=>{const m=KMAP.find(([re])=>re.test(l));return KICON[m?m[1]:'none']};
+const kMeter=(l,val)=>{const m=KMAP.find(([re])=>re.test(l));const c=m&&METER[m[1]];if(!c||!/%$/.test(val)||S.data==='loading')return '';return `<div class="meter"><i style="width:${parseFloat(val)}%;background:${c}"></i></div>`};
+const kpi=(l,t,val,unit,drill,cls='')=>{const ic=kIcon(l);return `<div class="kpi ${cls}"><span class="ico ${ic[0]}">${ic[1]}</span>${kv(val,drill)}<div class="l">${l}${t?ii(t):''}</div>${kMeter(l,val)}${unit&&unit!==l?`<div class="u">${unit}</div>`:''}</div>`};
+const SCOL={'Completed':'var(--c-green)','In progress':'var(--c-blue)','Not started':'var(--c-gray)','Overdue':'var(--c-red)'};
+const SORD=['Completed','In progress','Not started','Overdue']; // green and red never adjacent
+function stackBar(counts,drill,sm){const tot=SORD.reduce((a,k)=>a+counts[k],0);if(!tot)return `<div class="stk ${sm?'sm':''}"><i style="flex:1;background:var(--c-gray-l)"></i></div>`;
+ return `<div class="stk ${sm?'sm':''}">${SORD.filter(k=>counts[k]).map(k=>`<i style="flex:${counts[k]};background:${SCOL[k]}" data-tip="${k}: ${counts[k]} (${pct(counts[k],tot)})" ${drill?on(()=>drill(k)):''}></i>`).join('')}</div>`}
+function statusTile(st,behind,unitWord,drill,cls='w2'){
+ const tot=SORD.reduce((a,k)=>a+st[k].length,0);
+ const counts=Object.fromEntries(SORD.map(k=>[k,st[k].length]));
+ const body=S.data==='loading'?'<div class="sk" style="height:60px"></div>':`${stackBar(counts,k=>drill(k))}<div class="lgd">${SORD.map(k=>`<div class="it"><span class="nm"><i class="dot" style="background:${SCOL[k]}"></i>${k}</span><b class="${st[k].length?'clk':''}" ${st[k].length?on(()=>drill(k)):''}>${n0(st[k].length)}</b><small>${pct(st[k].length,tot)}</small></div>`).join('')}
+  <div class="it flag"><span class="nm"><span class="chip t-amber">⚑ Behind schedule</span>${ii(TIP.beh)}</span><b class="${behind.length?'clk':''}" ${behind.length?on(()=>drill('behind')):''}>${n0(behind.length)}</b><small>extra flag, not a status</small></div></div>`;
+ return `<div class="kpi ${cls}"><div class="top"><div class="l">${unitWord==='Enrollments'?'Enrollments by status':'Learners by status'}${ii(TIP.st)}</div><span class="mini">${n0(tot)} ${unitWord.toLowerCase()}</span></div>${body}</div>`;
+}
+const KPI_GAP=gapTag('The ops-fe kit has no KPI tile (O13 has no KPI row). Tile built from the card style: border #F1F1F4, radius 9.75, label 13.975/500 #78829D, value 24/600 #252F4A. Design to confirm.');
+function shell(bc,title,body){return `<div class="ph"><div class="bc">${bc.map(b=>b[1]?`<a href="${b[1]}">${esc(b[0])}</a>`:esc(b[0])).join(' / ')}</div><h1>${esc(title)}</h1></div>${body}`}
+function typeSelect(cur){
+ return `<div style="display:flex;justify-content:flex-end;margin-bottom:16px"><select class="nsel" aria-label="Dashboard type" style="width:320px;max-width:100%" onchange="if(this.value==='sis'){toast('SIS dashboards are unchanged (not in this prototype).',I.inf);this.value='${cur}'}else location.hash=this.value==='org'?'#/org':'#/training'">
+  ${hasOrg()?`<option value="org" ${cur==='org'?'selected':''}>Organization Report</option>`:''}${hasTr()?`<option value="tr" ${cur==='tr'?'selected':''}>Training Report</option>`:''}<option value="sis">SIS Operational Dashboard</option></select></div>`;
+}
+
+/* =====================================================================
+   Drawers (BR8.6)
+   ===================================================================== */
+function drawer(title,bodyFn,exp){
+ const L=document.getElementById('layer');
+ const close=()=>{L.innerHTML=''};
+ const draw=()=>{L.innerHTML=`<div class="mask" ${on(close)}></div><div class="drawer" role="dialog" aria-label="${esc(title)}">
+  <div class="dh"><h4>${esc(title)}</h4><button class="x" aria-label="Close" ${on(close)}>${I.close}</button></div>
+  <div class="db">${bodyFn(draw)}</div>
+  <div class="df">${exp===false?'':`<button class="btn btn-s btn-w" ${on(close)}>Close</button><button class="btn btn-p" data-tip="Exports the data shown with the current filters, including all pages." ${on(()=>exportExcel(exp.dash,'drawer “'+title+'”'))}>${I.xls}Export Excel</button>`}</div></div>`};
+ draw();return {draw,close};
+}
+function fsel(label,opts,cur,onChange){return `<div style="display:flex;gap:12px;align-items:center;margin-bottom:16px;flex-wrap:wrap"><span class="mini" style="font-size:13px;color:#78829D">${label}</span><select class="nsel" onchange="(${onChange})(this.value)">${opts.map(s=>`<option ${s===cur?'selected':''}>${s}</option>`).join('')}</select></div>`}
+let DRW={};
+function drillList(title,dash,cfg){
+ // cfg: {rows(fv), cols, filter:{label,opts,cur}|null, ctx}
+ let cur=cfg.filter?cfg.filter.cur:null;
+ const id='dr'+(++DRW.n||(DRW.n=1));
+ window.__drSet=v=>{cur=v;delete S.tbl[id];d.draw()};
+ const d=drawer(title,()=>{const rows=cfg.rows(cur);return (cfg.filter?fsel(cfg.filter.label,cfg.filter.opts,cur,'v=>window.__drSet(v)'):'')+`<div class="mini" style="margin-bottom:8px">${esc(cfg.ctx)} · ${n0(rows.length)} rows</div>`+table(id,cfg.cols,rows,{sort:cfg.sort||'n',size:10,alwaysTotal:1,emptyText:'No data matches the filters. Try removing some filters.'})},{dash});
+}
+const COL={
+ name:()=>({k:'n',h:'Full name',tip:nameTip(),sv:e=>pById[e.pid].name,r:e=>nameCell(e.pid)}),
+ group:()=>({k:'g',h:'Group',r:e=>esc(personGroups(pById[e.pid]))}),
+ course:()=>({k:'c',h:'Course',sv:e=>cById[e.course].name,r:e=>esc(cById[e.course].name)}),
+ cls:()=>({k:'k',h:'Class',sv:e=>clById[e.cls].name,r:e=>esc(clById[e.cls].name)}),
+ status:()=>({k:'s',h:'Status',r:e=>badge(e.status)+(e.behind?` <span class="bd b-warn">Behind schedule</span>`:'')}),
+ prog:()=>({k:'p',h:'Progress',num:1,sv:e=>e.progress,r:e=>e.progress.toFixed(1)+'%'}),
+ due:()=>({k:'d',h:'Due date',sv:e=>e.due?+e.due:Infinity,r:e=>e.due?fmtD(e.due):'<span class="mini">No due date</span>'})
+};
+function drillEnr(title,list,fv,ctx,dash,course){
+ drillList(title,dash,{ctx,rows:v=>!v||v==='All'?list:list.filter(e=>e.status===v),
+  cols:[COL.name(),COL.group(),...(course?[]:[COL.course()]),COL.cls(),COL.status(),COL.prog(),COL.due()],
+  filter:fv?{label:'Status',opts:['All','Not started','In progress','Completed','Overdue'],cur:fv}:null});
+}
+function drillPeople(title,ids,ctx){
+ const f=S.applied;
+ const rows=ids.map(id=>{const p=pById[id];const es=matchE([p],f);const c=s=>es.filter(e=>e.status===s).length;return {pid:id,n:es.length,od:c('Overdue'),done:c('Completed')}});
+ drillList(title,'Organization Report',{ctx,rows:()=>rows,cols:[
+  {k:'n',h:'Full name',tip:nameTip(),sv:x=>pById[x.pid].name,r:x=>nameCell(x.pid)},{k:'g',h:'Group',r:x=>esc(personGroups(pById[x.pid]))},
+  {k:'r',h:'Required courses',num:1,sv:x=>x.n,r:x=>n0(x.n)},{k:'c',h:'Completed',num:1,sv:x=>x.done,r:x=>n0(x.done)},{k:'o',h:'Overdue',num:1,sv:x=>x.od,desc:1,r:x=>n0(x.od)}]});
+}
+
+/* =====================================================================
+   O13: Dashboard picker (US2)
+   ===================================================================== */
+function pagePicker(){
+ const tile=(href,title,sub,ill,isNew)=>`<div class="tile" ${on(()=>{if(href)location.hash=href;else toast('SIS dashboards are unchanged (not in this prototype).',I.inf)})}>${ill}${isNew?'<span class="new">New</span>':''}<b>${title}</b><small>${sub}</small></div>`;
+ const ill=c=>`<svg width="150" height="110" viewBox="0 0 150 110" fill="none"><rect x="5" y="5" width="140" height="100" rx="10" fill="#F9F9F9" stroke="#E1E3EA"/>${c}</svg>`;
+ return shell([['LMS',null],['Dashboard',null]],'Dashboard',`<div class="card" style="border:0"><div class="card-b">
+  <h2 style="text-align:center;font-size:28px;font-weight:700;color:#252F4A;margin:16px 0 8px">Chọn loại biểu đồ</h2>
+  <div class="mini" style="text-align:center;margin-bottom:8px">Existing SIS tiles keep their Vietnamese heading; the two new dashboards are listed only for people whose role has them (BR2.3).</div>
+  <div class="pick">
+   ${hasOrg()?tile('#/org','Organization Report','Company, groups and people: coverage, status, overdue, Points and Activities.',ill('<rect x="22" y="62" width="16" height="30" rx="3" fill="#EF5941"/><rect x="48" y="44" width="16" height="48" rx="3" fill="#F7A898"/><rect x="74" y="30" width="16" height="62" rx="3" fill="#EF5941"/><rect x="100" y="52" width="16" height="40" rx="3" fill="#F7A898"/>'),1):''}
+   ${hasTr()?tile('#/training','Training Report','Courses, classes, tests, sections and questions.',ill('<circle cx="55" cy="55" r="28" stroke="#F7A898" stroke-width="12"/><path d="M55 27a28 28 0 0 1 26 38" stroke="#EF5941" stroke-width="12"/><rect x="95" y="34" width="34" height="8" rx="4" fill="#E1E3EA"/><rect x="95" y="52" width="26" height="8" rx="4" fill="#E1E3EA"/><rect x="95" y="70" width="30" height="8" rx="4" fill="#E1E3EA"/>'),1):''}
+   ${tile(null,'SIS Operational Dashboard','Existing charts, unchanged.',ill('<path d="M20 85 50 55l20 15 40-40 20 10" stroke="#C4C8D4" stroke-width="5" fill="none"/>'))}
+  </div></div></div>`);
+}
+
+/* =====================================================================
+   Organization Report (US1, US3, US4, US5, US8, US17, US21)
+   ===================================================================== */
+function orgKpis(m,gid,title,sub){
+ const ctx=gid?gById[gid].name:'Company';
+ const dE=(label,list,fv)=>()=>drillEnr(`${label}: ${list.length}`,m.es,fv,ctx,'Organization Report');
+ const dP=(label,ids)=>()=>drillPeople(`${label}: ${ids.length}`,ids,ctx);
+ const stDrill=s=>s==='behind'?drillEnr(`Behind schedule: ${m.behind.length}`,m.behind,null,ctx,'Organization Report'):dE(s+' enrollments',m.st[s],s)();
+ return `<div class="card"><div class="card-h"><div><h3>${title}</h3>${sub?`<div class="sub">${sub}</div>`:''}</div></div><div class="card-b">
+ <div class="kpis gap">${KPI_GAP}
+  ${kpi('Total employees in scope',TIP.total,n0(m.total),'Unique people',dP('Total employees in scope',m.ps.map(p=>p.id)))}
+  ${kpi('Employees assigned training',TIP.assigned,n0(m.assigned),'Unique people',dP('Employees assigned training',[...new Set(m.es.map(e=>e.pid))]))}
+  ${kpi('Training coverage',TIP.cov,pct(m.cov,m.total),'Unique people')}
+  ${kpi('Assigned enrollments',TIP.enr,n0(m.enr),'Enrollments',dE('Assigned enrollments',m.es,'All'))}
+  ${kpi('Employees with overdue courses',TIP.odp,n0(m.overdueP.size),'Unique people',dP('Employees with overdue courses',[...m.overdueP]))}
+  ${statusTile(m.st,m.behind,'Enrollments',stDrill)}
+  ${kpi('Enrollment completion rate',TIP.rate,pct(m.done,m.enr),'Enrollments')}
+  ${kpi('Participation rate',TIP.part,pct(m.part,m.assigned),'Unique people')}
+  ${kpi('Average progress',TIP.prog,avg(m.prog),'Enrollments')}
+ </div></div></div>`;
+}
+function groupTable(id,parentId,f,title){
+ const r=range(f);
+ const rows=(parentId?kids(parentId):topGroups()).map(g=>({g,m:metrics(basePeople(f,g.id),f)})).filter(x=>!r||x.m.enr>0)
+  .filter(x=>parentId||!f.groups.length||f.groups.some(id=>subtree(id).has(x.g.id)||subtree(x.g.id).has(id)));
+ if(!rows.length&&!parentId)return `<div class="card"><div class="card-h"><h3>${title}</h3></div><div class="card-b"><div class="empty">${I.empty}<span>${S.scope==='all'&&!r?'There are no groups in the structure yet.':'No data matches the filters. Try removing some filters.'}</span></div></div></div>`;
+ if(!rows.length)return '';
+ const cols=[
+  {k:'g',h:'Group',sv:x=>x.g.name,r:x=>`<a class="clk" href="#/org/group/${x.g.id}">${esc(x.g.name)}</a>${kids(x.g.id).length?`<span class="gp">${kids(x.g.id).length} sub-groups</span>`:''}`},
+  {k:'a',h:'Employees assigned training',num:1,tip:TIP.assigned,sv:x=>x.m.assigned,r:x=>n0(x.m.assigned)},
+  {k:'mix',h:'Enrollment status',r:x=>stackBar(Object.fromEntries(SORD.map(k=>[k,x.m.st[k].length])),null,1)},
+  {k:'p',h:'Participation rate',num:1,tip:TIP.part,sv:x=>ratio(x.m.part,x.m.assigned),r:x=>pct(x.m.part,x.m.assigned)},
+  {k:'pr',h:'Average progress',num:1,tip:TIP.prog,sv:x=>mean(x.m.prog),r:x=>avg(x.m.prog)},
+  {k:'c',h:'Enrollment completion rate',num:1,tip:TIP.rate,sv:x=>ratio(x.m.done,x.m.enr),r:x=>pct(x.m.done,x.m.enr)}];
+ const html=`<div class="card"><div class="card-h"><h3>${title}</h3></div><div class="card-b">${table(id,cols,rows,{sort:'g',tie:(a,b)=>a.g.name.localeCompare(b.g.name)})}<div class="note">${I.info}<span>Row totals may differ from the parent group's figures because a person can belong to several groups or to none.</span></div></div></div>`;
+ return S.data==='loading'?ldg(html):html;
+}
+function pointsChart(ps,g){
+ const a=g.r?g.r[0]:GAMI_START,b=g.r?g.r[1]:UPDATE;
+ const weeks=Math.max(2,Math.floor((b-a+1)/(7*DAY))); /* full weeks only: a partial last week would dip */ const step=weeks>26?Math.ceil(weeks/26):1;const nb=Math.max(2,Math.ceil(weeks/step));
+ const bins=Array.from({length:nb},(_,i)=>({from:new Date(+a+i*step*7*DAY),pts:0}));
+ ps.forEach(p=>p.events.forEach(ev=>{const i=Math.floor((ev.d-a)/(step*7*DAY));if(ev.d>=a&&i>=0&&i<nb)bins[i].pts+=ev.pts}));
+ const mx=Math.max(10,...bins.map(x=>x.pts));const nice=Math.ceil(mx/50)*50;
+ const W=1000,T=10,Hh=150,X=i=>i/(nb-1)*W,Y=v=>T+Hh-v/nice*Hh;
+ const pts=bins.map((x,i)=>[X(i),Y(x.pts)]);
+ let d=`M${pts[0][0]},${pts[0][1]}`;for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i],cx=(x0+x1)/2;d+=` C${cx},${y0} ${cx},${y1} ${x1},${y1}`}
+ const area=d+` L${W},${T+Hh} L0,${T+Hh} Z`;
+ const unit=step>1?step+' weeks':'week';
+ return `<div style="margin-top:22px"><div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px"><b style="font-size:14px;color:#071437">Points awarded per ${unit}</b><span class="mini">${g.r?S.applied.from+' to '+S.applied.to:'All time, since Gamification was enabled on '+fmtD(GAMI_START)}</span></div>
+ <div style="display:grid;grid-template-columns:48px 1fr;gap:8px;margin-top:10px"><div class="mini" style="display:flex;flex-direction:column;justify-content:space-between;height:170px;text-align:right;padding:2px 0 8px">${[nice,nice/2,0].map(v=>`<span>${n0(v)}</span>`).join('')}</div>
+ <div class="colc" style="height:170px;margin:0"><svg viewBox="0 0 ${W} 170" preserveAspectRatio="none" role="img" aria-label="Points awarded per ${unit}">
+  <defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B84FF" stop-opacity=".18"/><stop offset="1" stop-color="#1B84FF" stop-opacity="0"/></linearGradient></defs>
+  ${[0,.5,1].map(f=>`<line x1="0" x2="${W}" y1="${T+Hh-f*Hh}" y2="${T+Hh-f*Hh}" stroke-dasharray="4 4"/>`).join('')}
+  <path d="${area}" fill="url(#ag)"/><path d="${d}" fill="none" stroke="#1B84FF" stroke-width="2" vector-effect="non-scaling-stroke"/>
+  ${bins.map((x,i)=>`<rect x="${X(i)-W/nb/2}" y="0" width="${W/nb}" height="170" fill="transparent" data-tip="Week of ${fmtD(x.from)}: ${n0(x.pts)} points"/>`).join('')}
+ </svg></div></div>
+ <div class="mini" style="display:flex;justify-content:space-between;margin-left:56px"><span>${fmtD(a)}</span><span>${fmtD(new Date((+a + +b)/2))}</span><span>week of ${fmtD(bins[nb-1].from)}</span></div><div class="mini" style="margin-left:56px;margin-top:2px">Full weeks only; the current week appears after it ends.</div></div>`;
+}
+function gamiBlock(ps,f,gid){
+ const g=gami(ps,f);const total=ps.length;
+ const lbl=g.r?`${S.applied.from} to ${S.applied.to}`:'All time';
+ const cmp=(cur,prev,fmt)=>{if(!g.prev)return '';const ch=prev?((cur-prev)/prev*100):null;return `<div class="cmp">Previous (${fmtD(g.prevR[0])} to ${fmtD(g.prevR[1])}): ${fmt(prev)} · Change: <b style="color:${ch==null?'#78829D':ch>=0?'#07AF17':'#F01919'}">${ch==null?'No data':(ch>=0?'+':'')+ch.toFixed(1)+'%'}</b></div>`};
+ const f1=x=>(Math.round(x*10)/10).toFixed(1);
+ const k=(l,t,val,unit,cm,drill)=>{const ic=kIcon(l);return `<div class="kpi"><span class="ico ${ic[0]}">${ic[1]}</span>${S.data==='loading'?'<div class="sk"></div>':`<div class="v ${drill?'clk':''}" ${drill?on(drill):''}>${val}</div>`}<div class="l">${l}${ii(t)}</div><div class="u">${unit}</div>${cm}</div>`};
+ const P0=g.prev||{pts:0,act:0,who:new Set()};
+ let notes=`<div class="note">${I.info}<span>${g.r?'Points and Activities are counted by when points were awarded and activities were completed in the selected date range, not by enrollment date. This block ignores the Course, Course category and Class filters.':'Points and Activities are counted over all time. This block ignores the Course, Course category and Class filters.'}</span></div><div class="note">${I.info}<span>Figures include blocked users, so they may differ from the Gamification leaderboard.</span></div>`;
+ if(g.r&&g.r[1]>=new Date(2026,10,26))notes+=`<div class="note">${I.info}<span>This date range includes today; figures are counted up to the last update.</span></div>`;
+ if(g.r&&g.r[0]<GAMI_START&&g.r[1]>=GAMI_START)notes+=`<div class="note">${I.info}<span>Gamification was first enabled on ${fmtD(GAMI_START)}; earlier dates have no data.</span></div>`;
+ if(g.r&&g.r[1]<GAMI_START)notes+=`<div class="note">${I.info}<span>Gamification wasn't enabled during this date range.</span></div>`;
+ if(S.gamiOff)notes+=`<div class="note">${I.warn}<span>Gamification is off, so these figures no longer increase.</span></div>`;
+ const rows=ps.map(p=>{let pts=0,act=0;p.events.forEach(ev=>{if(!g.r||(ev.d>=g.r[0]&&ev.d<=g.r[1])){pts+=ev.pts;act+=ev.act}});return {p,pts,act}});
+ const view=S.gamiOnly?rows.filter(x=>x.pts>0||x.act>0):rows;
+ const grows=(gid?kids(gid):topGroups()).map(sg=>{const ids=new Set(ps.filter(p=>inG(p,sg.id)).map(p=>p.id));const rs=rows.filter(x=>ids.has(x.p.id));return {g:sg,pts:rs.reduce((a,x)=>a+x.pts,0),act:rs.reduce((a,x)=>a+x.act,0),who:rs.filter(x=>x.pts>0||x.act>0).length}});
+ const seg=S.gamiView;
+ return `<div class="card"><div class="card-h"><div><h3>Points and Activities</h3><div class="sub">${lbl}</div></div></div><div class="card-b">
+  <div class="kpis gap">${gapTag('Same KPI tile as above; the comparison line under each figure is new. Design to confirm.')}
+   ${k('Total Points','Sum of Gamification points awarded to people in scope in the date range, from every point source (check-in, learning).\nUnit: points',n0(g.cur.pts),'Points',cmp(g.cur.pts,P0.pts,n0))}
+   ${k('Total Activities','Learning Activities completed in the date range, counted as Gamification counts them.\nUnit: activities',n0(g.cur.act),'Activities',cmp(g.cur.act,P0.act,n0))}
+   ${k('People with Points or Activities','People in scope with at least one point award above 0 or one completed Learning Activity in the range; the rate divides by Total employees in scope.\nUnit: unique people',`${n0(g.cur.who.size)} <span style="font-size:14px;color:#78829D;font-weight:500">· ${pct(g.cur.who.size,total)}</span>`,'Unique people',cmp(g.cur.who.size,P0.who.size,n0),()=>{S.gamiView='people';S.gamiOnly=true;render()})}
+   ${k('Average Points per person','Total Points divided by Total employees in scope, including people with no activity.\nUnit: points per person',total?f1(g.cur.pts/total):'No data','Points',cmp(total?g.cur.pts/total:0,total?P0.pts/total:0,f1))}
+   ${k('Average Activities per person','Total Activities divided by Total employees in scope, including people with no activity.\nUnit: activities per person',total?f1(g.cur.act/total):'No data','Activities',cmp(total?g.cur.act/total:0,total?P0.act/total:0,f1))}
+  </div>${notes}
+  ${pointsChart(ps,g)}
+  <div class="seg" style="margin-top:16px;border-bottom:1px solid #F1F1F4"><span class="${seg==='groups'?'on':''}" ${on(()=>{S.gamiView='groups';render()})}>By group</span><span class="${seg==='people'?'on':''}" ${on(()=>{S.gamiView='people';render()})}>People</span></div>
+  <div style="margin-top:16px">
+  ${seg==='groups'?(grows.length?`<div class="mini" style="margin-bottom:8px">${lbl}</div>`+table('gami-g'+(gid||''),[
+    {k:'g',h:'Group',sv:x=>x.g.name,r:x=>`<a class="clk" href="#/org/group/${x.g.id}">${esc(x.g.name)}</a>`},
+    {k:'p',h:'Points',num:1,sv:x=>x.pts,desc:1,r:x=>n0(x.pts)},{k:'a',h:'Activities',num:1,sv:x=>x.act,desc:1,r:x=>n0(x.act)},
+    {k:'w',h:'People with Points or Activities',num:1,sv:x=>x.who,desc:1,r:x=>n0(x.who)}],grows,{sort:'g'}):'<div class="mini">This group has no sub-groups.</div>')
+   :`${S.gamiOnly?`<div class="note" style="margin:0 0 12px">${I.info}<span>Showing only people with Points or Activities (${lbl}). <a class="clk" style="color:#EF5941" ${on(()=>{S.gamiOnly=false;render()})}>Show everyone</a></span></div>`:''}
+    ${table('gami-p'+(gid||'')+(S.gamiOnly?'a':''),[
+    {k:'n',h:'Full name',sv:x=>x.p.name,r:x=>nameCell(x.p.id)},{k:'g',h:'Group',r:x=>esc(personGroups(x.p))},
+    {k:'p',h:'Points',num:1,sv:x=>x.pts,desc:1,r:x=>n0(x.pts)},{k:'a',h:'Activities',num:1,sv:x=>x.act,desc:1,r:x=>n0(x.act)}],view,{sort:'p',dir:-1,tie:(a,b)=>a.p.name.localeCompare(b.p.name),search:x=>x.p.name,placeholder:'Search by full name',alwaysTotal:1})}`}
+  </div></div></div>`;
+}
+function hero(t,pills){if(S.data==='loading')return '';return `<div class="hero gap">${gapTag('Summary banner: new in the colour variant, not in the ops-fe kit or the PRD. Remove if Design prefers the plain version.')}<div><div class="h-t">${t} at a glance</div><div class="h-s">Updated at ${fmtT(lastUpdate())} on ${fmtD(lastUpdate())}${range(S.applied)?' · enrollments from '+S.applied.from+' to '+S.applied.to:''}</div></div><div class="pills">${pills.map(p=>`<div class="pill"><b>${p[0]}</b><span>${p[1]}</span></div>`).join('')}</div></div>`}
+function pageOrg(){
+ const f=S.applied;
+ // BR8.7: exactly one group in the Group filter opens that group's detail
+ const ps=basePeople(f);
+ let body=typeSelect('org')+filterCard({fields:['groups','people','courses','cats','classes'],dash:'Organization Report',what:'company overview',tip:DR_ORG,org:1,es0:matchE(ps,{...f,from:'',to:''})});
+ const b=blockedCard();
+ if(b)body+=b;
+ else{
+  const m=metrics(ps,f);
+  if(!m.enr&&anyFilter(f))body+=filteredEmpty()+gamiBlock(ps,f,null);
+  else body+=hero('Organization Report',[[n0(m.total),'employees in scope'],[pct(m.cov,m.total),'training coverage'],[n0(m.overdueP.size),'people with overdue courses']])+orgKpis(m,null,S.scope==='branch'?'My branches':'Company overview',S.scope==='branch'?'Groups you manage, excluding yourself':'Everyone in the organization')+groupTable('cmp',null,f,'Group comparison')+gamiBlock(ps,f,null);
+ }
+ return shell([['LMS',null],['Dashboard','#/'],['Organization Report',null]],'Organization Report',body);
+}
+function pageGroup(gid){
+ const g=gById[gid],f=S.applied;
+ const bc=[['LMS',null],['Dashboard','#/'],['Organization Report','#/org'],[g?g.name:'Group',null]];
+ if(!g||g.archived||!scopeGroups().some(x=>x.id===gid))return shell(bc,'Group Detail',`<div class="card"><div class="card-b"><div class="empty">${I.empty}<span>This data is outside the scope you can view.</span><a class="btn btn-s" href="#/org">Back to Organization Report</a></div></div></div>`);
+ const path=gPath(gid);
+ const header=`<div class="card"><div class="hcard" style="padding-bottom:20px"><div class="etitle">${esc(g.name)}</div>
+  <div class="path"><span>Group path:</span> ${S.scope==='all'?`<a href="#/org">${ROOT}</a>`:`<span>${ROOT}</span>`} ${path.map((x,i)=>' / '+(i===path.length-1?`<span class="cur">${esc(x.name)}</span>`:scopeGroups().some(s=>s.id===x.id)?`<a href="#/org/group/${x.id}">${esc(x.name)}</a>`:`<span>${esc(x.name)}</span>`)).join('')}</div></div></div>`;
+ const fg={...f,groups:f.groups.filter(x=>subtree(gid).has(x)&&x!==gid)};
+ const ps=basePeople(fg,gid);
+ let body=header+filterCard({fields:['groups','people','courses','cats','classes'],gid,dash:'Organization Report',what:'group '+g.name,tip:DR_ORG,org:1,es0:matchE(ps,{...fg,from:'',to:''})});
+ const b=blockedCard();
+ if(b)return shell(bc,'Group Detail',body+b);
+ const m=metrics(ps,fg);
+ body+=orgKpis(m,gid,'Group overview',`${esc(g.name)} and all its sub-groups`);
+ if(kids(gid).length)body+=groupTable('sub-'+gid,gid,fg,'Sub-groups');
+ const people=ps.map(p=>{const es=matchE([p],fg);const c=s=>es.filter(e=>e.status===s).length;return {p,n:es.length,done:c('Completed'),ip:c('In progress'),od:c('Overdue'),ns:c('Not started'),beh:es.filter(e=>e.behind).length,prog:es.map(e=>e.progress),es}});
+ const MAP={done:'Completed',ip:'In progress',od:'Overdue',ns:'Not started'};
+ const pc=(k,h,tip)=>({k,h,num:1,tip,sv:x=>x[k],desc:1,r:x=>x[k]?`<a class="clk" ${on(()=>drillEnr(`${x.p.name} · ${h}: ${x[k]}`,k==='beh'?x.es.filter(e=>e.behind):x.es.filter(e=>e.status===MAP[k]),null,g.name,'Organization Report'))}>${x[k]}</a>`:'0'});
+ const courses=[...new Set(m.es.map(e=>e.course))].map(cid=>{const es=m.es.filter(e=>e.course===cid);return {c:cById[cid],es,n:new Set(es.map(e=>e.pid)).size,done:es.filter(e=>e.status==='Completed').length,od:es.filter(e=>e.status==='Overdue')}});
+ const classes=[...new Set(m.es.map(e=>e.cls))].map(k=>{const es=m.es.filter(e=>e.cls===k);return {k:clById[k],es,n:es.length,done:es.filter(e=>e.status==='Completed').length}});
+ const seg=S.view['grp']||'people';
+ const setSeg=v=>()=>{S.view['grp']=v;render()};
+ body+=`<div class="card"><div class="card-h" style="padding-top:0;padding-bottom:0;align-items:flex-end;min-height:56px">
+  <div class="seg"><span class="${seg==='people'?'on':''}" ${on(setSeg('people'))}>People (${n0(people.length)})</span>${hasTr()?`<span class="${seg==='courses'?'on':''}" ${on(setSeg('courses'))}>Courses (${n0(courses.length)})</span><span class="${seg==='classes'?'on':''}" ${on(setSeg('classes'))}>Classes (${n0(classes.length)})</span>`:''}</div></div>
+  <div class="card-b">${seg==='people'
+   ?table('ppl-'+gid,[{k:'name',h:'Full name',tip:nameTip(),sv:x=>x.p.name,r:x=>nameCell(x.p.id)},{k:'g',h:'Group',r:x=>esc(personGroups(x.p))},
+     {k:'n',h:'Required courses',num:1,sv:x=>x.n,desc:1,tip:'Counted enrollments of this person.\nUnit: enrollments',r:x=>n0(x.n)},
+     pc('done','Completed'),pc('ip','In progress'),pc('od','Overdue'),pc('ns','Not started'),pc('beh','Behind schedule',TIP.beh),
+     {k:'prog',h:'Average progress',num:1,sv:x=>mean(x.prog),r:x=>avg(x.prog)}],people,{sort:'od',dir:-1,tie:(a,b)=>a.p.name.localeCompare(b.p.name),search:x=>x.p.name,placeholder:'Search by full name',alwaysTotal:1})
+   :seg==='courses'?table('crs-'+gid,[
+     {k:'c',h:'Course',sv:x=>x.c.name,r:x=>`<a class="clk" href="#/training/course/${x.c.id}">${esc(x.c.name)}</a><span class="gp">${esc(x.c.cat)} · opens Training Report</span>`},
+     {k:'n',h:'Learners',num:1,sv:x=>x.n,r:x=>n0(x.n)},
+     {k:'r',h:'Learner completion rate',num:1,tip:TIP.lcr,sv:x=>x.done/x.es.length,r:x=>pct(x.done,x.es.length)},
+     {k:'p',h:'Average progress',num:1,tip:TIP.prog,sv:x=>mean(x.es.map(e=>e.progress)),r:x=>avg(x.es.map(e=>e.progress))},
+     {k:'o',h:'Overdue',num:1,sv:x=>x.od.length,desc:1,r:x=>x.od.length?`<a class="clk" ${on(()=>drillEnr(`${x.c.name} · Overdue: ${x.od.length}`,x.es,'Overdue',g.name,'Organization Report',true))}>${x.od.length}</a>`:'0'}],courses,{sort:'c',alwaysTotal:1})
+   :table('cls-'+gid,[
+     {k:'k',h:'Class',sv:x=>x.k.name,r:x=>`<a class="clk" href="#/training/class/${x.k.id}">${esc(x.k.name)}</a><span class="gp">${esc(cById[x.k.course].name)} · opens Training Report</span>`},
+     {k:'n',h:'Learners from this group',num:1,sv:x=>x.n,r:x=>n0(x.n)},
+     {k:'r',h:'Learner completion rate',num:1,tip:TIP.lcr,sv:x=>x.done/x.n,r:x=>pct(x.done,x.n)}],classes,{sort:'k',alwaysTotal:1})}
+  ${seg!=='people'?`<div class="note">${I.info}<span>Links keep your filters, including the date range (BR8.2).</span></div>`:''}</div></div>`;
+ body+=gamiBlock(ps,fg,gid);
+ return shell(bc,'Group Detail',body);
+}
+
+/* =====================================================================
+   Training Report (US6, US7, US11, US18, US19, US20, US22)
+   ===================================================================== */
+const TRB=[['LMS',null],['Dashboard','#/'],['Training Report','#/training']];
+function trBase(o={}){const f=S.applied;const ps=basePeople(f);return {f,ps,es:matchE(ps,f,o),es0:matchE(ps,{...f,from:'',to:''},o)}}
+function trKpiCard(title,sub,m,dash,ctx,isCourse,courseId){
+ const stDrill=s=>s==='behind'?drillEnr(`Behind schedule: ${m.behind.length}`,m.behind,null,ctx,dash,isCourse):drillEnr(`${s}: ${m.st[s].length}`,m.es,s,ctx,dash,isCourse);
+ const unit=isCourse?'Learners':'Enrollments';
+ let tiles;
+ if(isCourse==='class')tiles=`${kpi('Learners',TIP.learners,n0(m.learners),'Unique people')}${kpi('Learner completion rate',TIP.lcr,pct(m.done,m.enr),'Unique people')}${kpi('Average progress',TIP.prog,avg(m.prog),'Enrollments')}${kpi('Test pass rate',TIP.pass,pct(m.pass,m.valid),'Test results')}${kpi('Tests in this course',null,n0(cById[courseId].tests.length),'Section, Midterm, Final, Quiz in Activity')}${statusTile(m.st,m.behind,'Learners',stDrill,'w3')}`;
+ else if(isCourse)tiles=`${kpi('Classes',TIP.classes,n0(m.classes),'Classes')}${kpi('Groups with assigned learners',TIP.grp,n0(m.groups),'Groups')}${kpi('Assigned learners',TIP.learners,n0(m.learners),'Unique people')}${kpi('Learner completion rate',TIP.lcr,pct(m.done,m.enr),'Unique people')}${kpi('Test pass rate',TIP.pass,pct(m.pass,m.valid),'Test results')}${statusTile(m.st,m.behind,'Learners',stDrill,'w3')}${kpi('Average progress',TIP.prog,avg(m.prog),'Enrollments')}`;
+ else tiles=`${kpi('Courses',TIP.courses,n0(m.courses),'Courses')}${kpi('Classes',TIP.classes,n0(m.classes),'Classes')}${kpi('Learners',TIP.learners,n0(m.learners),'Unique people')}${kpi('Assigned enrollments',TIP.enr,n0(m.enr),'Enrollments')}${kpi('Test pass rate',TIP.pass,pct(m.pass,m.valid),'Test results')}${statusTile(m.st,m.behind,'Enrollments',stDrill,'w3')}${kpi('Enrollment completion rate',TIP.rate,pct(m.done,m.enr),'Enrollments')}${kpi('Average progress',TIP.prog,avg(m.prog),'Enrollments')}`;
+ return `<div class="card"><div class="card-h"><div><h3>${title}</h3>${sub?`<div class="sub">${sub}</div>`:''}</div></div><div class="card-b"><div class="kpis gap">${KPI_GAP}${tiles}</div>
+  <div class="note">${I.info}<span>${TEST_NOTE}</span></div></div></div>`;
+}
+const cntCols=(drillFn,unitTip)=>[
+ ['ns','Not started'],['ip','In progress'],['done','Completed'],['od','Overdue'],['beh','Behind schedule']].map(([k,h])=>({k,h,num:1,desc:1,tip:k==='beh'?TIP.beh:null,sv:x=>x[k].length,r:x=>x[k].length?`<a class="clk" ${on(()=>drillFn(x,k,h))}>${x[k].length}</a>`:'0'}));
+const split=es=>({es,n:es.length,ns:es.filter(e=>e.status==='Not started'),ip:es.filter(e=>e.status==='In progress'),done:es.filter(e=>e.status==='Completed'),od:es.filter(e=>e.status==='Overdue'),beh:es.filter(e=>e.behind),prog:es.map(e=>e.progress),ps:passStats(es)});
+function pageTraining(){
+ const {f,es,es0}=trBase();
+ let body=typeSelect('tr')+filterCard({fields:['courses','cats'],dash:'Training Report',what:'all courses',tip:DR_TR,es0});
+ const b=blockedCard();if(b)return shell(TRB.slice(0,2).concat([['Training Report',null]]),'Training Report',body+b);
+ if(!es.length){body+=filteredEmpty();return shell(TRB.slice(0,2).concat([['Training Report',null]]),'Training Report',body)}
+ const m=trMetrics(es);
+ body+=hero('Training Report',[[n0(m.courses),'courses running'],[pct(m.done,m.enr),'enrollments completed'],[pct(m.pass,m.valid),'test pass rate']])+trKpiCard('All courses','Every course with enrollments in your scope',m,'Training Report','All courses');
+ // by group (BR22.2)
+ const grows=topGroups().map(g=>({g,...split(es.filter(e=>inG(pById[e.pid],g.id)))})).filter(x=>x.n);
+ const MAP={ns:'Not started',ip:'In progress',done:'Completed',od:'Overdue'};
+ const grpDrill=(x,k,h)=>k==='beh'?drillEnr(`${x.g.name} · Behind schedule: ${x.beh.length}`,x.beh,null,x.g.name,'Training Report'):drillEnr(`${x.g.name} · ${h}: ${x[k].length}`,x.es,MAP[k],x.g.name,'Training Report');
+ let gt=`<div class="card"><div class="card-h"><h3>By group</h3></div><div class="card-b">${table('tr-grp',[
+  {k:'g',h:'Group',sv:x=>x.g.name,r:x=>hasOrg()?`<a class="clk" href="#/org/group/${x.g.id}">${esc(x.g.name)}</a>`:esc(x.g.name)},
+  {k:'n',h:'Enrollments',num:1,sv:x=>x.n,r:x=>n0(x.n)},...cntCols(grpDrill),
+  {k:'r',h:'Enrollment completion rate',num:1,tip:TIP.rate,sv:x=>x.done.length/x.n,r:x=>pct(x.done.length,x.n)},
+  {k:'p',h:'Average progress',num:1,tip:TIP.prog,sv:x=>mean(x.prog),r:x=>avg(x.prog)}],grows,{sort:'g'})}
+  <div class="note">${I.info}<span>A learner taking several courses is counted once per enrollment; a learner in several groups is counted in each group.</span></div></div></div>`;
+ // course list (BR22.3)
+ const crows=[...new Set(es.map(e=>e.course))].map(cid=>{const x=split(es.filter(e=>e.course===cid));return {c:cById[cid],...x,cls:new Set(x.es.map(e=>e.cls)).size,learners:new Set(x.es.map(e=>e.pid)).size}});
+ let ct=`<div class="card"><div class="card-h"><h3>Courses</h3></div><div class="card-b">${table('tr-crs',[
+  {k:'c',h:'Course',sv:x=>x.c.name,r:x=>`<a class="clk" href="#/training/course/${x.c.id}">${esc(x.c.name)}</a>`},
+  {k:'cat',h:'Course category',sv:x=>x.c.cat,r:x=>esc(x.c.cat)},
+  {k:'k',h:'Classes',num:1,sv:x=>x.cls,r:x=>n0(x.cls)},
+  {k:'l',h:'Learners',num:1,sv:x=>x.learners,r:x=>n0(x.learners)},
+  {k:'od',h:'Overdue',num:1,desc:1,sv:x=>x.od.length,r:x=>x.od.length?`<a class="clk" ${on(()=>drillEnr(`${x.c.name} · Overdue: ${x.od.length}`,x.es,'Overdue',x.c.name,'Training Report',true))}>${x.od.length}</a>`:'0'},
+  {k:'beh',h:'Behind schedule',num:1,desc:1,tip:TIP.beh,sv:x=>x.beh.length,r:x=>x.beh.length?`<a class="clk" ${on(()=>drillEnr(`${x.c.name} · Behind schedule: ${x.beh.length}`,x.beh,null,x.c.name,'Training Report',true))}>${x.beh.length}</a>`:'0'},
+  {k:'r',h:'Learner completion rate',num:1,tip:TIP.lcr,sv:x=>x.done.length/x.n,r:x=>pct(x.done.length,x.n)},
+  {k:'p',h:'Average progress',num:1,tip:TIP.prog,sv:x=>mean(x.prog),r:x=>avg(x.prog)},
+  {k:'pr',h:'Test pass rate',num:1,tip:TIP.pass,sv:x=>ratio(x.ps.pass,x.ps.valid),r:x=>pct(x.ps.pass,x.ps.valid)}],crows,{sort:'c',search:x=>x.c.name,placeholder:'Search by course name',alwaysTotal:1})}
+  <div class="note">${I.info}<span>A learner taking several courses appears under each course, so the Learners column total may exceed the Learners figure above.</span></div></div></div>`;
+ if(S.data==='loading'){gt=ldg(gt);ct=ldg(ct)}
+ return shell(TRB.slice(0,2).concat([['Training Report',null]]),'Training Report',body+gt+ct);
+}
+function courseHeader(c,extra){
+ return `<div class="card"><div class="hcard"><div class="etitle">${esc(c.name)}</div>
+  <div class="emeta"><span>${I.book}${esc(c.cat)}</span><span>${c.classes.length} classes</span><span>${c.tests.length} tests</span><span>${c.sections.length} sections</span>${extra||''}
+  ${hasOrg()?`<a class="clk" style="color:#78829D" ${on(()=>{S.draft.courses=[c.id];S.applied.courses=[c.id];location.hash='#/org'})}>${I.users} Groups and people assigned to this course →</a>`:''}</div></div></div>`;
+}
+function pageCourse(cid){
+ const c=cById[cid];if(!c)return shell(TRB,'Course',`<div class="card"><div class="card-b"><div class="empty">${I.empty}<span>This data is outside the scope you can view.</span></div></div></div>`);
+ const {f,es,es0}=trBase({course:cid});
+ const bc=TRB.concat([[c.name,null]]);
+ let body=courseHeader(c)+filterCard({fields:['groups','people','classes'],course:cid,dash:'Training Report',what:'course '+c.name,tip:DR_TR,es0});
+ const b=blockedCard();if(b)return shell(bc,'Course Detail',body+b);
+ if(!es.length&&!es0.length)return shell(bc,'Course Detail',body+`<div class="card"><div class="card-b"><div class="empty">${I.empty}<span>There are no enrollments in your scope yet.</span></div></div></div>`);
+ const m=trMetrics(es);
+ body+=trKpiCard('Course overview','All classes of this course',m,'Training Report',c.name,true);
+ const tab=S.view['c-'+cid]||'class';
+ const setTab=v=>()=>{S.view['c-'+cid]=v;render()};
+ const MAP={ns:'Not started',ip:'In progress',done:'Completed',od:'Overdue'};
+ let content='';
+ if(tab==='class'||tab==='group'){
+  const rows=tab==='class'?c.classes.map(k=>({k,...split(es.filter(e=>e.cls===k.id))})).filter(x=>x.n||!range(f))
+                          :topGroups().map(g=>({g,...split(es.filter(e=>inG(pById[e.pid],g.id)))})).filter(x=>x.n);
+  const lab=x=>tab==='class'?x.k.name:x.g.name;
+  const dr=(x,k,h)=>k==='beh'?drillEnr(`${lab(x)} · Behind schedule: ${x.beh.length}`,x.beh,null,lab(x),'Training Report',true):drillEnr(`${lab(x)} · ${h}: ${x[k].length}`,x.es,MAP[k],lab(x),'Training Report',true);
+  content=table('c-'+tab+'-'+cid,[
+   tab==='class'?{k:'g',h:'Class',sv:x=>x.k.name,r:x=>`<a class="clk" href="#/training/class/${x.k.id}">${esc(x.k.name)}</a>`}
+                :{k:'g',h:'Group',sv:x=>x.g.name,r:x=>hasOrg()?`<a class="clk" href="#/org/group/${x.g.id}">${esc(x.g.name)}</a>`:esc(x.g.name)},
+   {k:'n',h:'Learners',num:1,sv:x=>x.n,r:x=>n0(x.n)},...cntCols(dr),
+   {k:'r',h:'Learner completion rate',num:1,tip:TIP.lcr,sv:x=>ratio(x.done.length,x.n),r:x=>pct(x.done.length,x.n)},
+   {k:'p',h:'Average progress',num:1,tip:TIP.prog,sv:x=>mean(x.prog),r:x=>avg(x.prog)},
+   {k:'pr',h:'Test pass rate',num:1,tip:TIP.pass,sv:x=>ratio(x.ps.pass,x.ps.valid),r:x=>pct(x.ps.pass,x.ps.valid)}],rows,{sort:'g',alwaysTotal:1})
+   +(tab==='group'?`<div class="note">${I.info}<span>A learner in several groups is counted in each group, so row totals may exceed the course figures.</span></div>`:'');
+ } else if(tab==='test'){
+  content=table('c-test-'+cid,testCols(cid,es),c.tests.map(t=>testRow(t,es)),{noSort:false,sort:null,alwaysTotal:1})+`<div class="note">${I.info}<span>${TEST_NOTE} Quiz inside Video and Case Study is not listed because it doesn't count toward the course score.</span></div>`;
+ } else {
+  const n=c.sections.length;
+  const rows=c.sections.map((s,i)=>{const pick=st=>es.filter(e=>e.sec[i]===st);return {s,i,done:pick('Completed'),ip:pick('In progress'),ns:pick('Not started'),stop:es.filter(e=>e.stop===i)}});
+  const secDrill=(x,k,h)=>drillList(`${x.s} · ${h}: ${x[k].length}`,'Training Report',{ctx:c.name,
+   rows:v=>k==='stop'?x.stop:(!v||v==='All'?es:es.filter(e=>e.sec[x.i]===v)),
+   cols:[COL.name(),COL.group(),COL.cls(),{k:'ss',h:'Section status',r:e=>badge(e.sec[x.i])},{k:'p',h:'Course progress',num:1,sv:e=>e.progress,r:e=>e.progress.toFixed(1)+'%'}],
+   filter:k==='stop'?null:{label:'Section status',opts:['All','Completed','In progress','Not started'],cur:{done:'Completed',ip:'In progress',ns:'Not started'}[k]}});
+  const cell=(x,k,h)=>x[k].length?`<a class="clk" ${on(()=>secDrill(x,k,h))}>${x[k].length}</a>`:'0';
+  const notStarted=es.filter(e=>e.stop==='not-started'),allDone=es.filter(e=>e.stop==='all-done');
+  const lastRow=(label,list)=>`<tr class="foot"><td>${label}</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">${list.length?`<a class="clk" ${on(()=>drillList(`${label}: ${list.length}`,'Training Report',{ctx:c.name,rows:()=>list,cols:[COL.name(),COL.group(),COL.cls(),COL.status(),{k:'p',h:'Course progress',num:1,sv:e=>e.progress,r:e=>e.progress.toFixed(1)+'%'}],filter:null}))}>${list.length}</a>`:'0'}</td></tr>`;
+  content=table('c-sec-'+cid,[
+   {k:'s',h:'Section',r:x=>`${x.i+1}. ${esc(x.s)}`},
+   {k:'done',h:'Completed',num:1,r:x=>cell(x,'done','Completed')},{k:'ip',h:'In progress',num:1,r:x=>cell(x,'ip','In progress')},{k:'ns',h:'Not started',num:1,r:x=>cell(x,'ns','Not started')},
+   {k:'r',h:'Completion rate',num:1,tip:'Learners who completed the section divided by learners with a matching enrollment in the course.\nUnit: unique people',r:x=>pct(x.done.length,es.length)},
+   {k:'st',h:'Stopped here',num:1,tip:'Learners who have not completed the course, placed at the first section they have not finished.\nUnit: unique people',r:x=>cell(x,'stop','Stopped here')}],rows,{noPage:1,noSort:1,foot:()=>lastRow('Course not started',notStarted)+lastRow('All sections done',allDone)})
+   +`<div class="note">${I.info}<span>Each learner who hasn't completed the course is placed at the first section they haven't finished.</span></div>`;
+ }
+ let tabsCard=`<div class="card"><div class="card-h" style="padding-top:0;padding-bottom:0;align-items:flex-end;min-height:56px"><div class="seg">
+  ${[['class','By class'],['group','By group'],['test','By test'],['section','By section']].map(([v,l])=>`<span class="${tab===v?'on':''}" ${on(setTab(v))}>${l}</span>`).join('')}</div></div>
+  <div class="card-b">${content}</div></div>`;
+ if(S.data==='loading')tabsCard=ldg(tabsCard);
+ return shell(bc,'Course Detail',body+tabsCard);
+}
+function testRow(t,es){
+ const R=es.map(e=>({e,r:e.res[t.id]}));
+ const g=st=>R.filter(x=>x.r.st===st).map(x=>x.e);
+ const scored=R.filter(x=>x.r.st==='Done'&&x.r.score!=null).map(x=>x.r.score);
+ const sub=R.filter(x=>x.r.st!=='Not attempted');
+ const pv=t.pass==null?null:{pass:scored.filter(s=>s>=t.pass).length,valid:scored.length};
+ return {t,R,na:g('Not attempted'),done:g('Done'),pend:g('Pending grading'),scored,att:sub.map(x=>x.r.att),pv};
+}
+function testCols(cid,es){
+ const dr=(x,k,h)=>drillTest(x.t,es,{na:'Not attempted',done:'Done',pend:'Pending grading'}[k],`${x.t.name} · ${h}: ${x[k].length}`);
+ const cnt=(k,h)=>({k,h,num:1,desc:1,sv:x=>x[k].length,r:x=>x[k].length?`<a class="clk" ${on(()=>dr(x,k,h))}>${x[k].length}</a>`:'0'});
+ const sc=f=>x=>!x.t.scored?'N/A':x.scored.length?f(x.scored):'No data';
+ return [
+  {k:'t',h:'Test',sv:x=>x.t.name,r:x=>`<a class="clk" href="#/training/test/${x.t.id}">${esc(x.t.name)}</a><span class="gp">${esc(x.t.kind)}</span>`},
+  {k:'ty',h:'Type',r:x=>esc(x.t.type)+(x.t.manual?'<span class="gp">Manual grading</span>':'')},
+  cnt('na','Not attempted'),cnt('done','Done'),cnt('pend','Pending grading'),
+  {k:'av',h:'Average score',num:1,tip:'Average of the best score of each learner with a final score.\nUnit: learners',sv:x=>x.scored.length?mean(x.scored):-1,r:sc(a=>(Math.round(mean(a)*10)/10).toFixed(1))},
+  {k:'hi',h:'Highest score',num:1,sv:x=>x.scored.length?Math.max(...x.scored):-1,r:sc(a=>Math.max(...a))},
+  {k:'lo',h:'Lowest score',num:1,sv:x=>x.scored.length?Math.min(...x.scored):-1,r:sc(a=>Math.min(...a))},
+  {k:'pr',h:'Pass rate',num:1,tip:TIP.pass,sv:x=>x.pv?ratio(x.pv.pass,x.pv.valid):-2,r:x=>x.pv?pct(x.pv.pass,x.pv.valid):'N/A'},
+  {k:'at',h:'Average attempts',num:1,tip:'Submissions of learners who are Done or Pending grading, divided by those learners.\nUnit: learners',sv:x=>x.att.length?mean(x.att):-1,r:x=>avgN(x.att)},
+  {k:'a',h:'',r:x=>`<a class="clk" style="color:#EF5941" href="#/training/test/${x.t.id}">View details</a> · <a class="clk" style="color:#EF5941" href="#/training/test/${x.t.id}/questions">View by question</a>`}];
+}
+const resultOf=(t,r)=>{if(r.st==='Not attempted')return {txt:'Not attempted',b:'Not attempted'};if(r.st==='Pending grading')return {txt:'Pending grading',b:'Pending grading'};if(!t.scored)return {txt:'Not graded',b:'Not graded'};if(t.pass==null)return {score:r.score,b:'N/A'};return {score:r.score,b:r.score>=t.pass?'Passed':'Failed'}};
+const resultCell=(t,r)=>{const x=resultOf(t,r);return x.score!=null?`<span class="score"><b>${x.score}</b>${badge(x.b)}</span>`:badge(x.b)};
+function drillTest(t,es,fv,title,noFilter,list){
+ drillList(title,'Training Report',{ctx:cById[t.course].name,
+  rows:v=>{const base=list||es;return noFilter||!v||v==='All'?base:base.filter(e=>e.res[t.id].st===v)},
+  cols:testLearnerCols(t),filter:noFilter?null:{label:'Test status',opts:['All','Not attempted','Done','Pending grading'],cur:fv}});
+}
+const testLearnerCols=t=>[COL.name(),COL.group(),COL.cls(),
+ {k:'ts',h:'Test status',r:e=>badge(e.res[t.id].st)},
+ {k:'sc',h:'Score',num:1,sv:e=>e.res[t.id].score??-1,r:e=>{const r=e.res[t.id];return r.score!=null?String(r.score):'<span class="mini">—</span>'}},
+ {k:'rs',h:'Result',r:e=>{const x=resultOf(t,e.res[t.id]);return ['Passed','Failed','N/A','Not graded'].includes(x.b)?badge(x.b):'<span class="mini">—</span>'}},
+ {k:'at',h:'Attempts',num:1,sv:e=>e.res[t.id].att,r:e=>n0(e.res[t.id].att)}];
+function pageClass(kid){
+ const k=clById[kid];if(!k)return shell(TRB,'Class',`<div class="card"><div class="card-b"><div class="empty">${I.empty}<span>This data is outside the scope you can view.</span></div></div></div>`);
+ const c=cById[k.course];
+ const {f,es,es0}=trBase({course:c.id,cls:kid});
+ const bc=TRB.concat([[c.name,'#/training/course/'+c.id],[k.name,null]]);
+ let body=`<div class="card"><div class="hcard"><div class="etitle">${esc(k.name)}</div><div class="emeta"><span>${I.book}<a href="#/training/course/${c.id}">${esc(c.name)}</a></span><span>${esc(c.cat)}</span></div></div></div>`
+  +filterCard({fields:['groups','people'],course:c.id,dash:'Training Report',what:'class '+k.name,tip:DR_TR,es0});
+ const b=blockedCard();if(b)return shell(bc,'Class Detail',body+b);
+ if(!es.length)return shell(bc,'Class Detail',body+(anyFilter(f)?filteredEmpty():`<div class="card"><div class="card-b"><div class="empty">${I.empty}<span>There are no enrollments in your scope yet.</span></div></div></div>`));
+ const m=trMetrics(es);
+ body+=trKpiCard('Class overview','',m,'Training Report',k.name,'class',c.id);
+ const cols=[{k:'n',h:'Full name',tip:nameTip(),sv:e=>pById[e.pid].name,r:e=>nameCell(e.pid)},
+  {k:'s',h:'Status',r:e=>badge(e.status)},{k:'p',h:'Progress',num:1,sv:e=>e.progress,r:e=>e.progress.toFixed(1)+'%'},
+  {k:'b',h:'Behind schedule',tip:TIP.beh,sv:e=>e.behind?1:0,desc:1,r:e=>e.behind?'<span class="bd b-warn">Yes</span>':'<span class="mini">No</span>'},
+  ...c.tests.map((t,i)=>({k:'t'+i,h:esc(t.name),tip:i===0?TEST_NOTE:null,sv:e=>e.res[t.id].score??-1,desc:1,r:e=>resultCell(t,e.res[t.id])}))];
+ let lc=`<div class="card"><div class="card-h"><div><h3>Learners</h3><div class="sub">${n0(es.length)} learners · one column per test: best score and result</div></div></div><div class="card-b">${table('cl-'+kid,cols,es,{sort:'n',alwaysTotal:1})}</div></div>`;
+ if(S.data==='loading')lc=ldg(lc);
+ return shell(bc,'Class Detail',body+lc);
+}
+function testHeader(t){const c=cById[t.course];return `<div class="card"><div class="hcard"><div class="etitle">${esc(t.name)}</div><div class="emeta"><span>${I.book}<a href="#/training/course/${c.id}">${esc(c.name)}</a></span><span>${esc(t.kind)} · ${esc(t.type)}${t.manual?' · manual grading':''}</span><span>${t.scored?`Max score ${t.max}`:'Not scored'}</span><span>${t.pass!=null?`Pass mark ${t.pass}`:'No pass mark'}</span></div></div></div>`}
+function pageTest(tid){
+ const t=tById[tid];if(!t)return shell(TRB,'Test',`<div class="card"><div class="card-b"><div class="empty">${I.empty}<span>This data is outside the scope you can view.</span></div></div></div>`);
+ const c=cById[t.course];
+ const {f,es,es0}=trBase({course:c.id});
+ const bc=TRB.concat([[c.name,'#/training/course/'+c.id],[t.name,null]]);
+ let body=testHeader(t)+filterCard({fields:['groups','people','classes'],course:c.id,dash:'Training Report',what:'test '+t.name,tip:DR_TR,es0});
+ const b=blockedCard();if(b)return shell(bc,'Test Detail',body+b);
+ const x=testRow(t,es);
+ const sc=f0=>!t.scored?'N/A':x.scored.length?f0(x.scored):'No data';
+ const dr=(k,h)=>()=>drillTest(t,es,{na:'Not attempted',done:'Done',pend:'Pending grading'}[k],`${t.name} · ${h}: ${x[k].length}`);
+ body+=`<div class="card"><div class="card-h"><h3>Results</h3><a class="btn btn-s" href="#/training/test/${t.id}/questions">View by question</a></div><div class="card-b"><div class="kpis k4 gap">${KPI_GAP}
+  ${kpi('Not attempted',null,n0(x.na.length),'Learners',dr('na','Not attempted'))}${kpi('Done',null,n0(x.done.length),'Learners',dr('done','Done'))}${kpi('Pending grading',null,n0(x.pend.length),'Learners',dr('pend','Pending grading'))}
+  ${kpi('Pass rate',TIP.pass,x.pv?pct(x.pv.pass,x.pv.valid):'N/A','Test results')}
+  ${kpi('Average score',null,sc(a=>(Math.round(mean(a)*10)/10).toFixed(1)),t.scored?`out of ${t.max}`:'')}${kpi('Highest score',null,sc(a=>Math.max(...a)),'')}${kpi('Lowest score',null,sc(a=>Math.min(...a)),'')}${kpi('Average attempts',null,avgN(x.att),'Submissions per learner')}
+ </div><div class="note">${I.info}<span>${TEST_NOTE}</span></div></div></div>`;
+ if(t.scored){
+  const bins=Array.from({length:10},()=>[]);
+  es.forEach(e=>{const r=e.res[t.id];if(r.st==='Done'&&r.score!=null){bins[Math.min(9,Math.floor(r.score/t.max*10))].push(e)}});
+  const mx=Math.max(1,...bins.map(b=>b.length));
+  body+=`<div class="card"><div class="card-h"><div><h3>Score distribution</h3><div class="sub">Learners by best score, in tenths of the maximum score</div></div></div><div class="card-b"><div class="gap">${gapTag('No chart spec in the ops-fe kit. Simple bar chart in the brand colour; Design PIC decides the form (PRD US18).')}
+   <div class="dist">${bins.map((b,i)=>`<div class="bar ${b.length?'':'zero'}" ${b.length?on(()=>drillTest(t,es,null,`${t.name} · ${i*10}–${i===9?100:i*10+10}%: ${b.length}`,true,b)):''} data-tip="${i*10}% to ${i===9?'100%':'under '+(i*10+10)+'%'}: ${b.length} learners"><b>${b.length}</b><i style="height:${b.length/mx*150}px"></i></div>`).join('')}</div>
+   <div class="dlab">${bins.map((_,i)=>`<span>${i*10}–${i===9?100:i*10+10}%</span>`).join('')}</div></div></div></div>`;
+ }
+ const cur=S.view['tf-'+tid]||'All';
+ const rows=cur==='All'?es:es.filter(e=>e.res[t.id].st===cur);
+ window.__tf=v=>{S.view['tf-'+tid]=v;delete S.tbl['tl-'+tid];render()};
+ let lc=`<div class="card"><div class="card-h"><h3>Learners</h3></div><div class="card-b">${fsel('Test status',['All','Not attempted','Done','Pending grading'],cur,'v=>window.__tf(v)')}${table('tl-'+tid,testLearnerCols(t),rows,{sort:'n',alwaysTotal:1,emptyText:'No data matches the filters. Try removing some filters.'})}</div></div>`;
+ if(S.data==='loading')lc=ldg(lc);
+ return shell(bc,'Test Detail',body+lc);
+}
+function pageQuestions(tid){
+ const t=tById[tid];if(!t)return shell(TRB,'Questions','');
+ const c=cById[t.course];
+ const {f,es,es0}=trBase({course:c.id});
+ const bc=TRB.concat([[c.name,'#/training/course/'+c.id],[t.name,'#/training/test/'+t.id],['View by question',null]]);
+ let body=testHeader(t)+filterCard({fields:['groups','people','classes'],course:c.id,dash:'Training Report',what:'questions of '+t.name,tip:DR_TR,es0});
+ const b=blockedCard();if(b)return shell(bc,'View by Question',body+b);
+ const sub=es.filter(e=>e.res[t.id].st!=='Not attempted'); // learners with a counted attempt (BR20.2)
+ const qrows=t.questions.map((q,qi)=>{const A=sub.map(e=>({e,a:e.ans[t.id][qi]}));const g=o=>A.filter(x=>x.a.o===o).map(x=>x.e);
+  const sc=A.filter(x=>x.a.o==='Score').map(x=>x.a.score);
+  return {q,qi,A,n:A.length,ok:g('Correct'),bad:g('Incorrect'),blank:g('Blank'),pend:g('Pending grading'),ng:g('Not graded'),sc}});
+ const answerTxt=(q,a)=>{if(a.o==='Blank')return '<span class="mini">—</span>';if(q.essay||!q.opts)return `<span class="trunc" title="${esc(a.txt||'')}">${esc(a.txt||'')}</span>`;return esc(a.sel.map(i=>q.opts[i]).join('; '))};
+ const resTxt=a=>a.o==='Score'?`<b>${a.score}</b>`:badge(a.o==='Pending grading'?'Pending grading':a.o);
+ const qDrill=(x,fv,title,list,noFilter)=>{const opts=x.q.essay?['All','Graded','Pending grading','Not graded','Blank']:['All','Correct','Incorrect','Blank'];
+  drillList(title,'Training Report',{ctx:t.name,rows:v=>{const base=list||x.A;const L=noFilter||!v||v==='All'?base:base.filter(y=>(v==='Graded'?y.a.o==='Score':y.a.o===v));return L},
+   cols:[{k:'n',h:'Full name',sv:y=>pById[y.e.pid].name,r:y=>nameCell(y.e.pid)},{k:'g',h:'Group',r:y=>esc(personGroups(pById[y.e.pid]))},{k:'k',h:'Class',r:y=>esc(clById[y.e.cls].name)},{k:'a',h:'Selected answer',r:y=>answerTxt(x.q,y.a)},{k:'r',h:'Result',r:y=>resTxt(y.a)}],
+   filter:noFilter?null:{label:'Result',opts,cur:fv}})};
+ const cnt=(x,k,lbl)=>x[k].length?`<a class="clk" ${on(()=>qDrill(x,lbl,`Q${x.q.no} · ${lbl}: ${x[k].length}`))}>${x[k].length}</a>`:'0';
+ const cols=[
+  {k:'q',h:'Question',cls:'wrapc',sv:x=>x.qi,r:x=>`${x.q.opts?`<span class="caret ${S.expanded[x.q.id]?'open':''}" ${on(()=>{S.expanded[x.q.id]=!S.expanded[x.q.id];rerenderTable('q-'+tid)})}>${I.right}</span>`:'<span style="display:inline-block;width:26px"></span>'}<a class="clk" ${on(()=>qDrill(x,'All',`Q${x.q.no}: ${x.n} learners`))} title="${esc(x.q.text)}">Q${x.q.no}. ${esc(x.q.text.length>80?x.q.text.slice(0,80)+'…':x.q.text)}</a>${x.q.edited?`<span class="gp">This question was edited after learners answered it.</span>`:''}`},
+  {k:'ty',h:'Type',r:x=>esc(x.q.type)},{k:'tp',h:'Topic',r:x=>x.q.topic?esc(x.q.topic):'<span class="mini">No topic</span>'},
+  {k:'n',h:'Learners with this question',num:1,sv:x=>x.n,r:x=>x.n?`<a class="clk" ${on(()=>qDrill(x,'All',`Q${x.q.no}: ${x.n} learners`))}>${x.n}</a>`:'0'},
+  {k:'ok',h:'Correct',num:1,r:x=>x.q.essay?'N/A':cnt(x,'ok','Correct')},{k:'bad',h:'Incorrect',num:1,r:x=>x.q.essay?'N/A':cnt(x,'bad','Incorrect')},
+  {k:'bl',h:'Blank',num:1,r:x=>cnt(x,'blank','Blank')},
+  {k:'cr',h:'Correct rate',num:1,tip:'Learners who answered correctly divided by learners with this question in the counted attempt, blanks included. Essay questions show the average score and the number pending grading instead.',
+   sv:x=>x.q.essay?-1:ratio(x.ok.length,x.n),last:x=>x.q.essay,
+   r:x=>x.q.essay?(t.manual?`Avg ${x.sc.length?(Math.round(mean(x.sc)*10)/10).toFixed(1):'No data'} / ${x.q.max}<span class="gp">Pending grading ${x.pend.length?`<a class="clk" ${on(()=>qDrill(x,'Pending grading',`Q${x.q.no} · Pending grading: ${x.pend.length}`))}>${x.pend.length}</a>`:0}</span>`:'Not graded'):pct(x.ok.length,x.n)}];
+ const after=(x,span)=>{if(!x.q.opts||!S.expanded[x.q.id])return '';
+  const counts=x.q.opts.map((o,i)=>({o,i,list:x.A.filter(y=>y.a.o!=='Blank'&&y.a.sel.includes(i)),ok:x.q.correct.includes(i)}));
+  const mx=Math.max(1,x.n);
+  return `<tr class="sub"><td colspan="${span}"><div class="gap" style="margin:4px 0 8px">${gapTag('Answer distribution: no spec in the ops-fe kit. Design PIC decides the form (PRD US20).')}<div class="ans">${counts.map(c=>`<span class="t ${c.ok?'ok':''}">${c.ok?'✓ ':''}${esc(c.o)}</span><span class="track"><i class="${c.ok?'ok':''}" style="width:${c.list.length/mx*100}%"></i></span><span class="num">${c.list.length?`<a class="clk" ${on(()=>qDrill(x,null,`Q${x.q.no} · “${c.o}”: ${c.list.length}`,c.list,true))}>${c.list.length}</a>`:'0'}</span>`).join('')}
+   <span class="t">Blank</span><span class="track"><i style="width:${x.blank.length/mx*100}%;background:#C4C8D4"></i></span><span class="num">${x.blank.length?`<a class="clk" ${on(()=>qDrill(x,null,`Q${x.q.no} · Blank: ${x.blank.length}`,x.A.filter(y=>y.a.o==='Blank'),true))}>${x.blank.length}</a>`:'0'}</span></div>
+   <div class="mini" style="padding-left:32px">${x.q.type==='Multiple choice'?'A learner is counted under each answer they selected.':'✓ marks the correct answer.'}</div></div></td></tr>`};
+ let qc=`<div class="card"><div class="card-h"><div><h3>Questions</h3><div class="sub">${sub.length} learners with a counted attempt (best score, or last submission)</div></div></div><div class="card-b">${sub.length?table('q-'+tid,cols,qrows,{sort:null,after,alwaysTotal:1}):`<div class="empty">${I.empty}<span>${anyFilter(f)?'No data matches the filters. Try removing some filters.':'There are no enrollments in your scope yet.'}</span></div>`}</div></div>`;
+ // topics (BR20.5)
+ const topics={};qrows.filter(x=>!x.q.essay).forEach(x=>{const k=x.q.topic||'No topic';(topics[k]=topics[k]||{n:0,ok:0,tot:0});topics[k].n++;topics[k].ok+=x.ok.length;topics[k].tot+=x.n});
+ const trows=Object.entries(topics).map(([k,v])=>({k,...v}));
+ let tc=trows.length?`<div class="card"><div class="card-h"><h3>By topic</h3></div><div class="card-b">${table('tp-'+tid,[{k:'k',h:'Topic',r:x=>x.k==='No topic'?'<span class="mini">No topic</span>':esc(x.k)},{k:'n',h:'Questions',num:1,r:x=>n0(x.n)},{k:'r',h:'Correct rate',num:1,sv:x=>ratio(x.ok,x.tot),last:x=>x.k==='No topic',r:x=>pct(x.ok,x.tot)}],trows,{sort:'r',noPage:1})}<div class="note">${I.info}<span>Choice questions only. A question in several topics counts in each.</span></div></div></div>`:'';
+ if(S.data==='loading'){qc=ldg(qc);if(tc)tc=ldg(tc)}
+ return shell(bc,'View by Question',body+qc+tc);
+}
+
+/* =====================================================================
+   Scheduled reports (US10)
+   ===================================================================== */
+function scheduleForm(s,dashDefault){
+ if(S.scope!=='all'){toast('Only people with Entire company scope can schedule reports.',I.inf);return}
+ const edit=!!s;
+ const d=s?JSON.parse(JSON.stringify(s)):{type:dashDefault||'Organization Report',groups:[],freq:'Weekly',day:'Monday',on:true};
+ const L=document.getElementById('layer');
+ const close=()=>{L.innerHTML=''};
+ const days=()=>d.freq==='Weekly'?['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday']:Array.from({length:31},(_,i)=>String(i+1));
+ const draw=()=>{
+  const can=d.groups.length>0;
+  L.innerHTML=`<div class="mask" ${on(close)}></div><div class="drawer" role="dialog" aria-label="${edit?'Edit schedule':'Schedule report'}">
+  <div class="dh"><h4>${edit?'Edit schedule':'Schedule report'}</h4><button class="x" aria-label="Close" ${on(close)}>${I.close}</button></div>
+  <div class="db" style="padding-top:32px">
+   <div class="nf"><label class="nl">Dashboard type <i>*</i></label><div class="fi sel"><select onchange="window.__sf('type',this.value)">${['Organization Report','Training Report'].map(o=>`<option ${o===d.type?'selected':''}>${o}</option>`).join('')}</select></div></div>
+   <div class="nf"><label class="nl">Groups <i>*</i> <span class="ii" style="vertical-align:-2px" data-tip="Each group's report includes its sub-groups, counts all enrollments regardless of the date range selected on screen, and is sent to the group's current managers.">${I.info}</span></label>
+    <div class="fi sel" style="height:auto;min-height:45px" id="sfGroups"><div class="tags">${d.groups.length?d.groups.map(g=>`<span class="tag">${esc(gById[g].name)}<button aria-label="Remove" ${on(e=>{e.stopPropagation();d.groups=d.groups.filter(x=>x!==g);draw()})}>${I.x12}</button></span>`).join(''):'<span style="color:#A1A5B7">Select groups</span>'}</div>${I.down}</div></div>
+   <div class="nf"><label class="nl">Frequency <i>*</i></label><div class="radios">${['Weekly','Monthly'].map(o=>`<label><input type="radio" name="freq" ${d.freq===o?'checked':''} onchange="window.__sf('freq','${o}')">${o}</label>`).join('')}</div></div>
+   <div class="nf"><label class="nl">Send day <i>*</i></label><div class="fi sel" ${['29','30','31'].includes(d.day)?`data-tip="In months without this day, the report is sent on the last day of the month."`:''}><select onchange="window.__sf('day',this.value)">${days().map(o=>`<option ${o===d.day?'selected':''}>${o}</option>`).join('')}</select></div>
+    ${['29','30','31'].includes(d.day)?`<div class="note" style="margin-top:6px">${I.info}<span>In months without this day, the report is sent on the last day of the month.</span></div>`:''}</div>
+   <div class="nf"><label class="nl">Recipients</label><div class="fi ro">Recipients are each group's current managers on the send date. If a group has no manager, the report goes to the managers of the nearest parent group.</div></div>
+   ${edit?`<div class="nf"><label class="nl">Status</label><div style="display:flex;gap:12px;align-items:center;height:45px;padding:0 4px"><button class="sw ${d.on?'on':''}" aria-label="Status" ${on(()=>{d.on=!d.on;draw()})}></button><span>${d.on?'On':'Off'}</span></div></div>`:''}
+  </div>
+  <div class="df"><button class="btn btn-s btn-w" ${on(close)}>Cancel</button><button class="btn btn-p btn-w" ${can?'':'disabled data-tip="Select at least one group."'} ${can?on(()=>{
+    if(S.forceSaveErr){toast("Couldn't save the schedule. Please try again.",I.bad);return}
+    if(edit){Object.assign(s,d);toast('Update Successfully!')}else{SCHED.unshift({...d,id:'s'+Date.now(),by:'p4'});toast('Create Successfully!')}
+    LOG.unshift([`${fmtD(TODAY)} ${fmtT(new Date())}`,'You',edit?'Edit schedule':'Create schedule',`${d.type} · ${d.groups.map(g=>gById[g].name).join(', ')} · ${d.freq}, ${d.freq==='Weekly'?d.day:'day '+d.day}`]);
+    close();if(location.hash.startsWith('#/schedules'))render();else location.hash='#/schedules'}):''}>Save</button></div></div>`;
+  const gEl=document.getElementById('sfGroups');
+  gEl.addEventListener('click',e=>{if(e.target.closest('.dd')||e.target.closest('.tag'))return;closeDDs();
+   openDD(gEl,G.filter(g=>!g.archived).map(g=>({v:g.id,l:g.name,sub:gPathStr(g.id)})),()=>d.groups,v=>{const i=d.groups.indexOf(v);i<0?d.groups.push(v):d.groups.splice(i,1);return d.groups},'Group',()=>{});
+   gEl.querySelector('.dd').addEventListener('change',()=>{const tg=gEl.querySelector('.tags');tg.innerHTML=d.groups.length?d.groups.map(g=>`<span class="tag">${esc(gById[g].name)}</span>`).join(''):'<span style="color:#A1A5B7">Select groups</span>';const sv=L.querySelector('.df .btn-p');sv.disabled=!d.groups.length;if(d.groups.length){sv.removeAttribute('data-tip');sv.onclick=()=>{draw();L.querySelector('.df .btn-p').click()}}});
+  });
+ };
+ window.__sf=(k,v)=>{d[k]=v;if(k==='freq')d.day=v==='Weekly'?'Monday':'1';draw()};
+ draw();
+}
+function pageSchedules(){
+ const bc=[['LMS',null],['Dashboard','#/'],['Scheduled reports',null]];
+ if(S.scope!=='all')return shell(bc,'Scheduled Reports',`<div class="card"><div class="card-b"><div class="empty">${I.empty}<span>You don't have permission to view this page.</span><span class="mini">Only roles with Entire company scope can view and manage scheduled reports (AC10.2).</span></div></div></div>`);
+ const menu=(e,el,s)=>{e.stopPropagation();document.querySelectorAll('.rmenu').forEach(m=>m.remove());const m=document.createElement('div');m.className='rmenu';
+  m.innerHTML=`<div ${on(()=>{m.remove();scheduleForm(s)})}>Edit</div><div ${on(()=>{m.remove();confirmBox('Delete this schedule? Group managers will no longer receive reports from it.',()=>{SCHED=SCHED.filter(x=>x!==s);LOG.unshift([`${fmtD(TODAY)} ${fmtT(new Date())}`,'You','Delete schedule',`${s.type} · ${s.groups.map(g=>gById[g].name).join(', ')}`]);toast('Delete Successfully!');render()})})}>Delete</div>`;el.appendChild(m)};
+ const cols=[
+  {k:'t',h:'Dashboard type',sv:s=>s.type,r:s=>esc(s.type)},
+  {k:'g',h:'Groups',cls:'wrapc',r:s=>s.groups.map(g=>`<div>${esc(gById[g].name)}${gById[g].archived?`<span class="gp" style="color:#F89707">This group is archived and won't receive reports.</span>`:''}</div>`).join('')},
+  {k:'f',h:'Frequency',sv:s=>s.freq,r:s=>s.freq},
+  {k:'d',h:'Send day',r:s=>s.freq==='Weekly'?s.day:`Day ${s.day}`},
+  {k:'b',h:'Created by',sv:s=>pById[s.by].name,r:s=>esc(pById[s.by].name)+(pById[s.by].locked?'<span class="gp">Account locked</span>':'')},
+  {k:'s',h:'Status',r:s=>`<div style="display:flex;gap:8px;align-items:center"><button class="sw ${s.on?'on':''}" aria-label="Status" ${on(()=>{s.on=!s.on;LOG.unshift([`${fmtD(TODAY)} ${fmtT(new Date())}`,'You',s.on?'Turn on schedule':'Turn off schedule',`${s.type} · ${s.groups.map(g=>gById[g].name).join(', ')}`]);toast('Update Successfully!');render()})}></button><span>${s.on?'On':'Off'}</span></div>`},
+  {k:'a',h:'',r:s=>`<button class="kebab" aria-label="Actions" ${on((e,el)=>menu(e,el,s))}>${I.kebab}</button>`}];
+ return shell(bc,'Scheduled Reports',`<div class="card"><div class="card-b">
+  <div class="frow" style="margin:0 0 16px"><div class="mini" style="align-self:center;max-width:640px">Every schedule of the dashboard types you can view with Entire company scope, including schedules other people created.</div><div><button class="btn btn-p" ${on(()=>scheduleForm(null))}>${I.mail}Schedule report</button></div></div>
+  ${table('sched',cols,SCHED,{sort:null,alwaysTotal:1,emptyText:'No scheduled reports yet.'})}</div></div>`);
+}
+
+/* =====================================================================
+   Roles with dashboard permissions and data scope (US2, O5)
+   ===================================================================== */
+/* Role Detail (O5) and Edit Role (O17), measured on staging 2026-11-26 */
+const PERM_GROUPS=[
+ ['Teacher & Student',['View Teacher & Student List','View Teacher & Student Security','Create Teacher & Student Accounts']],
+ ['Staff',['View Staff List','View Export Staff Data']],
+ ['Role',['View Roles','Edit Roles','Assign Users to Roles']],
+ ['Report & Dashboard',[]], /* new group of this intent: View Organization Report, View Training Report, each with a data scope */
+ ['Notification',['View Notifications','Send Notifications']],
+ ['Group',['View group membership logs','Assign group responsibles','Manage learner groups','View learner groups','Assign classes to groups']],
+ ['Gamification',['View Gamification Settings','Update Gamification Settings']],
+ ['Dashboard Sis',['View SIS Operational Dashboard']],
+ ['Course',['View Courses','Create Courses','Edit Courses']],
+ ['Class',['View Classes','Create Classes','Edit Classes','Import Classes']],
+ ['Certificate',['View Certificates','Create Certificate Templates']]
+];
+const ROLE_OTHER={r1:'*',r2:['View Teacher & Student List','View Staff List','View learner groups','View SIS Operational Dashboard','View Courses','View Classes','View Certificates'],r3:['View learner groups','Manage learner groups'],r4:['View Courses','View Classes','Edit Classes']};
+const DASH_PERMS=[['org','View Organization Report'],['tr','View Training Report']];
+const SCOPE_LABEL={all:'Entire company',branch:'My branches'};
+const SCOPE_TIP="Entire company: see everyone in the organization. My branches: see only people in the groups that members of this role manage, excluding themselves. People with several roles get the widest scope.";
+function roleHas(role,perm){const o=ROLE_OTHER[role.id];return o==='*'||(o||[]).includes(perm)}
+function pageRoles(){
+ const bc=[['LMS',null],['Roles List',null],['Role Detail',null]];
+ if(S.scope!=='all')return shell(bc,'Role Detail',`<div class="card"><div class="card-b"><div class="empty">${I.empty}<span>You don't have permission to view this page.</span></div></div></div>`);
+ const role=ROLES.find(r=>r.id===S.roleSel);
+ S.treeOpen=S.treeOpen||{'Report & Dashboard':true};
+ const groups=PERM_GROUPS.map(([g,perms])=>{
+  const items=g==='Report & Dashboard'?DASH_PERMS.filter(([k])=>role.perms[k]!==null).map(([k,l])=>`${l} · ${SCOPE_LABEL[role.perms[k]]}`):perms.filter(x=>roleHas(role,x));
+  return {g,items};}).filter(x=>x.items.length);
+ const users=P.slice(3,3+Math.min(role.users,10)).map((p,i)=>({p,email:`user${i+1}@company.vn`,phone:'09'+String(10000000+i*7919).slice(0,8),joined:fmtD(new Date(2026,i%11,3+i))}));
+ return shell(bc,'Role Detail',`<div style="display:flex;justify-content:flex-end;margin-bottom:16px"><select class="nsel" aria-label="Role (prototype: pick the role you came from on the Roles List)" onchange="S.roleSel=this.value;render()">${ROLES.map(r=>`<option value="${r.id}" ${r.id===role.id?'selected':''}>${esc(r.name)}</option>`).join('')}</select></div>
+ <div class="rgrid">
+  <div class="card" style="margin:0"><div class="card-b">
+   <div class="etitle" style="margin-bottom:22px">${esc(role.name)}</div>
+   <div style="font-size:14px;font-weight:500;color:#99A1B7;margin-bottom:14px">Total users with this role: ${role.users}</div>
+   <div class="tree">${groups.map(x=>`<div class="grp"><div class="gh" style="color:#78829D;font-weight:400" ${on(()=>{S.treeOpen[x.g]=!S.treeOpen[x.g];render()})}><span class="caret ${S.treeOpen[x.g]?'open':''}">${I.right}</span>${esc(x.g)} (${x.items.length})</div>${S.treeOpen[x.g]?`<div class="perm" style="padding-top:0">${x.items.map(t=>`<span style="color:#252F4A;font-size:13.975px">${esc(t)}</span>`).join('')}</div>`:''}</div>`).join('')||'<div class="mini">No permissions yet.</div>'}</div>
+   <div style="display:flex;gap:32px;align-items:center;margin-top:18px">
+    <button class="btn" style="background:#F1F1F4;color:#252F4A;height:40px;padding:0 16px" ${on(()=>editRole(role))}>Edit Role</button>
+    <a class="clk" style="color:#F14C41;font-size:13px;font-weight:600" ${on(()=>confirmBox('Delete this role? Users with this role lose its permissions.',()=>toast('Existing behaviour, unchanged (not in this prototype).',I.inf)))}>Delete</a></div>
+   ${role.system?`<div class="note">${I.info}<span>The System Administrator role has both dashboard permissions with Entire company scope at release.</span></div>`:''}
+  </div></div>
+  <div class="card" style="margin:0"><div class="card-b">
+   <div class="frow" style="margin:0 0 16px"><div class="tsearch" style="margin:0;background:#F9F9F9;border:0;width:200px">${I.search}<input placeholder="Search member" style="background:transparent"></div><div><button class="btn btn-p" ${on(()=>toast('Opens the Add User picker (O10), unchanged.',I.inf))}>${I.plus}Add User</button></div></div>
+   ${table('ru-'+role.id,[{k:'n',h:'Name',sv:x=>x.p.name,r:x=>esc(x.p.name)},{k:'e',h:'Email',r:x=>x.email},{k:'ph',h:'Phone',r:x=>`<b style="font-weight:600">${x.phone}</b>`},{k:'j',h:'Joined Date',r:x=>x.joined},{k:'a',h:'',r:()=>`<button class="kebab" aria-label="Actions">${I.kebab}</button>`}],users,{sort:'n'})}
+   <div class="note">${I.info}<span>Permission changes take effect the next time a member opens or reloads a page (BR2.4).</span></div>
+  </div></div>
+ </div>`);
+}
+function editRole(role){
+ const d={perms:{...role.perms},other:new Set(PERM_GROUPS.flatMap(([,ps])=>ps).filter(x=>roleHas(role,x))),open:{'Report & Dashboard':true,'Group':false}};
+ const L=document.getElementById('layer');
+ const close=()=>{L.innerHTML=''};
+ const missing=()=>DASH_PERMS.filter(([k])=>d.perms[k]==='').length>0;
+ const groupCard=([g,perms])=>{
+  const isDash=g==='Report & Dashboard';
+  const all=isDash?DASH_PERMS.map(([k])=>d.perms[k]!==null):perms.map(x=>d.other.has(x));
+  const allOn=all.length&&all.every(Boolean);
+  const body=isDash
+   ?`<div class="gap" style="margin:4px 0">${gapTag('New for this intent: a data scope per dashboard permission. No permission in the app has a scope today (O17). Placement and control: Design PIC (PRD US2).')}
+     ${DASH_PERMS.map(([k,l])=>{const v=d.perms[k];return `<label class="pk"><input type="checkbox" class="mck" ${v!==null?'checked':''} data-dash="${k}"><span style="color:${v!==null?'#252F4A':'#A1A5B7'}">${l}</span></label>
+      ${v!==null?`<div class="scope ${S.roleErr&&v===''?'bad':''}" style="margin:0 0 12px 33px"><div class="lbl">Data scope <span style="color:#F14C41">*</span>${ii(SCOPE_TIP)}</div><div class="radios">${[['all','Entire company'],['branch','My branches']].map(([val,lab])=>`<label><input type="radio" name="sc-${k}" ${v===val?'checked':''} data-scope="${k}" value="${val}">${lab}</label>`).join('')}</div></div>`:''}`}).join('')}</div>`
+   :`<div class="pgrid">${perms.map(x=>`<label class="pk"><input type="checkbox" class="mck" ${d.other.has(x)?'checked':''} data-perm="${esc(x)}"><span style="color:${d.other.has(x)?'#252F4A':'#A1A5B7'}">${esc(x)}</span></label>`).join('')}</div>`;
+  return `<div class="pcard"><div class="ph2" data-toggle="${esc(g)}"><input type="checkbox" class="mck" ${allOn?'checked':''} data-all="${esc(g)}"><span class="pt">${esc(g)}</span><span class="caret ${d.open[g]?'open':''}" style="margin-left:auto">${I.right}</span></div>${d.open[g]?`<div class="pb">${body}</div>`:''}</div>`;
+ };
+ const draw=()=>{
+  const sorted=[...PERM_GROUPS].sort((a,b)=>b[0].localeCompare(a[0])); /* the app lists groups in reverse alphabetical order */
+  const half=Math.ceil(sorted.length/2);
+  const miss=missing();
+  L.innerHTML=`<div class="fsm" role="dialog" aria-label="Edit Role">
+   <div class="fbar"><button class="btn btn-s" ${on(close)}>Cancel</button><b>Edit Role</b><span ${miss?'data-tip="Select a data scope for this permission."':''}><button class="btn btn-p" ${miss?'disabled':''} ${miss?'':on(save)}>Save</button></span></div>
+   <div class="fbody">
+    <div class="pcols" style="margin-bottom:32px"><div class="nf" style="margin:0"><label class="nl">Role name <i>*</i></label><div class="fi"><input value="${esc(role.name)}" style="border:0;outline:0;width:100%;font:14px -apple-system,'Segoe UI',Roboto,sans-serif"></div></div>
+     <div class="nf" style="margin:0"><label class="nl" style="color:#99A1B7">Code <i>*</i></label><div class="fi" style="color:rgba(0,0,0,.25)">${esc(role.name.toLowerCase().replace(/[^a-z0-9]+/g,'_'))}</div></div></div>
+    <div class="pcols"><div>${sorted.slice(0,half).map(groupCard).join('')}</div><div>${sorted.slice(half).map(groupCard).join('')}</div></div>
+   </div></div>`;
+ };
+ const save=()=>{
+  if(missing()){S.roleErr=true;toast('Select a data scope for every enabled dashboard permission.',I.bad);draw();return}
+  DASH_PERMS.forEach(([k,name])=>{const was=role.perms[k],now=d.perms[k];if(was===now)return;
+   LOG.unshift([`${fmtD(TODAY)} ${fmtT(new Date())}`,'You',was===null?'Grant access':now===null?'Revoke access':'Change scope',`${role.name} · ${name}${now===null?'':was===null?' · '+SCOPE_LABEL[now]:' · '+SCOPE_LABEL[was]+' → '+SCOPE_LABEL[now]}`])});
+  role.perms={...d.perms};ROLE_OTHER[role.id]=ROLE_OTHER[role.id]==='*'?'*':[...d.other];S.roleErr=false;close();toast('Update Successfully!');render();
+ };
+ L.onclick=e=>{
+  const t=e.target;
+  if(t.matches('input[data-all]')){e.stopPropagation();const g=t.dataset.all;if(g==='Report & Dashboard'){DASH_PERMS.forEach(([k])=>d.perms[k]=t.checked?(d.perms[k]||''):null)}else{PERM_GROUPS.find(x=>x[0]===g)[1].forEach(x=>t.checked?d.other.add(x):d.other.delete(x))}d.open[g]=true;draw();return}
+  if(t.matches('input[data-dash]')){d.perms[t.dataset.dash]=t.checked?'':null;S.roleErr=false;draw();return}
+  if(t.matches('input[data-perm]')){t.checked?d.other.add(t.dataset.perm):d.other.delete(t.dataset.perm);draw();return}
+  if(t.matches('input[data-scope]')){d.perms[t.dataset.scope]=t.value;S.roleErr=false;draw();return}
+  const h=t.closest('[data-toggle]');if(h&&!t.matches('input')){const g=h.dataset.toggle;d.open[g]=!d.open[g];draw()}
+ };
+ draw();
+}
+
+/* =====================================================================
+   Activity log (US2, BR0.20)
+   ===================================================================== */
+function pageLog(){
+ const bc=[['LMS',null],['Activity log',null]];
+ if(S.scope!=='all')return shell(bc,'Activity Log',`<div class="card"><div class="card-b"><div class="empty">${I.empty}<span>You don't have permission to view this page.</span></div></div></div>`);
+ const rows=S.logEmpty?[]:LOG.map((r,i)=>({i,t:r[0],u:r[1],a:r[2],o:r[3]}));
+ return shell(bc,'Activity Log',`<div class="card"><div class="card-b">
+  <div class="mini" style="margin-bottom:16px">Read only. Kept for at least 12 months; only the system administrator role can view it. Newest first.</div>
+  ${table('log',[{k:'t',h:'Time',r:x=>x.t},{k:'u',h:'User',r:x=>esc(x.u)},{k:'a',h:'Action',r:x=>esc(x.a)},{k:'o',h:'Target',cls:'wrapc',r:x=>esc(x.o)}],rows,{sort:null,alwaysTotal:1,emptyText:'No activity has been logged yet.'})}
+ </div></div>`);
+}
+
+
+/* colour layer: turn percentage cells under rate columns into meters */
+const RATECOL=[[/completion rate/i,'var(--c-green)'],[/participation/i,'var(--c-violet)'],[/average progress|course progress|^progress$/i,'var(--c-blue)'],[/pass rate|correct rate/i,'var(--c-violet)']];
+function enhanceTables(root){
+ root.querySelectorAll('table').forEach(tb=>{
+  const heads=[...tb.querySelectorAll('thead th')].map(th=>th.textContent.trim());
+  tb.querySelectorAll('tbody tr').forEach(tr=>{[...tr.children].forEach((td,i)=>{
+   if(td.dataset.m||!td.classList.contains('num'))return;const h=heads[i]||'';const m=RATECOL.find(([re])=>re.test(h));if(!m)return;
+   const t=td.textContent.trim();if(!/^\d+(\.\d)?%$/.test(t))return;td.dataset.m=1;
+   td.innerHTML=`<span class="cm"><span class="bar"><i style="width:${parseFloat(t)}%;background:${m[1]}"></i></span><span>${t}</span></span>`;})});
+ });
+}
+new MutationObserver(()=>{enhanceTables(document.getElementById('page'));enhanceTables(document.getElementById('layer'))}).observe(document.body,{childList:true,subtree:true});
+/* =====================================================================
+   Router
+   ===================================================================== */
+function pageLoad(on){let el=document.getElementById('pgload');if(on&&!el){el=document.createElement('div');el.id='pgload';el.className='pgload';el.setAttribute('role','status');el.setAttribute('aria-label','Loading');el.innerHTML='<img src="assets/ops-logo.png" alt=""><div class="d3"><i></i><i></i><i></i></div>';document.body.appendChild(el)}else if(!on&&el)el.remove()}
+function render(){
+ H=[];drawRail();pageLoad(S.data==='page');
+ const h=location.hash.replace(/^#/,'')||'/';
+ let m,html;
+ if(h==='/'||h.startsWith('/x-'))html=pagePicker();
+ else if(h==='/org')html=pageOrg();
+ else if(m=h.match(/^\/org\/group\/([\w-]+)/))html=pageGroup(m[1]);
+ else if(h==='/training')html=pageTraining();
+ else if(m=h.match(/^\/training\/course\/([\w-]+)/))html=pageCourse(m[1]);
+ else if(m=h.match(/^\/training\/class\/([\w-]+)/))html=pageClass(m[1]);
+ else if(m=h.match(/^\/training\/test\/([\w-]+)\/questions/))html=pageQuestions(m[1]);
+ else if(m=h.match(/^\/training\/test\/([\w-]+)/))html=pageTest(m[1]);
+ else if(h.startsWith('/schedules'))html=pageSchedules();
+ else if(h.startsWith('/roles'))html=pageRoles();
+ else if(h.startsWith('/log'))html=pageLog();
+ else html=pagePicker();
+ document.getElementById('page').innerHTML=html;
+ document.body.classList.toggle('nogap',!S.gaps);
+}
+addEventListener('hashchange',()=>{document.getElementById('layer').innerHTML='';S.gamiView='groups';S.gamiOnly=false;S.view['grp']='people';toggleRail(false);scrollTo(0,0);render()});
+
+/* =====================================================================
+   Prototype panel (review aid, not part of the design)
+   ===================================================================== */
+function syncPanel(){
+ const pp=document.getElementById('pp');const open=pp.classList.contains('open');
+ const opt=(arr,cur)=>arr.map(o=>`<option value="${o[0]}" ${cur===o[0]?'selected':''}>${o[1]}</option>`).join('');
+ pp.innerHTML=`<div class="h" onclick="this.parentNode.classList.toggle('open')"><span>Prototype states</span><span>▾</span></div><div class="b">
+  <label>Data<select id="ppData">${opt([['normal','Up to date'],['stale','Stale (older than one day)'],['first','First update not finished'],['page','Page loading (global)'],['loading','Loading (blocks)'],['error','Load error']],S.data)}</select></label>
+  <label>Viewer and scope<select id="ppScope">${opt([['all','Admin · Entire company'],['branch','Nguyễn Minh Anh · My branches (Sales)'],['none','Manager of no branch · My branches']],S.scope)}</select></label>
+  <label class="ck"><input type="checkbox" id="ppGap" ${S.gaps?'checked':''}> Show GAP marks</label>
+  <label class="ck"><input type="checkbox" id="ppGami" ${S.gamiOff?'checked':''}> Gamification turned off</label>
+  <label class="ck"><input type="checkbox" id="ppExp" ${S.forceExportErr?'checked':''}> Export fails</label>
+  <label class="ck"><input type="checkbox" id="ppSave" ${S.forceSaveErr?'checked':''}> Schedule save fails</label>
+  <label class="ck"><input type="checkbox" id="ppLog" ${S.logEmpty?'checked':''}> Empty activity log</label>
+  <div style="margin-top:10px;color:#A1A5B7">Jump to</div>
+  <a href="#/">Dashboard picker</a><a href="#/org">Organization Report</a><a href="#/org/group/sales">Group detail: Sales</a><a href="#/training">Training Report</a>
+  <a href="#/training/course/c3">Course: Consultative Selling</a><a href="#/training/class/c3-k0">Class detail</a><a href="#/training/test/c4-t2">Test detail: Final Test</a><a href="#/training/test/c3-t0/questions">View by question</a>
+  <a href="#/schedules">Scheduled reports</a><a href="#/roles">Roles and data scope</a><a href="#/log">Activity log</a>
+  <div style="margin-top:8px;color:#A1A5B7;line-height:17px">Try date range 01/10/2026 → 31/10/2026, or 15/06/2026 → 15/07/2026 for the Gamification notes.</div></div>`;
+ if(open)pp.classList.add('open');
+ const $=id=>pp.querySelector(id);
+ $('#ppData').onchange=e=>{S.data=e.target.value;render()};
+ $('#ppScope').onchange=e=>{S.scope=e.target.value;S.draft=empty();S.applied=empty();S.tbl={};render()};
+ $('#ppGap').onchange=e=>{S.gaps=e.target.checked;render()};
+ $('#ppGami').onchange=e=>{S.gamiOff=e.target.checked;render()};
+ $('#ppExp').onchange=e=>{S.forceExportErr=e.target.checked};
+ $('#ppSave').onchange=e=>{S.forceSaveErr=e.target.checked};
+ $('#ppLog').onchange=e=>{S.logEmpty=e.target.checked;render()};
+}
+syncPanel();render();S.data='page';render();setTimeout(()=>{S.data='normal';render()},700); // first load shows the global loading screen
+</script>
+</body>
+</html>
