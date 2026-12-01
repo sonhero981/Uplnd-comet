@@ -115,6 +115,8 @@ input[type=checkbox],input[type=radio]{accent-color:var(--brand);width:16px;heig
 /* links: dark, primary on hover (Class List class name) */
 .clk{cursor:pointer;color:#252F4A}
 .clk:hover{color:var(--brand)!important}
+/* Clickable figures that open a drawer: underlined so people can tell they are clickable (table cells, KPI tiles, status legend) */
+td.num .clk,.kpi .v.clk,.lgd .it b.clk{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .sk{height:22px;border-radius:4px;background:linear-gradient(90deg,rgba(0,0,0,.06) 25%,rgba(0,0,0,.15) 37%,rgba(0,0,0,.06) 63%);background-size:400% 100%;animation:sk 1.4s ease infinite;margin-top:10px}
 @keyframes sk{0%{background-position:100% 50%}100%{background-position:0 50%}}
 /* table (ui-kit 5) */
@@ -675,7 +677,8 @@ function table(id,cols,rows,o={}){
    b+=btn('›',st.page+1,st.page===pages?'dis':'');
    pg=`<div class="pg"><span class="tot">Total ${n0(rs.length)}</span>${b}<span class="sz">${st.size} / page ${I.down}</span></div>`;
   }
-  return `<div class="tw"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>${pg}`;
+  const hint=/<td class="num[^>]*>(?:(?!<\/td>)[\s\S])*class="clk"/.test(body)?`<div class="note">${I.info}<span>Click an underlined number to view details.</span></div>`:'';
+  return `<div class="tw"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>${pg}${hint}`;
  };
  const srch=o.search?`<div class="tsearch">${I.search}<input placeholder="${o.placeholder}" value="${esc(S.q[id]||'')}" data-q="${id}"></div>`:'';
  return `${srch}<div id="t-${id}">${TF[id]()}</div>`;

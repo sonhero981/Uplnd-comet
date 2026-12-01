@@ -1,4 +1,4 @@
-# Proposal: Bộ lọc chung, liên kết chéo, drawer đi sâu và xuất Excel của báo cáo
+# Proposal: Bộ lọc chung, liên kết chéo và drawer đi sâu của báo cáo
 
 PRD: LMS-F003
 
@@ -19,18 +19,11 @@ Change #1 (`dashboard-sis-organization-report`) dựng khung báo cáo, lọc đ
 - **Drawer đi sâu dùng chung (BR8.6):** tổng quát hoá drawer đi sâu của change #1 thành một component chung, gồm:
   - tiêu đề ghi đối tượng và con số;
   - bộ lọc chọn một có All, tuỳ chọn theo cấu hình;
-  - phân trang và nút Export Excel;
+  - phân trang và chỗ cho nút Export Excel ở chân drawer (nút do change `dashboard-sis-report-export` làm);
   - trạng thái trên URL.
 
   Organization Report chuyển sang dùng component này; drawer của Organization Report không có bộ lọc chọn một (bố cục chờ Design PIC chốt, giả định A24). Các màn Training Report dùng nó ở change #3 đến #5.
-- **Xuất Excel (US9):**
-  - Nút Export Excel ở tổng quan, chi tiết nhóm và drawer của Organization Report. Bấm là xuất ngay theo bộ lọc đang áp và đối tượng đang mở, không có lựa chọn.
-  - Màn chờ phủ màn đang xem, chỉ có nút "Cancel"; huỷ hoặc rời trang thì không có file.
-  - Frontend dựng file `.xlsx` từ `GET /reports/export-data`, gồm phần đầu và mọi dòng, giữ nguyên tên cột và giá trị tiếng Việt Backend trả về. Tên file gồm tên loại báo cáo và thời điểm cập nhật.
-  - Nút mờ khi màn rỗng hoặc chưa phụ trách nhánh nào.
-- **Lệch có chủ ý so với PRD:**
-  - Không báo trước vượt giới hạn số dòng (BR9.5, AC9.5), vì Backend không có giới hạn; PRD câu hỏi mở 3 chưa chốt.
-  - Backend ghi nhật ký xuất ngay khi tính xong dữ liệu nếu client còn kết nối. Nếu trình duyệt dựng file lỗi sau đó thì nhật ký vẫn có dòng, trong khi BR9.6 đòi không ghi.
+- **Xuất Excel (US9) đã tách** sang change `dashboard-sis-report-export` vì chờ Backend WP8 (`GET /reports/export-data`, DTO còn trống). Change này vẫn chừa chỗ cho nút xuất ở chân `DrillDrawer`; nút và luồng xuất do change kia làm.
 
 ## Capabilities
 
@@ -38,8 +31,7 @@ Change #1 (`dashboard-sis-organization-report`) dựng khung báo cáo, lọc đ
 
 - `uplnd/dashboard-sis/report-filters`: bộ lọc chung Group, Person, Course, Course category, Class của mọi màn báo cáo: giá trị theo phạm vi xem, cách kết hợp, URL, Clear filters, và quan hệ giữa nhóm đang mở với bộ lọc Group.
 - `uplnd/dashboard-sis/report-cross-link`: liên kết giữa Organization Report và Training Report, giữ bộ lọc và chỉ hiện khi có quyền loại đích.
-- `uplnd/dashboard-sis/report-drill-drawer`: drawer đi sâu dùng chung: tiêu đề, bộ lọc chọn một, phân trang, xuất, trạng thái trên URL.
-- `uplnd/dashboard-sis/report-export`: xuất Excel ở mọi màn, tab và drawer theo bộ lọc đang áp, màn chờ huỷ được, nội dung và tên file.
+- `uplnd/dashboard-sis/report-drill-drawer`: drawer đi sâu dùng chung: tiêu đề, bộ lọc chọn một, phân trang, chỗ cho nút xuất, trạng thái trên URL.
 
 ### Modified Capabilities
 
@@ -49,15 +41,15 @@ Không có spec chính nào trong `openspec/specs/`. Change #1 đang mở với 
 
 - Drawer, nút xuất và liên kết chéo trên từng màn Training Report: change #3 đến #5 gắn vào bằng các component của change này.
 - Bộ lọc và xuất của khối Points và Activity: change #6. Lịch gửi: change #7.
-- Báo trước vượt giới hạn số dòng của file xuất (xem lệch ở trên).
+- Xuất Excel: change `dashboard-sis-report-export`.
 - Mã Backend thuộc `lms-be`.
 
 ## Impact
 
 - **`ops-fe`:**
-  - `features/dashboard/src/report/`: thêm `filters/`, `drill/`, `export/`, `cross-link`; sửa khung báo cáo, `useReportFilters` và các màn Organization Report của change #1;
-  - `apps/ops-fe/src/apis/dashboard-report`: thêm `filter-options`, `export-data`;
+  - `features/dashboard/src/report/`: thêm `filters/`, `drill/`, `cross-link`; sửa khung báo cáo, `useReportFilters` và các màn Organization Report của change #1;
+  - `apps/ops-fe/src/apis/dashboard-report`: thêm `filter-options`;
   - `libs/core` kiểu dữ liệu.
-- **API dùng:** `GET /reports/filter-options` (đã có, WP3.5) và `GET /reports/export-data`. API sau thuộc WP8, chưa có, DTO còn trống.
+- **API dùng:** `GET /reports/filter-options` (đã có, WP3.5).
 - **Thư viện:** `exceljs` `^4.4.0` đã có trong `features/dashboard/package.json`, không thêm thư viện mới.
-- **Phụ thuộc:** change #1 phải build xong phần khung, bộ lọc trên URL và drawer trước; WP4 và WP8 của Backend.
+- **Phụ thuộc:** change #1 phải build xong phần khung, bộ lọc trên URL và drawer trước; WP4 của Backend.
