@@ -1,135 +1,118 @@
-Tech design: /Users/hello/Documents/upbase-sources/uplnd_po_workflow/intents/261112-report-dashboard/inception/tech-design/fe-technical-design.md (bản 0.4) và be-technical-design.md cùng thư mục @ 6edf8ed
+Tech design: /Users/andrewngo/Documents/upbase-resource/uplnd_po_workflow/intents/261112-report-dashboard/inception/tech-design/fe-technical-design.md (bản 0.4) và be-technical-design.md cùng thư mục @ 6edf8ed
 
 # Design
 
 ## Context
 
-Xem proposal.md (Why) và hai delta spec. Change này dựng trên change #3 `dashboard-sis-training-report`:
-- `CoursePage` với mảng cấu hình `courseTabs`;
-- `ClassPage`, các bảng của màn gộp và màn khoá;
-- cấu hình drawer `trainingDrill`;
-- `metrics.ts`;
-- và cơ chế chung của change #1, #2: `DrillDrawer`, `ExportButton`, `ReportShell`, `useReportFilters`, `ProfileLink`.
+Xem proposal.md (Why) và hai delta spec. Đối chiếu lại ngày 2026-12-02 với `ops-fe` `origin/staging` (`aba907ab3`) và `lms-be` `origin/feature/report-dashboard`; bản mở change viết khi WP7 chưa có và code FE chưa có. Hiện trạng đã khác:
 
-Mọi quyết định của các change đó vẫn áp dụng.
+- **Backend WP6 và WP7 đã xong.** Năm route của change này có thật: `lms-be:apps/ops/src/dashboard/training-analytics/dashboard-training-analytics.controller.ts:37,57,81,106,125` (hai route câu hỏi ở dòng 145, 170 thuộc change #5). WP8 (`export-data`) vẫn chưa làm.
+- **FE đã dựng sẵn phần lớn giao diện của change này** (cùng cả phần của change #5) từ nhánh UI trước, gọi API thật qua `ops-fe:apps/ops-fe/src/apis/dashboard-report/DashboardReportTrainingAPI.ts:140-211`: tab By test và By section, `TestDetailPage`, biểu đồ phân bố bằng `recharts`, drawer bài và phần, route chi tiết bài, nút xuất, cột và chỉ số Test pass rate.
+- **Nhưng FE chưa khớp hợp đồng BE thật.** Năm hàm WP7 trả thẳng response BE vào type tạm `ops-fe:libs/core/src/types/dashboard/training-analytics.ts:5` (ghi "bản tạm"), tên trường lệch BE, không có lớp normalize như WP6 (`dashboardReportTrainingNormalize.ts`).
 
-FE tech design 0.4 dùng cho change này: D11 (phân bố điểm bằng `recharts`), D14 (tab trên query; hai tab mới cùng Unit U13 nên không cần cờ lúc chạy), D15 (drawer). Hợp đồng theo BE design trong `lms-be` (`openspec/changes/upbase-221101-report-dashboard/design.md` trên `origin/feature/report-dashboard`):
+Vì vậy change này là **nối FE có sẵn vào BE thật**: viết lớp normalize và sửa các chỗ lệch, không dựng màn mới. Hành vi mô tả trong hai delta spec không đổi.
 
-| Endpoint | Dùng cho | Theo BE design |
+Tên thành phần thật (khác tên ở bản mở change):
+
+| Bản cũ ghi | Thực tế ở `ops-fe` |
+|---|---|
+| `CoursePage`, `courseTabs` | `CourseDetailPage`, `COURSE_TABS` + `COURSE_TAB_API` (`report/training/course/courseTabs.tsx:36-109`) |
+| `ClassPage` | `ClassDetailPage` |
+| `CourseListTable`, `CourseClassesTable`, `CourseGroupsTable` | `TrainingCourseTable`, `CourseClassTable`, `CourseGroupTable` (cột ở `courseColumns.tsx`, `trainingCourseColumns.tsx`) |
+| `metrics.ts` | `report/constants/trainingMetrics.ts` (có `test_pass_rate`, dòng 21) |
+| cấu hình drawer `trainingDrill` | `TrainingDrillHost` + `TestDrillDrawer`, `SectionDrillDrawer` |
+| `CourseTestsTable`, `TestStudentsTable`, `ScoreDistributionChart`, `CourseSectionsTable` | `CourseTestTable`, `TestStudentTable`, `ScoreDistribution`, `CourseSectionTable` |
+| `libs/core/src/types/dashboard-report/` | `libs/core/src/types/dashboard/` |
+
+## Hợp đồng Backend (đã đọc ở `lms-be`)
+
+Chung: `StaffGuard`; quyền Training; 403 ngoài phạm vi, 404 khoá hoặc bài không thuộc tenant hoặc không thuộc khoá, 422 sai tham số. Mọi response có `meta` gồm `as_of`, `state`, `empty_reason`. Điểm là **phần trăm điểm tối đa** (0–100).
+
+| Endpoint | Query | Response |
 |---|---|---|
-| `GET /reports/courses/:id/tests` | Tab By test | Trang bài: loại, ba nhóm, điểm, tỷ lệ đạt, `score_distribution[10]`, số lần làm; sắp, phân trang |
-| `GET /reports/courses/:id/tests/:quiz_id` | Màn chi tiết bài | Dòng của bài và `score_distribution[10]` |
-| `GET /reports/courses/:id/tests/:quiz_id/students` | Danh sách ở màn bài và drawer | `group` (`NOT_ATTEMPTED`, `COMPLETED`, `AWAITING_GRADING`) hoặc `score_bucket` (0–9); không có cả hai là mọi học viên |
-| `GET /reports/courses/:id/sections` | Tab By section | Các phần theo thứ tự và hai dòng `NOT_STARTED_COURSE`, `ALL_SECTIONS_DONE`; không phân trang |
-| `GET /reports/courses/:id/sections/students` | Drawer của phần | `section_id?`, `metric` (`DashboardSectionMetric`) |
-| `export-data` | Xuất | `TRAINING_COURSE_DETAIL` (`tab` `TESTS`, `SECTIONS`), `TRAINING_TEST_DETAIL`, `TRAINING_TEST_STUDENTS`, `TRAINING_SECTION_STUDENTS` |
+| `GET reports/courses/:id/tests` | bộ lọc chung, phân trang, `sort_order`, `sort_by?`: `name`, `quiz_type`, `not_attempted_count`, `completed_count`, `awaiting_grading_count`, `average_score_percentage`, `max_score_percentage`, `min_score_percentage`, `pass_rate`, `average_attempts`; không gửi thì theo thứ tự bài | `{ items: DashboardTestRow[], meta }` |
+| `GET .../tests/:quiz_id` | bộ lọc chung | `{ as_of, state, empty_reason, ..., test: DashboardTestRow \| null }`; **không có `course_id`** |
+| `GET .../tests/:quiz_id/students` | bộ lọc chung, phân trang, `group?` (`NOT_ATTEMPTED`, `COMPLETED`, `AWAITING_GRADING`; không có `ALL`) hoặc `score_bucket?` (0–9); hai tham số loại trừ nhau (cả hai là 422); không sắp | `{ items, meta }`, mỗi người một dòng |
+| `GET .../sections` | bộ lọc chung; không phân trang, không sắp | `{ ..., items: DashboardSectionRow[] }` (không có `meta` phân trang) |
+| `GET .../sections/students` | bộ lọc chung, phân trang, `metric` (bắt buộc; `ALL`, `COMPLETED`, `IN_PROGRESS`, `NOT_STARTED`, `STOPPED`, `NOT_STARTED_COURSE`, `ALL_SECTIONS_DONE`), `section_id` (bắt buộc trừ hai metric cuối) | `{ items, meta }` |
 
-Tỷ lệ đạt đã có trong response của các API WP6 mà change #3 dùng: `training/overview`, `courses`, `courses/:id`, `classes`, `groups`, `classes/:id`. Logic lần được tính và xét đạt (WP2) đã xong. WP7.1 đến WP7.3 chưa làm.
+`DashboardTestRow`: `quiz_id`, `name`, `quiz_type` (`CHAPTER_TEST|MID_TERM_TEST|FINAL_TEST|QUIZ`), `position`, `is_graded`, `has_threshold`, `required_percent_score`, `not_attempted_count`, `completed_count`, `awaiting_grading_count`, `average_score_percentage`, `max_score_percentage`, `min_score_percentage`, `pass_rate`, `average_attempts`, `score_distribution` (`number[10] | null`).
 
-Enum có trên nhánh Backend: `DashboardTestStudentGroup`, `DashboardTestStatus`, `DashboardTestOutcome`, `DashboardSectionMetric`.
+Dòng học viên của bài: `user_id`, `full_name`, `groups[{id,name}]`, `class{id,name,code}`, `status` (`NOT_ATTEMPTED|AWAITING_GRADING|GRADED`), `score_percentage`, `provisional_score_percentage`, `outcome` (`PASSED|FAILED|NOT_APPLICABLE|null`), `attempt_count`. Dòng phần: `row_type` (`SECTION|NOT_STARTED_COURSE|ALL_SECTIONS_DONE`), `section_id`, `name`, `position`, `completed_count`, `in_progress_count`, `not_started_count`, `completion_rate`, `stopped_count`. Dòng học viên của phần: `user_id`, `full_name`, `groups`, `class`, `section_status`, `course_progress`, `is_course_completed`.
+
+Tỷ lệ đạt ở WP6: trường `pass_rate` (kèm `passed_count`, `graded_count`) có ở `training/overview`, `courses`, `courses/:id`, `courses/:id/classes`, `courses/:id/groups`, `classes/:id`; **`training/groups` không có**. `sort_by` là `pass_rate` (không phải `test_pass_rate`) ở `courses`, `classes`, `groups` của khoá. FE đã ánh xạ ở `dashboardReportTrainingNormalize.ts:428`.
 
 ## Goals / Non-Goals
 
 **Goals:**
-- Hai tab mới cắm vào `courseTabs` của change #3 bằng cấu hình.
-- Tỷ lệ đạt thêm vào các bảng và khối của change #3 bằng cách thêm cột và chỉ số, không dựng lại bảng.
+- Mọi màn của hai delta spec chạy đúng với BE thật: không lệch tên trường, không 422, không màn trống do đọc `undefined`.
+- Giữ cấu hình đã có (`COURSE_TABS`, `TrainingDrillHost`, `EXPORT_REQUEST`), chỉ sửa chỗ lệch.
 
 **Non-Goals:**
-- Không làm bảng theo câu hỏi (change #5).
-- Không thêm thư viện biểu đồ mới.
+- Không dựng lại màn đã có; không làm bảng theo câu hỏi (change #5, cũng đã có sẵn FE cần nối riêng).
+- Không thêm thư viện biểu đồ.
 
 ## Decisions
 
-### D1. Tỷ lệ đạt: thêm vào cấu hình, không viết lại
+### D1. Lớp normalize cho WP7, đặt cạnh lớp của WP6
 
-- Thêm chỉ số `test_pass_rate` vào `metrics.ts`, gồm đơn vị phần trăm, không bấm được, và câu tooltip theo PRD US11. Khối chỉ số của màn gộp, màn khoá và màn lớp hiện chỉ số này.
-- Thêm cột Test pass rate vào `CourseListTable`, `CourseClassesTable`, `CourseGroupsTable`. Cột sắp ở server; giá trị `sort_by` lấy theo DTO của WP6.
-- `formatPercent` của change #1 đã đổi `null` thành "No data", nên không cần xử lý riêng.
+- Thêm `normalizeTestRows`, `normalizeTestDetail`, `normalizeTestStudents`, `normalizeSections`, `normalizeSectionStudents` ở `apis/dashboard-report/dashboardReportTrainingNormalize.ts` (hoặc file riêng cùng thư mục) và gọi trong năm hàm của `DashboardReportTrainingAPI.ts`, như WP6.
+- Type tạm `training-analytics.ts` đổi thành type theo BE, bỏ ghi chú "tạm". Ánh xạ đổi tên (`scored`→`is_graded`, `pass_mark`→`has_threshold`+`required_percent_score`, `not_attempted`→`not_attempted_count`, `average_score`→`average_score_percentage`, `class_name`→`class.name`, `result`→`outcome`…) nằm ở lớp normalize; component chỉ biết type FE.
+- Mỗi hàm normalize có kiểm đơn vị với dữ liệu mẫu theo đúng DTO (hai trường hợp không áp dụng, rỗng, null).
 
-### D2. Tab By test
+### D2. "N/A" và "No data" theo cờ của BE
 
-- Thêm `tests` vào `courseTabs` với `exportTab: TESTS`.
-- `CourseTestsTable` dựng trên `Table`, sắp và phân trang ở server, mặc định theo thứ tự bài trong khoá (không gửi `sort_by`).
-- Ô "N/A" và "No data" theo dữ liệu Backend:
-  - Backend trả `null` khi không có dữ liệu, Frontend hiện "No data";
-  - với giá trị không áp dụng, Frontend hiện "N/A" theo cờ hoặc loại bài Backend trả. Tên trường chờ DTO của WP7; xem Open Questions.
-- Tên bài và nút "View details" (`ButtonIcon` hoặc link) mở route chi tiết bài.
+- Bài **không chấm điểm** (`is_graded = false`): điểm trung bình, cao, thấp và phân bố hiện "N/A". Bài **không có ngưỡng** (`has_threshold = false`): Pass rate hiện "N/A".
+- Giá trị `null` khi cờ cho phép áp dụng: "No data". Phân bố của bài có chấm điểm mà chưa ai có điểm là mảng mười số 0: nhận ra bằng tổng bằng 0, hiện "No data".
+- `average_attempts` chỉ có "No data" (null khi chưa ai nộp). Trong danh sách học viên, bài không ngưỡng có `outcome = NOT_APPLICABLE`, hiện "N/A".
+- BE không có `question_type`, `manual_grading`, `has_ungraded_essay`, `max_score`: cột Type hiện nhãn từ `quiz_type`; bỏ chỗ FE dùng các trường đó.
 
-### D3. Màn chi tiết bài: route riêng, giữ bộ lọc và tab khi quay lại
+### D3. Sắp xếp: ánh xạ sort key FE sang BE
 
-- Route: `/operation-dashboard/training/courses/:courseId/tests/:quizId`, bọc như các route Training của change #3.
-- Bấm từ tab By test bằng `navigate`, mang theo query bộ lọc. Back của trình duyệt về lại URL có `?tab=tests`.
-- Breadcrumb: Training Report › khoá › bài; cấp khoá của breadcrumb trỏ về `?tab=tests`.
-- `TestDetailPage` gồm:
-  - khối các con số của bài: `MetricGrid` với cấu hình chỉ số của bài, lấy từ `tests/:quiz_id`;
-  - `ScoreDistributionChart`;
-  - `TestStudentsTable`: danh sách ở trên màn, không phải drawer (BR18.8). Bộ lọc chọn một trên URL (`students_group`), mặc định All, gọi `tests/:quiz_id/students` với `group` hoặc không có;
-  - nút "View by question" trỏ tới route bảng câu hỏi của change #5. Hằng route đặt ở `report/constants/routes.ts`. Trước khi change #5 xong, nút ẩn bằng một hằng, để không trỏ vào trang không tìm thấy.
+- Bảng By test gửi `sort_by` của BE (danh sách ở bảng hợp đồng); FE hiện gửi thẳng `dataIndex` nên sẽ bị 422. Thêm bảng ánh xạ riêng cho `tests` cạnh `trainingSort`.
+- Cột Test pass rate ở bảng khoá, lớp, nhóm gửi `pass_rate`; đã đúng.
 
-### D4. Phân bố điểm bằng `recharts` (FE D11)
+### D4. Màn chi tiết bài không dùng `course_id`
 
-- `ScoreDistributionChart` là một `BarChart` mười cột từ `score_distribution[10]`, nhãn trục "0–10%" … "90–100%", màu cột lấy từ token `var(--up-color-primary)`.
-- Bấm một cột có số lớn hơn 0 thì mở `DrillDrawer` với `score_bucket` là chỉ số cột, không có bộ lọc chọn một.
-- FE D11 ghi chưa kiểm `onClick` của cột trong `recharts` v3. Task 4.2 kiểm điều này trước. Nếu `onClick` không ổn thì thay bằng một hàng mười nút số dưới biểu đồ; bấm nút mở drawer.
-- Bài không chấm điểm không có phân bố: không vẽ biểu đồ, hiện "N/A".
+- Response chi tiết bài không có `course_id`: `TestDetailPage` bỏ phép so `detail.course_id` (`TestDetailPage.tsx:33`). Bài không thuộc khoá do BE trả 404, màn hiện trạng thái không tìm thấy từ lỗi đó. Khối "không có quyền, không có bài" theo `meta.state` và `test: null`.
+- Danh sách học viên dùng `rowKey = user_id` (BE gộp mỗi người một dòng; spec BE nói "mỗi lượt một dòng", lệch code BE, đã ghi ở Open Questions).
+- Bộ lọc chọn một: All là không gửi `group` (BE không nhận `ALL`); chọn một nhóm thì gửi `group` đúng enum; bấm khoảng điểm gửi `score_bucket`, không gửi `group`.
+- Cột Score và Result của danh sách và drawer dùng `AssessmentCell` của change #3 như đã chọn ở bản đầu; `testStudentColumns.tsx` hiện tự vẽ nên đổi sang dùng nó, ánh xạ `status`/`score_percentage`/`outcome` sang `cell` của `AssessmentCell`.
 
-### D5. Tab By section
+### D5. Tab By section: ẩn khi khoá không có phần
 
-- Thêm `sections` vào `courseTabs` với `exportTab: SECTIONS` và điều kiện hiện tab: khoá có phần. Phần này lấy từ response `sections`.
-  - Muốn biết khoá có phần mà không gọi thêm API, có hai cách:
-    - (a) khối chỉ số khoá (`courses/:id`) trả số phần, nếu Backend có;
-    - (b) tab vẫn có trong cấu hình nhưng ẩn sau khi query `sections` trả rỗng.
-  - Chọn (b) khi DTO của WP6 không có số phần, vì không cần đổi API. Đổi lại, tab có thể hiện ra rồi ẩn đi trong lúc tải. Để tránh nháy, query `sections` chạy ngay khi vào màn khoá, không đợi mở tab. Bảng này không phân trang và nhỏ.
-- `CourseSectionsTable` không sắp. Hai dòng cuối vẽ chỉ cột Stopped here. Có ghi chú dưới bảng.
+- BE không trả số phần ở `courses/:id`; chọn (b): query `sections` chạy ngay khi vào màn khoá, tab `sections` ẩn khi `items` rỗng. FE hiện luôn hiện tab với câu "no sections"; đổi sang ẩn để đúng spec (AC19.4). Giữ query chạy sớm để tránh nháy; trong lúc tải, tab ẩn (không hiện rồi biến mất).
+- `normalizeSections` tách `items` thành các dòng `SECTION` và hai dòng cuối theo `row_type`; bảng không sắp, không phân trang.
+- Drawer của phần: `metric` bắt buộc; hai dòng cuối gửi `metric` `NOT_STARTED_COURSE` hoặc `ALL_SECTIONS_DONE` và không gửi `section_id`; "Stopped here" gửi `STOPPED` kèm `section_id`. Bộ lọc chọn một chỉ cho Completed, In progress, Not started.
 
-### D6. Cấu hình drawer
+### D6. Phân bố điểm
 
-| Chỗ bấm | API | Bộ lọc chọn một | Cột |
-|---|---|---|---|
-| Not attempted, Done, Pending grading của một bài | `tests/:quiz_id/students` với `group` | All (không `group`), Not attempted, Done, Pending grading | Full name, Group, Class, Test status, Score, Result, Attempts |
-| Một khoảng của phân bố điểm | Như trên với `score_bucket` | Không | Như trên |
-| Completed, In progress, Not started của một phần | `sections/students` với `section_id`, `metric` | All, Completed, In progress, Not started | Full name, Group, Class, Section status, Course progress |
-| Stopped here của một phần; hai dòng cuối | Như trên với `metric` `STOPPED`, `NOT_STARTED_COURSE`, `ALL_SECTIONS_DONE` | Không | Như trên |
+- `ScoreDistribution` (recharts `^3.1.0`, lock 3.10.0) đã có `onClick` cột và hàng mười số bấm được bên dưới (`ScoreDistribution.tsx:42,48-60`): bỏ phương án "kiểm rồi mới quyết" của bản cũ; chỉ kiểm bằng dữ liệu thật rằng bấm cột mở drawer với `score_bucket` đúng chỉ số.
+- Khoảng 0–9 ứng với `[0,10)` … `[90,100]`; nhãn trục theo đó. Bài không chấm điểm (`score_distribution = null`): "N/A", không vẽ.
 
-Cột Score và Result của học viên dùng lại `AssessmentCell` của change #3, để bốn tình huống hiện giống màn lớp.
+### D7. Xuất (chờ WP8)
 
-### D7. Xuất
-
-| Màn | `screen` |
-|---|---|
-| Tab By test | `TRAINING_COURSE_DETAIL` (`tab: TESTS`) |
-| Tab By section | `TRAINING_COURSE_DETAIL` (`tab: SECTIONS`) |
-| Màn chi tiết bài | `TRAINING_TEST_DETAIL` (`quiz_id`), gồm các con số, phân bố và danh sách theo bộ lọc của danh sách |
-| Drawer của bài | `TRAINING_TEST_STUDENTS` |
-| Drawer của phần | `TRAINING_SECTION_STUDENTS` |
+`EXPORT_REQUEST` đã có đủ `courseDetail`, `testDetail`, `testStudents`, `sectionStudents`, và `ExportButton` đã gắn qua `ReportShell`. Còn các tham số ghi `TODO(be-contract)` (`score_bucket`, `sort_by`); đối chiếu với `DashboardExportQueryDto` khi WP8 có DTO. Không làm trong change này nếu WP8 chưa xong; ghi vào báo cáo verify.
 
 ### Thành phần dùng lại và thành phần mới (ops-fe)
 
-| Nhóm task | Dùng lại | Mới, và lý do |
-|---|---|---|
-| 2 Tỷ lệ đạt | `MetricGrid`, `metrics.ts`, các bảng của change #3 | Không; chỉ thêm cấu hình và cột |
-| 3 Tab By test | `Table`, `courseTabs`, `DrillDrawer`, `Tooltip`, `ButtonIcon` | `CourseTestsTable`: cấu hình cột riêng dựng trên `Table` |
-| 4 Màn chi tiết bài | `ReportShell`, `MetricGrid`, `Table`, `AssessmentCell` (change #3), `BaseBreadCrumbs`, `HookFormRadioGroup` hoặc `BaseSelect` cho bộ lọc chọn một | `TestDetailPage`, `TestStudentsTable`, `ScoreDistributionChart`: repo không có biểu đồ phân bố bấm được; dùng `recharts` đã có |
-| 5 Tab By section | `Table`, `courseTabs`, `DrillDrawer` | `CourseSectionsTable`: hai dòng cuối có cấu trúc riêng |
-
-Không màu cứng; màu biểu đồ lấy từ token của repo (FE D17).
+Không có thành phần mới. Dùng lại: `COURSE_TABS`, `CourseTestTable`, `TestDetailPage`, `TestStudentTable`, `ScoreDistribution`, `CourseSectionTable`, `TrainingDrillHost`, `AssessmentCell`, `ReportShell`, `ExportButton`, `Table`, `BaseBadge`, `Tooltip`. Thay đổi là sửa component và thêm lớp normalize. Không màu cứng (FE D17).
 
 ## Risks / Trade-offs
 
-- [WP7.1 đến WP7.3 chưa có, DTO trống] → Kiểu tạm ở `training-analytics.ts`. Task 1.2 đối chiếu khi có DTO. Nhóm 3 đến 5 chờ WP7.
-- [Tên trường cho "không áp dụng" của từng cột chưa rõ] → D2 dựa vào cờ hoặc loại bài Backend trả. Hỏi Backend (Open Questions).
-- [`recharts` v3 có thể không bắt `onClick` của cột như mong muốn] → Có phương án thay ở D4.
-- [Tab By section nháy khi khoá không có phần] → Query `sections` chạy ngay khi vào màn khoá (D5).
-- [Lối "View by question" trỏ tới màn của change #5] → Ẩn bằng hằng cho tới khi change #5 xong.
-- [PRD câu hỏi mở 10, 11, 13 (ngưỡng đạt theo cấp nào, điểm bài Mixed, số lần làm của Quiz) chưa trả lời] → Là phần tính của Backend; Frontend hiện số Backend trả. Ghi vào báo cáo verify.
-- [Codekb `ops-fe` STALE] → Dẫn chiếu đã đọc lại trên `origin/staging`.
+- [Chưa chạy các màn này với BE thật, lỗi lệch có thể nhiều hơn danh sách đã suy ra từ mã] → Nhóm 2 của tasks chạy từng màn với tài khoản thật và ghi từng lỗi.
+- [Tab By section ẩn đi trong lúc tải làm người dùng không thấy tab] → Chỉ hiện sau khi query trả; chấp nhận, phù hợp spec.
+- [Drawer cột "Điểm trắc nghiệm tạm" (`provisional_score_percentage`) có ở BE nhưng chưa có trong spec FE] → Không hiện cột; hỏi Design PIC (Open Questions).
+- [Spec BE nói mỗi lượt một dòng, code BE gộp mỗi người một dòng] → FE theo code BE; báo Backend.
+- [PRD câu hỏi mở 10, 11, 13 chưa trả lời] → Phần tính của Backend; FE hiện số BE trả. Ghi vào báo cáo verify.
+- [Codekb `ops-fe` STALE] → Đã đọc lại trên `origin/staging`.
 
 ## Migration Plan
 
-Không có dữ liệu cần chuyển. Phát hành cùng hoặc sau change #3, khi WP6, WP7 và WP8 đã lên cùng môi trường. Rollback là revert nhánh `ops-fe` của change.
+Không có dữ liệu cần chuyển. Phát hành khi WP6, WP7 đã lên cùng môi trường (đã có trên nhánh BE). Rollback là revert nhánh `ops-fe` của change.
 
 ## Open Questions
 
-- Backend: trong response của `tests` và `tests/:quiz_id`, trường nào cho biết một ô là "không áp dụng" (bài không chấm điểm, bài không có ngưỡng), khác với `null` là "không có dữ liệu"?
-- Backend: `courses/:id` có trả số phần của khoá không, để ẩn tab By section mà không cần gọi `sections` trước (D5)?
-- Design PIC: dạng hiển thị phân bố điểm (FE D11) và vị trí lối "View by question".
+- Design PIC: có hiện "Điểm trắc nghiệm tạm" trong danh sách học viên của bài không; dạng hiển thị phân bố điểm (FE D11).
+- Backend: spec nói danh sách học viên mỗi lượt một dòng, code gộp mỗi người một dòng; bản nào đúng.
+- Đã trả lời từ BE: "không áp dụng" khác "không có dữ liệu" bằng hai cờ `is_graded`, `has_threshold` (D2); `courses/:id` không trả số phần (D5 chọn (b)).

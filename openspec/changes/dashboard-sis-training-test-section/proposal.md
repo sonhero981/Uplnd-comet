@@ -10,7 +10,9 @@ Change #3 cho L&D xem một khoá theo lớp và theo nhóm, nhưng chưa trả 
 
 Tỷ lệ đạt bài kiểm tra cũng là chỉ số để nhận diện lớp và nhóm cần hỗ trợ.
 
-Đây là change #4 trong 7 change của LMS-F003 (batch `lms-f003-report-dashboard`), gồm Unit U13. Change dựng trên change #3 (màn khoá với các tab theo cấu hình, màn lớp) và cơ chế chung của change #1, #2. Frontend gọi API thật của `lms-be`; Backend làm theo flow riêng (change `upbase-221101-report-dashboard`).
+Đây là change #4 trong 7 change của LMS-F003 (batch `lms-f003-report-dashboard`), gồm Unit U13. Change dựng trên change #3 (đã archive) và cơ chế chung của change #1, #2. Frontend gọi API thật của `lms-be`; Backend làm theo flow riêng (change `upbase-221101-report-dashboard`).
+
+**Cập nhật 2026-12-02:** Backend WP6 và WP7 đã xong, và giao diện của change này đã có sẵn trên `ops-fe` `staging` (dựng từ nhánh UI trước) nhưng chưa khớp hợp đồng BE thật. Phạm vi thực tế của change là nối giao diện có sẵn vào BE thật (lớp chuyển đổi, sửa tên trường, tham số sắp, màn chi tiết bài), giữ nguyên hành vi trong hai delta spec. Xem design.md.
 
 ## What Changes
 
@@ -60,11 +62,11 @@ Không có spec chính nào trong `openspec/specs/`. Change này thêm vào các
 ## Impact
 
 - **`ops-fe`:**
-  - `features/dashboard/src/report/training/`: thêm `tests/`, `sections/`, `pass-rate`; sửa cấu hình `courseTabs`, `metrics.ts`, các bảng của change #3;
-  - route chi tiết bài;
-  - `DashboardReportAPI` và `libs/core` kiểu dữ liệu.
+  - `features/dashboard/src/report/training/`: sửa tab By test, By section, màn chi tiết bài, drawer, biểu đồ phân bố và các bảng đã có;
+  - `apis/dashboard-report/`: thêm lớp chuyển đổi cho WP7;
+  - `libs/core/src/types/dashboard/training-analytics.ts`: kiểu theo DTO thật.
 - **API dùng:**
-  - WP7.1 đến WP7.3 của Backend, chưa có: `GET /reports/courses/:id/tests`, `/tests/:quiz_id`, `/tests/:quiz_id/students`, `/sections`, `/sections/students`;
+  - WP7.1 đến WP7.5 của Backend (đã có): `GET /reports/courses/:id/tests`, `/tests/:quiz_id`, `/tests/:quiz_id/students`, `/sections`, `/sections/students`;
   - trường tỷ lệ đạt trong các API WP6 của change #3.
 - **Thư viện:** `recharts` `^3.1.0` đã có trong `features/dashboard/package.json`, không thêm thư viện mới.
-- **Phụ thuộc:** change #3 build xong màn khoá và màn lớp; WP6, WP7, WP8 của Backend.
+- **Phụ thuộc:** WP6, WP7 của Backend (đã xong); WP8 cho nút xuất (chưa có).
