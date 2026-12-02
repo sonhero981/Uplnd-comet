@@ -60,7 +60,7 @@ Không có spec chính nào trong `openspec/specs/`. Change này dùng các capa
   - route và menu;
   - `apps/ops-fe/src/apis/dashboard-report`: thêm các endpoint Training;
   - `libs/core` kiểu dữ liệu.
-- **API dùng (WP6 của Backend, chưa có, DTO còn trống):**
+- **API dùng (WP6 của Backend, đã có trên `lms-be` `origin/feature/report-dashboard`, DTO ở `libs/interface/src/lib/dto/dashboard/training/`):**
   - `GET /reports/training/overview`, `/reports/training/groups`, `/reports/courses`, `/reports/training/drilldown`;
   - `GET /reports/courses/:id`, `/reports/courses/:id/classes`, `/reports/courses/:id/groups`;
   - `GET /reports/classes/:id`.

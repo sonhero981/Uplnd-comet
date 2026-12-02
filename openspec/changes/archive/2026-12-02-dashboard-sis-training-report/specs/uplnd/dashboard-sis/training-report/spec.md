@@ -137,7 +137,7 @@ Cạnh tiêu đề các cột bài kiểm tra SHALL có tooltip "Passed and Fail
 - **THEN** tooltip hiện câu ghi chú trên
 
 ### Requirement: Liên kết từ một khoá sang Organization Report
-Màn một khoá SHALL có liên kết "View groups and people in Organization Report" mở Organization Report với bộ lọc Course là khoá đó cùng mọi bộ lọc khác đang áp, chỉ khi người xem có quyền Organization Report. Nguồn: BR8.2, US8 bảng giao diện.
+Màn một khoá SHALL có liên kết "Groups and people assigned to this course →" (nằm ở thẻ tiêu đề của khoá, theo prototype) mở Organization Report với bộ lọc Course là khoá đó cùng mọi bộ lọc khác đang áp, chỉ khi người xem có quyền Organization Report. Nguồn: BR8.2, US8 bảng giao diện.
 
 #### Scenario: Có quyền Organization Report
 - **WHEN** người xem có cả hai quyền, đang ở khoá K với Date range tháng 10/2026, bấm liên kết
