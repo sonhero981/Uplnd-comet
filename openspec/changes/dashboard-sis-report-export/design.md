@@ -1,3 +1,9 @@
+---
+comet_change: dashboard-sis-report-export
+role: technical-design
+canonical_spec: openspec
+---
+
 Tech design: /Users/hello/Documents/upbase-sources/uplnd_po_workflow/intents/261112-report-dashboard/inception/tech-design/fe-technical-design.md (bản 0.4) và be-technical-design.md cùng thư mục @ 6edf8ed
 
 # Design
@@ -9,6 +15,21 @@ Xem `proposal.md` và spec `report-export`. Change này tách ra từ `dashboard
 Hợp đồng Backend (`lms-be`, `openspec/changes/upbase-221101-report-dashboard/` trên `origin/feature/report-dashboard`): `GET /reports/export-data` (WP8) **chưa làm, DTO còn trống**. Frontend dựa vào mô tả: query `screen` (`ORG_OVERVIEW`, `ORG_GROUP_DETAIL`, `ORG_DRILLDOWN` …), `id?`, `metric?`, `group_id?`, các bộ lọc; phản hồi `{header, sections[]}`; nhật ký `EXPORT` do Backend ghi. Hiện trạng `ops-fe`: `exceljs ^4.4.0` có ở `features/dashboard/package.json`; nhánh UI `origin/feat/ui-report-dashboard` đã có bản dùng dữ liệu giả của `report/export/*` (`useExport`, `ExportButton`, `ExportWaitModal`, `exportRequests`, `workbook.ts`), nên change này nối bản đó vào API thật.
 
 Quy tắc dùng chung: kiểm bằng `lint:changed`, typecheck giới hạn, hook design-system; không màu cứng; mỗi tệp dưới 300 dòng; chữ trên màn bằng tiếng Anh từ `constants/labels.ts`, còn nội dung file giữ tiếng Việt Backend trả.
+
+**Hiện trạng đã đọc lại ngày 2026-12-02 (thay cho phần "chưa có" ở bản mở change):**
+
+- **Backend WP8 vẫn chưa làm**: `libs/interface/src/lib/dto/dashboard/export/index.ts` còn `export {}`, `DashboardExportModule` còn rỗng. Spec Backend (`lms-be` `openspec/changes/upbase-221101-report-dashboard/specs/report/export/spec.md`) nói API trả "mọi dòng, **không phân trang**", ghi nhật ký `EXPORT` sau khi tính xong chỉ khi socket của request chưa đóng, và nhận sắp xếp theo từng bảng bằng cặp có tiền tố (`group`, `course`, `member`, `activity_group`, `activity_member`) thay vì một cặp `sort_by`, `sort_order`.
+- **Giao diện xuất đã có sẵn ở `ops-fe`** (từ nhánh UI, dữ liệu giả, đã gắn vào `ReportShell` và `DrillDrawer`): `features/dashboard/src/report/export/{ExportButton,ExportWaitModal,useExport,exportRequests,exportScreenLabels,exportErrors,workbook}`, kiểu `libs/core/src/types/dashboard/export.ts`, `DashboardReportAPI.getExportData` (gọi `fetcher('reports/export-data')` thẳng), dữ liệu giả ở `report/mock/export/`. Vì vậy việc của change là **đưa phần có sẵn khớp spec và design (D1 đến D4)**, không dựng mới.
+
+| Chỗ | Hiện trạng ở `ops-fe` | Cần theo design và spec |
+|---|---|---|
+| Lấy dữ liệu | `useExport` gọi `getExportData` đúng một lần, không có `page_index`, `page_size` | Vòng gọi từng trang 1.000 dòng tới hết, ghép theo thứ tự, `header` lấy từ trang đầu (D1) |
+| Tính nhất quán | Không kiểm `as_of` | Dừng và báo lỗi nếu `as_of` đổi giữa các trang (D1) |
+| Màn chờ | Chỉ vòng quay và Cancel | Thêm tiến độ theo số trang (D2) |
+| Giới hạn dòng | `EXPORT_ROW_LIMIT = 50_000`, mã giả `422|650099`, toast `tooLarge` | Bỏ cả ba: không đặt trần tổng (D1, PRD BR9.5 còn là đề xuất) |
+| Danh sách người của khối | `ExportButton` chưa có ở `ActivityPeopleTable`; `exportRequests` chưa có hàm cho `ORG_ACTIVITY_MEMBERS` | Tasks 1.6 và 1.7 (chuyển từ change Activity) |
+| Tên tham số sắp xếp | Một cặp `sort_by`, `sort_order` | Backend nhận cặp có tiền tố theo bảng (xem trên): đối chiếu khi WP8 có DTO |
+| Phân trang | FE đã chốt 1.000 dòng mỗi lần (quyết định của người giao việc) | **Xung đột với spec Backend "không phân trang"**: cần Backend chọn (xem Open Questions) |
 
 ## Goals / Non-Goals
 
@@ -61,6 +82,9 @@ Prototype `docs/prototype/report-dashboard/index-color.html`: nút Export Excel 
 Không có dữ liệu cần chuyển. Phát hành sau change #2 và khi WP8 đã lên cùng môi trường; rollback là revert nhánh `ops-fe`.
 
 ## Open Questions
+
+- **Xung đột cần chốt với Backend (Cường, Việt):** spec Backend của `export-data` nói trả mọi dòng không phân trang, còn FE đã chốt lấy từng trang 1.000 dòng rồi ghép (D1). Hai cách: (a) Backend thêm `page_index`, `page_size`, `as_of` ở mọi trang và ghi nhật ký `EXPORT` một lần cho cả lượt xuất, hoặc (b) Backend trả đủ một lần và FE bỏ vòng trang (D1 đổi, giữ tiến độ bằng trạng thái "đang chuẩn bị"). Design này làm theo (a); nếu Backend chọn (b) thì D1 và task 1.3 sửa lại.
+- Backend: tên cặp sắp xếp có tiền tố theo bảng (`group`, `course`, `member`, `activity_group`, `activity_member`) và việc `export-data` nhận `only_active` cho `ORG_ACTIVITY_MEMBERS`.
 
 - Backend: `export-data` có nhận `page_index`, `page_size` (FE dùng 1.000) và trả `as_of` ở mọi trang không; nhật ký `EXPORT` chỉ ghi một lần cho cả lượt xuất?
 - Backend: tên trường chính xác của `header` và `sections`, và trường cho tên dashboard và thời điểm cập nhật dùng đặt tên file.
