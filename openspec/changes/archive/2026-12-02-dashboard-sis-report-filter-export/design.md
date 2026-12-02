@@ -2,6 +2,8 @@
 comet_change: dashboard-sis-report-filter-export
 role: technical-design
 canonical_spec: openspec
+archived-with: 2026-12-02-dashboard-sis-report-filter-export
+status: final
 ---
 
 Tech design: /Users/hello/Documents/upbase-sources/uplnd_po_workflow/intents/261112-report-dashboard/inception/tech-design/fe-technical-design.md (bản 0.4) và be-technical-design.md cùng thư mục @ 6edf8ed

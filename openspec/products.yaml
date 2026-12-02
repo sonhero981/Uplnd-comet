@@ -72,3 +72,6 @@ products:
           report-shell: { repos: [ops-fe], features: [LMS-F003] }
           organization-report: { repos: [lms-be, ops-fe], features: [LMS-F003] }
           report-audit-log: { repos: [lms-be, ops-fe], features: [LMS-F003] }
+          report-filters: { repos: [lms-be, ops-fe], features: [LMS-F003] }
+          report-cross-link: { repos: [ops-fe], features: [LMS-F003] }
+          report-drill-drawer: { repos: [ops-fe], features: [LMS-F003] }

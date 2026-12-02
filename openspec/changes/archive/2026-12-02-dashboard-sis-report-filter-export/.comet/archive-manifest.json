@@ -1,0 +1,46 @@
+{
+  "schema": "comet.classic.archive-manifest.v2",
+  "execution": {
+    "workflow": {
+      "id": "comet-classic-full",
+      "version": "2",
+      "hash": "08a37da55de2d83a334a9188a4996434122fbe4f2a8102316db53ace476f73d1"
+    },
+    "runId": "dashboard-sis-report-filter-export",
+    "actionId": "dashboard-sis-report-filter-export:46",
+    "attempt": 1,
+    "inputHash": "9ad59025d99b8f9b81e1e0a335e633695b4e97f5d44b39c34a9c772fb89f1613",
+    "claimToken": "portable-198cc462ffd94a059ad45f5b7d69aa5547fa5a8058a1cb0f2166492d3bfed7f9"
+  },
+  "activeRef": "openspec/changes/dashboard-sis-report-filter-export",
+  "archiveRef": "openspec/changes/archive/2026-12-02-dashboard-sis-report-filter-export",
+  "stateRef": "openspec/changes/archive/2026-12-02-dashboard-sis-report-filter-export/comet-state.yaml",
+  "paths": [
+    "docs/superpowers/plans/dashboard-sis-report-filter-export.md",
+    "openspec/changes/archive/2026-12-02-dashboard-sis-report-filter-export/.comet/archive-requirements.json",
+    "openspec/changes/archive/2026-12-02-dashboard-sis-report-filter-export/.openspec.yaml",
+    "openspec/changes/archive/2026-12-02-dashboard-sis-report-filter-export/assignees.yaml",
+    "openspec/changes/archive/2026-12-02-dashboard-sis-report-filter-export/design.md",
+    "openspec/changes/archive/2026-12-02-dashboard-sis-report-filter-export/jira.yaml",
+    "openspec/changes/archive/2026-12-02-dashboard-sis-report-filter-export/proposal.md",
+    "openspec/changes/archive/2026-12-02-dashboard-sis-report-filter-export/specs/uplnd/dashboard-sis/report-cross-link/spec.md",
+    "openspec/changes/archive/2026-12-02-dashboard-sis-report-filter-export/specs/uplnd/dashboard-sis/report-drill-drawer/spec.md",
+    "openspec/changes/archive/2026-12-02-dashboard-sis-report-filter-export/specs/uplnd/dashboard-sis/report-filters/spec.md",
+    "openspec/changes/archive/2026-12-02-dashboard-sis-report-filter-export/tasks.md",
+    "openspec/specs/uplnd/dashboard-sis/report-cross-link/spec.md",
+    "openspec/specs/uplnd/dashboard-sis/report-drill-drawer/spec.md",
+    "openspec/specs/uplnd/dashboard-sis/report-filters/spec.md"
+  ],
+  "sourcePaths": [
+    "openspec/changes/dashboard-sis-report-filter-export/.comet/archive-requirements.json",
+    "openspec/changes/dashboard-sis-report-filter-export/.openspec.yaml",
+    "openspec/changes/dashboard-sis-report-filter-export/assignees.yaml",
+    "openspec/changes/dashboard-sis-report-filter-export/design.md",
+    "openspec/changes/dashboard-sis-report-filter-export/jira.yaml",
+    "openspec/changes/dashboard-sis-report-filter-export/proposal.md",
+    "openspec/changes/dashboard-sis-report-filter-export/specs/uplnd/dashboard-sis/report-cross-link/spec.md",
+    "openspec/changes/dashboard-sis-report-filter-export/specs/uplnd/dashboard-sis/report-drill-drawer/spec.md",
+    "openspec/changes/dashboard-sis-report-filter-export/specs/uplnd/dashboard-sis/report-filters/spec.md",
+    "openspec/changes/dashboard-sis-report-filter-export/tasks.md"
+  ]
+}

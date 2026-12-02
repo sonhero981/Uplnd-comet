@@ -2,6 +2,7 @@
 change: dashboard-sis-report-filter-export
 design-doc: openspec/changes/dashboard-sis-report-filter-export/design.md
 base-ref: bc3a5d9a2f79ad5ba3561378ae067b6b62d274e6
+archived-with: 2026-12-02-dashboard-sis-report-filter-export
 ---
 
 # Bộ lọc chung, liên kết chéo, drawer và xuất Excel: kế hoạch thực hiện
@@ -20,7 +21,8 @@ base-ref: bc3a5d9a2f79ad5ba3561378ae067b6b62d274e6
 
 ## Nền tảng và nhánh làm việc
 
-- Repo làm việc: `E:\Upbase-comet\ops-fe` (đang ở `main`). **Tham chiếu UI đã làm:** nhánh `origin/feat/ui-report-dashboard` (commit `5163b8148`, dữ liệu giả) và prototype `docs/prototype/report-dashboard/index-color.html` của repo spec. Task bám các tệp tương ứng của nhánh đó (`filters/ReportFilterBar.tsx`, `filters/OptionFilter.tsx`, `filters/usePendingFilters.ts`, `drill/DrillDrawer.tsx`, `export/*`, `utils/crossLinks.ts`, `constants/routes.ts`).
+- **Nhánh làm việc chính thức: `feature/report-dashboard`** (quyết định 2026-12-01; đã gộp code của change này và của Training Report). Chỉ làm và đẩy trên nhánh này, đẩy thường, không force; `feat/report-filter-export` đã đóng băng (cùng commit `24db2fb27`), không đẩy vào đó. Các đoạn dưới nói tách nhánh từ `origin/feat/ui-report-dashboard` là bối cảnh lúc mở change.
+- Repo làm việc: `E:\Upbase-comet\ops-fe`. **Tham chiếu UI đã làm:** nhánh `origin/feat/ui-report-dashboard` (commit `5163b8148`, dữ liệu giả) và prototype `docs/prototype/report-dashboard/index-color.html` của repo spec. Task bám các tệp tương ứng của nhánh đó (`filters/ReportFilterBar.tsx`, `filters/OptionFilter.tsx`, `filters/usePendingFilters.ts`, `drill/DrillDrawer.tsx`, `export/*`, `utils/crossLinks.ts`, `constants/routes.ts`).
 - Trước task 1.1 người thực hiện phải chốt với người giao việc nền tảng: tạo nhánh làm việc từ `origin/feat/ui-report-dashboard` (đã có sẵn khung `ReportShell`, `useReportFilters`, `DashboardReportAPI` mà change #1 phải cung cấp), hay chờ change #1. Mặc định trong plan: **nhánh mới tách từ `origin/feat/ui-report-dashboard`**, và mọi tệp đã có thì sửa cho khớp design, không viết song song.
 - Mọi agent vào `ops-fe` đọc trước, theo thứ tự: `.claude/CLAUDE.md`, `.claude/rules/05-ui-and-styling.md`, `.claude/inventory/01-ui.md`, rồi `docs/codekb/ops-fe/architecture.md`, `code-structure.md` ở repo spec (codekb `STALE`, chỉ là gợi ý). Tìm component có sẵn trước khi viết UI (`grep` hoặc `codegraph_search -p E:\Upbase-comet\ops-fe`), dùng wrapper `@ops/ui` trước `antd` thô, không màu cứng, chỉ tạo component mới khi không có cái nào hợp và ghi lý do vào ghi chú task.
 
