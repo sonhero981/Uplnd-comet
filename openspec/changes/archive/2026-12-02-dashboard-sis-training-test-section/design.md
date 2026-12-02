@@ -1,3 +1,7 @@
+---
+archived-with: 2026-12-02-dashboard-sis-training-test-section
+status: final
+---
 Tech design: /Users/andrewngo/Documents/upbase-resource/uplnd_po_workflow/intents/261112-report-dashboard/inception/tech-design/fe-technical-design.md (bản 0.4) và be-technical-design.md cùng thư mục @ 6edf8ed
 
 # Design

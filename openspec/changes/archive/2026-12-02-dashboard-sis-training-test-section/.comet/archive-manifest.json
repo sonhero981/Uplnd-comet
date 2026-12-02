@@ -1,0 +1,43 @@
+{
+  "schema": "comet.classic.archive-manifest.v2",
+  "execution": {
+    "workflow": {
+      "id": "comet-classic-full",
+      "version": "2",
+      "hash": "7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe"
+    },
+    "runId": "dashboard-sis-training-test-section",
+    "actionId": "dashboard-sis-training-test-section:19",
+    "attempt": 1,
+    "inputHash": "cf11cee8a44269387d1d831e804a3356a65c78e622a16d175718e00634cb2d72",
+    "claimToken": "portable-41a0c23c70fa33aaf994ba0ba9c45669f393bb16020f4a066e821497a6b988cb"
+  },
+  "activeRef": "openspec/changes/dashboard-sis-training-test-section",
+  "archiveRef": "openspec/changes/archive/2026-12-02-dashboard-sis-training-test-section",
+  "stateRef": "openspec/changes/archive/2026-12-02-dashboard-sis-training-test-section/comet-state.yaml",
+  "paths": [
+    "docs/superpowers/plans/2026-12-02-dashboard-sis-training-test-section.md",
+    "openspec/changes/archive/2026-12-02-dashboard-sis-training-test-section/.comet/archive-requirements.json",
+    "openspec/changes/archive/2026-12-02-dashboard-sis-training-test-section/.openspec.yaml",
+    "openspec/changes/archive/2026-12-02-dashboard-sis-training-test-section/assignees.yaml",
+    "openspec/changes/archive/2026-12-02-dashboard-sis-training-test-section/design.md",
+    "openspec/changes/archive/2026-12-02-dashboard-sis-training-test-section/jira.yaml",
+    "openspec/changes/archive/2026-12-02-dashboard-sis-training-test-section/proposal.md",
+    "openspec/changes/archive/2026-12-02-dashboard-sis-training-test-section/specs/uplnd/dashboard-sis/training-pass-rate/spec.md",
+    "openspec/changes/archive/2026-12-02-dashboard-sis-training-test-section/specs/uplnd/dashboard-sis/training-test-report/spec.md",
+    "openspec/changes/archive/2026-12-02-dashboard-sis-training-test-section/tasks.md",
+    "openspec/specs/uplnd/dashboard-sis/training-pass-rate/spec.md",
+    "openspec/specs/uplnd/dashboard-sis/training-test-report/spec.md"
+  ],
+  "sourcePaths": [
+    "openspec/changes/dashboard-sis-training-test-section/.comet/archive-requirements.json",
+    "openspec/changes/dashboard-sis-training-test-section/.openspec.yaml",
+    "openspec/changes/dashboard-sis-training-test-section/assignees.yaml",
+    "openspec/changes/dashboard-sis-training-test-section/design.md",
+    "openspec/changes/dashboard-sis-training-test-section/jira.yaml",
+    "openspec/changes/dashboard-sis-training-test-section/proposal.md",
+    "openspec/changes/dashboard-sis-training-test-section/specs/uplnd/dashboard-sis/training-pass-rate/spec.md",
+    "openspec/changes/dashboard-sis-training-test-section/specs/uplnd/dashboard-sis/training-test-report/spec.md",
+    "openspec/changes/dashboard-sis-training-test-section/tasks.md"
+  ]
+}
