@@ -10,6 +10,9 @@ Mọi nhóm làm ở `ops-fe`, trên nhánh của change #2 `dashboard-sis-repor
 - [ ] 1.4 Gắn nút xuất vào tổng quan (`ORG_OVERVIEW`), chi tiết nhóm (`ORG_GROUP_DETAIL`) và `DrillDrawer` (`ORG_DRILLDOWN` kèm `metric`, `group_id`) qua `exportRequests.ts`; kiểm AC9.1 (file đủ 45 dòng của 3 trang kèm bộ lọc và khoảng ngày) và AC9.7 (xoá bộ lọc ở chi tiết nhóm rồi xuất vẫn là nhóm đó)
 - [ ] 1.5 Kiểm nhật ký: xuất thành công thì màn Activity log của change #1 có dòng Export file; xuất rồi bấm Cancel thì không có dòng mới (AC9.3, AC9.8)
 
+- [ ] 1.6 Gắn `ExportButton` vào danh sách người của khối Points và Activity (`report/activity/ActivityPeopleTable.tsx`, `ORG_ACTIVITY_MEMBERS` kèm `group_id`, `group_ids`, `user_ids`, `date_from`, `date_to` và `only_active` khi đang lọc People with Points or Activities); kiểm file khi đang lọc có đúng số người có hoạt động (chuyển từ task 4.1 của change `dashboard-sis-organization-activity`, chờ WP8)
+- [ ] 1.7 Kiểm file xuất của tổng quan và chi tiết nhóm có phần Points và Activity theo khoảng đang áp, hoặc "Mọi thời gian" khi không lọc (AC9.1, AC9.7) (chuyển từ task 4.2 của change `dashboard-sis-organization-activity`, chờ WP8)
+
 ## 2. [ops-fe] Kiểm tra tích hợp
 
 - [ ] 2.1 Tài khoản My branches xuất ở tổng quan, mở file kiểm không có người ngoài nhánh hay chính người xuất (AC9.2)

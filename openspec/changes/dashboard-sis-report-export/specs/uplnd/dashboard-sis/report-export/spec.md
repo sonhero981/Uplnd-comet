@@ -59,3 +59,10 @@ Lấy dữ liệu hoặc dựng file lỗi SHALL đóng màn chờ, không tải
 #### Scenario: Hệ thống trả lỗi
 - **WHEN** yêu cầu lấy dữ liệu xuất bị lỗi
 - **THEN** màn chờ đóng, không có file, và màn báo "Couldn't export the file. Please try again."
+
+### Requirement: Xuất danh sách người của khối Points và Activity
+Danh sách người của khối Points và Activity của Organization Report SHALL có nút Export Excel theo cách xuất chung, theo khoảng, nhóm đang mở, bộ lọc Group, Person và trạng thái lọc People with Points or Activities đang áp. Nguồn: BR9.1, BR21.7 (chuyển từ change `dashboard-sis-organization-activity`).
+
+#### Scenario: Xuất khi đang lọc người có hoạt động
+- **WHEN** danh sách đang lọc còn 3 người và người xem bấm "Export Excel" của danh sách
+- **THEN** file có đúng 3 dòng đó

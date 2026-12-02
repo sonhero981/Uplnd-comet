@@ -26,7 +26,7 @@ archived: true
 bound_branch: feature/report-dashboard
 run_checkpoint:
   schema: comet.workflow-run-checkpoint.v2
-  hash: 4c342e8f73e622e0f384813bec977a8c590d917336aa61d31bd6ad8862ec7d87
+  hash: efc985fd2fbcbf2e780425c4126afc538511b4751b5c6abf74fc7ac556143a17
   run:
     protocolVersion: 1
     schemaVersion: 1
@@ -35,9 +35,9 @@ run_checkpoint:
     workflow:
       id: comet-classic-full
       version: "2"
-      hash: 08a37da55de2d83a334a9188a4996434122fbe4f2a8102316db53ace476f73d1
+      hash: 9a5a8f81904b36cc42a4b643467077394002cf7ca70a77fafb52210ad3d58d04
     definitionHashes:
-      '["comet-classic-full","2"]': 08a37da55de2d83a334a9188a4996434122fbe4f2a8102316db53ace476f73d1
+      '["comet-classic-full","2"]': 9a5a8f81904b36cc42a4b643467077394002cf7ca70a77fafb52210ad3d58d04
     initialStateHash: 7fe8adfbc8cf4db70e53118202681193241044f1168864e92f9704b7a21dbb31
     input:
       change: dashboard-sis-report-filter-export
@@ -76,7 +76,7 @@ run_checkpoint:
       verifyResult: pass
       workflow: full
     status: running
-    sequence: 47
+    sequence: 50
     actions:
       - attempt: 1
         claim:
@@ -1568,6 +1568,169 @@ run_checkpoint:
           outputs: {}
         inputHash: c2a115e3207c9455e5141a2e8b960bb9a149a6f24bebdd2039a542b78e486233
         protocolVersion: 1
+        reason: 命令 repair-delivery 已取代待执行 Action
+        receipts: []
+        reconciliations: []
+        ref: comet-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-report-filter-export
+        status: cancelled
+        stepId: full.archive.deliver
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-check
+          token: portable-e05ff72fdfbfe16dd7374f09d04d9a937527febe379d908951b59db5b337233d
+        executionOrigin:
+          workflow:
+            hash: 9a5a8f81904b36cc42a4b643467077394002cf7ca70a77fafb52210ad3d58d04
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-report-filter-export:48
+        input:
+          activation:
+            deliveryRepair:
+              archiveActionId: dashboard-sis-report-filter-export:46
+              checkActionId: dashboard-sis-report-filter-export:45
+              checkpointHash: 5feeed2dba2dcc89301cd76311f861df1e3d35f16e81b2e1e9c45988e23f8f73
+              reports:
+                checks:
+                  - name: delivery-commit-scope
+                    note: Commit 01232f1 đã đẩy lên origin feature/report-dashboard; gồm thư mục
+                      archive, spec chính report-filters, report-cross-link,
+                      report-drill-drawer, báo cáo verify, plan và
+                      openspec/products.yaml (thêm capability theo quy tắc
+                      archive của repo)
+                    result: passed
+                checksReason: openspec/products.yaml nằm trong nội dung archive đã được người
+                  dùng đồng ý (thêm capability vào products.yaml) nhưng chưa
+                  khai trong --delivery-path khi đề xuất archive
+            expectedRevision: 75
+            fromPhase: archive
+          input:
+            change: dashboard-sis-report-filter-export
+            changeDir: openspec/changes/dashboard-sis-report-filter-export
+            workspaceBaseline:
+              ref: d96fe39c-19d7-470d-bfe7-6d1c80bea560
+          outputs: {}
+        inputHash: 688d4825bd7cb7a28632e1b613c725df7538443d20505eabe365f743356f3fd7
+        outcome:
+          actionId: dashboard-sis-report-filter-export:48
+          attempt: 1
+          claimToken: portable-e05ff72fdfbfe16dd7374f09d04d9a937527febe379d908951b59db5b337233d
+          inputHash: 688d4825bd7cb7a28632e1b613c725df7538443d20505eabe365f743356f3fd7
+          outcomeId: dashboard-sis-report-filter-export:48:1:executor-result
+          output:
+            checks:
+              - name: delivery-commit-scope
+                note: Commit 01232f1 đã đẩy lên origin feature/report-dashboard; gồm thư mục
+                  archive, spec chính report-filters, report-cross-link,
+                  report-drill-drawer, báo cáo verify, plan và
+                  openspec/products.yaml (thêm capability theo quy tắc archive
+                  của repo)
+                result: passed
+            checksReason: openspec/products.yaml nằm trong nội dung archive đã được người
+              dùng đồng ý (thêm capability vào products.yaml) nhưng chưa khai
+              trong --delivery-path khi đề xuất archive
+            deliveryPaths:
+              - .playwright-mcp/console-2026-12-01T02-27-54-977Z.log
+              - .playwright-mcp/console-2026-12-01T02-29-13-454Z.log
+              - .playwright-mcp/console-2026-12-01T02-31-10-246Z.log
+              - .playwright-mcp/console-2026-12-01T03-51-48-082Z.log
+              - .playwright-mcp/console-2026-12-02T01-27-25-203Z.log
+              - .playwright-mcp/console-2026-12-02T01-29-00-032Z.log
+              - .playwright-mcp/console-2026-12-02T01-29-51-697Z.log
+              - .playwright-mcp/console-2026-12-02T01-30-11-625Z.log
+              - .playwright-mcp/console-2026-12-02T01-32-26-310Z.log
+              - .playwright-mcp/console-2026-12-02T01-33-05-446Z.log
+              - .playwright-mcp/console-2026-12-02T01-34-56-639Z.log
+              - .playwright-mcp/console-2026-12-02T01-35-28-735Z.log
+              - .playwright-mcp/console-2026-12-02T01-37-29-595Z.log
+              - .playwright-mcp/console-2026-12-02T01-40-13-762Z.log
+              - .playwright-mcp/console-2026-12-02T01-42-06-371Z.log
+              - .playwright-mcp/console-2026-12-02T01-42-11-478Z.log
+              - .playwright-mcp/console-2026-12-02T01-46-05-835Z.log
+              - .playwright-mcp/console-2026-12-02T01-52-52-495Z.log
+              - .playwright-mcp/console-2026-12-02T01-53-37-315Z.log
+              - .playwright-mcp/page-2026-12-01T02-28-45-115Z.yml
+              - .playwright-mcp/page-2026-12-01T02-28-50-077Z.png
+              - .playwright-mcp/page-2026-12-01T02-30-18-364Z.yml
+              - .playwright-mcp/page-2026-12-01T02-31-10-919Z.yml
+              - .playwright-mcp/page-2026-12-01T02-31-13-480Z.png
+              - .playwright-mcp/page-2026-12-01T02-31-17-439Z.yml
+              - .playwright-mcp/page-2026-12-01T02-31-19-746Z.png
+              - .playwright-mcp/page-2026-12-01T03-51-57-681Z.yml
+              - .playwright-mcp/page-2026-12-01T03-51-59-760Z.png
+              - .playwright-mcp/page-2026-12-01T03-52-08-267Z.yml
+              - .playwright-mcp/page-2026-12-01T03-52-10-524Z.png
+              - .playwright-mcp/page-2026-12-02T01-28-04-608Z.yml
+              - .playwright-mcp/page-2026-12-02T01-28-55-252Z.png
+              - .playwright-mcp/page-2026-12-02T01-29-09-562Z.yml
+              - .playwright-mcp/page-2026-12-02T01-29-42-893Z.png
+              - .playwright-mcp/page-2026-12-02T01-29-58-007Z.yml
+              - .playwright-mcp/page-2026-12-02T01-29-59-767Z.yml
+              - .playwright-mcp/page-2026-12-02T01-30-08-584Z.png
+              - .playwright-mcp/page-2026-12-02T01-30-19-769Z.yml
+              - .playwright-mcp/page-2026-12-02T01-30-21-990Z.yml
+              - .playwright-mcp/page-2026-12-02T01-30-26-444Z.png
+              - .playwright-mcp/page-2026-12-02T01-32-30-763Z.yml
+              - .playwright-mcp/page-2026-12-02T01-32-32-725Z.yml
+              - .playwright-mcp/page-2026-12-02T01-32-34-285Z.png
+              - .playwright-mcp/page-2026-12-02T01-33-15-316Z.yml
+              - .playwright-mcp/page-2026-12-02T01-33-20-125Z.yml
+              - .playwright-mcp/page-2026-12-02T01-33-24-463Z.png
+              - .playwright-mcp/page-2026-12-02T01-35-04-967Z.yml
+              - .playwright-mcp/page-2026-12-02T01-35-07-316Z.yml
+              - .playwright-mcp/page-2026-12-02T01-35-10-195Z.png
+              - .playwright-mcp/page-2026-12-02T01-35-33-952Z.yml
+              - .playwright-mcp/page-2026-12-02T01-35-35-790Z.yml
+              - .playwright-mcp/page-2026-12-02T01-35-37-319Z.png
+              - .playwright-mcp/page-2026-12-02T01-37-23-978Z.png
+              - .playwright-mcp/page-2026-12-02T01-37-33-723Z.yml
+              - .playwright-mcp/page-2026-12-02T01-37-35-777Z.yml
+              - .playwright-mcp/page-2026-12-02T01-37-50-892Z.png
+              - .playwright-mcp/page-2026-12-02T01-40-22-957Z.yml
+              - .playwright-mcp/page-2026-12-02T01-40-27-474Z.yml
+              - .playwright-mcp/page-2026-12-02T01-42-06-732Z.yml
+              - .playwright-mcp/page-2026-12-02T01-42-08-848Z.png
+              - .playwright-mcp/page-2026-12-02T01-42-19-514Z.yml
+              - .playwright-mcp/page-2026-12-02T01-42-21-260Z.png
+              - .playwright-mcp/page-2026-12-02T01-46-12-828Z.yml
+              - .playwright-mcp/page-2026-12-02T01-46-14-826Z.yml
+              - .playwright-mcp/page-2026-12-02T01-46-16-660Z.png
+              - .playwright-mcp/page-2026-12-02T01-53-02-375Z.yml
+              - .playwright-mcp/page-2026-12-02T01-53-04-399Z.yml
+              - .playwright-mcp/page-2026-12-02T01-53-06-163Z.png
+              - .playwright-mcp/page-2026-12-02T01-53-47-738Z.yml
+              - .playwright-mcp/page-2026-12-02T01-53-57-775Z.yml
+              - .playwright-mcp/page-2026-12-02T01-53-59-661Z.png
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 2ed4d203d51f9b31d76caae8deaf8cfa83d88880933ab26c8370079b4b1ad4f8
+            outcomeId: dashboard-sis-report-filter-export:48:1:executor-result
+        reconciliations: []
+        ref: classic-check
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-report-filter-export
+        status: succeeded
+        stepId: full.delivery.check
+        type: call_tool
+      - attempt: 1
+        id: dashboard-sis-report-filter-export:50
+        input:
+          activation:
+            deliveryRepairCheckId: dashboard-sis-report-filter-export:48
+          input:
+            change: dashboard-sis-report-filter-export
+            changeDir: openspec/changes/dashboard-sis-report-filter-export
+            workspaceBaseline:
+              ref: d96fe39c-19d7-470d-bfe7-6d1c80bea560
+          outputs: {}
+        inputHash: 11023e08219ccbd1ec7f9ff5b36debd37d581aec7a7ddf465c94971a8a19f993
+        protocolVersion: 1
         receipts: []
         reconciliations: []
         ref: comet-archive
@@ -1582,6 +1745,10 @@ run_checkpoint:
         name: repair-archive
         inputHash: 488dfd675f7db07877000e6c5afb97e324640dd97add1b3abb4e102a4a269dc7
         actionId: dashboard-sis-report-filter-export:28
+      - id: 6fcb2e4b4a3d8f074ce6a9b5cb147e51477a061badf0220cd98d8567d45bf941
+        name: repair-delivery
+        inputHash: 67f6418964666c6c7848a3452f94c8e9cb7af313cf9bf86505457e4a07ec395d
+        actionId: dashboard-sis-report-filter-export:48
     actionContexts:
       dashboard-sis-report-filter-export:1:
         results: {}
@@ -1658,9 +1825,15 @@ run_checkpoint:
       dashboard-sis-report-filter-export:47:
         results: {}
         sequence: 47
+      dashboard-sis-report-filter-export:48:
+        results: {}
+        sequence: 48
       dashboard-sis-report-filter-export:5:
         results: {}
         sequence: 5
+      dashboard-sis-report-filter-export:50:
+        results: {}
+        sequence: 50
       dashboard-sis-report-filter-export:7:
         results: {}
         sequence: 7
@@ -2037,6 +2210,110 @@ run_checkpoint:
           id: classic-archive-ede3e8c149ac67790f4547bc9b3bee0ba750cea56afe952a887a9efd2a21f1bc-push
           choice: push
           proposalHash: ede3e8c149ac67790f4547bc9b3bee0ba750cea56afe952a887a9efd2a21f1bc
+      - id: dashboard-sis-report-filter-export:49
+        stepId: full.delivery.confirm
+        sequence: 49
+        status: resolved
+        proposal:
+          input:
+            change: dashboard-sis-report-filter-export
+            changeDir: openspec/changes/dashboard-sis-report-filter-export
+            workspaceBaseline:
+              ref: d96fe39c-19d7-470d-bfe7-6d1c80bea560
+          outputs:
+            full.delivery.check:
+              checks:
+                - name: delivery-commit-scope
+                  note: Commit 01232f1 đã đẩy lên origin feature/report-dashboard; gồm thư mục
+                    archive, spec chính report-filters, report-cross-link,
+                    report-drill-drawer, báo cáo verify, plan và
+                    openspec/products.yaml (thêm capability theo quy tắc archive
+                    của repo)
+                  result: passed
+              checksReason: openspec/products.yaml nằm trong nội dung archive đã được người
+                dùng đồng ý (thêm capability vào products.yaml) nhưng chưa khai
+                trong --delivery-path khi đề xuất archive
+              deliveryPaths:
+                - .playwright-mcp/console-2026-12-01T02-27-54-977Z.log
+                - .playwright-mcp/console-2026-12-01T02-29-13-454Z.log
+                - .playwright-mcp/console-2026-12-01T02-31-10-246Z.log
+                - .playwright-mcp/console-2026-12-01T03-51-48-082Z.log
+                - .playwright-mcp/console-2026-12-02T01-27-25-203Z.log
+                - .playwright-mcp/console-2026-12-02T01-29-00-032Z.log
+                - .playwright-mcp/console-2026-12-02T01-29-51-697Z.log
+                - .playwright-mcp/console-2026-12-02T01-30-11-625Z.log
+                - .playwright-mcp/console-2026-12-02T01-32-26-310Z.log
+                - .playwright-mcp/console-2026-12-02T01-33-05-446Z.log
+                - .playwright-mcp/console-2026-12-02T01-34-56-639Z.log
+                - .playwright-mcp/console-2026-12-02T01-35-28-735Z.log
+                - .playwright-mcp/console-2026-12-02T01-37-29-595Z.log
+                - .playwright-mcp/console-2026-12-02T01-40-13-762Z.log
+                - .playwright-mcp/console-2026-12-02T01-42-06-371Z.log
+                - .playwright-mcp/console-2026-12-02T01-42-11-478Z.log
+                - .playwright-mcp/console-2026-12-02T01-46-05-835Z.log
+                - .playwright-mcp/console-2026-12-02T01-52-52-495Z.log
+                - .playwright-mcp/console-2026-12-02T01-53-37-315Z.log
+                - .playwright-mcp/page-2026-12-01T02-28-45-115Z.yml
+                - .playwright-mcp/page-2026-12-01T02-28-50-077Z.png
+                - .playwright-mcp/page-2026-12-01T02-30-18-364Z.yml
+                - .playwright-mcp/page-2026-12-01T02-31-10-919Z.yml
+                - .playwright-mcp/page-2026-12-01T02-31-13-480Z.png
+                - .playwright-mcp/page-2026-12-01T02-31-17-439Z.yml
+                - .playwright-mcp/page-2026-12-01T02-31-19-746Z.png
+                - .playwright-mcp/page-2026-12-01T03-51-57-681Z.yml
+                - .playwright-mcp/page-2026-12-01T03-51-59-760Z.png
+                - .playwright-mcp/page-2026-12-01T03-52-08-267Z.yml
+                - .playwright-mcp/page-2026-12-01T03-52-10-524Z.png
+                - .playwright-mcp/page-2026-12-02T01-28-04-608Z.yml
+                - .playwright-mcp/page-2026-12-02T01-28-55-252Z.png
+                - .playwright-mcp/page-2026-12-02T01-29-09-562Z.yml
+                - .playwright-mcp/page-2026-12-02T01-29-42-893Z.png
+                - .playwright-mcp/page-2026-12-02T01-29-58-007Z.yml
+                - .playwright-mcp/page-2026-12-02T01-29-59-767Z.yml
+                - .playwright-mcp/page-2026-12-02T01-30-08-584Z.png
+                - .playwright-mcp/page-2026-12-02T01-30-19-769Z.yml
+                - .playwright-mcp/page-2026-12-02T01-30-21-990Z.yml
+                - .playwright-mcp/page-2026-12-02T01-30-26-444Z.png
+                - .playwright-mcp/page-2026-12-02T01-32-30-763Z.yml
+                - .playwright-mcp/page-2026-12-02T01-32-32-725Z.yml
+                - .playwright-mcp/page-2026-12-02T01-32-34-285Z.png
+                - .playwright-mcp/page-2026-12-02T01-33-15-316Z.yml
+                - .playwright-mcp/page-2026-12-02T01-33-20-125Z.yml
+                - .playwright-mcp/page-2026-12-02T01-33-24-463Z.png
+                - .playwright-mcp/page-2026-12-02T01-35-04-967Z.yml
+                - .playwright-mcp/page-2026-12-02T01-35-07-316Z.yml
+                - .playwright-mcp/page-2026-12-02T01-35-10-195Z.png
+                - .playwright-mcp/page-2026-12-02T01-35-33-952Z.yml
+                - .playwright-mcp/page-2026-12-02T01-35-35-790Z.yml
+                - .playwright-mcp/page-2026-12-02T01-35-37-319Z.png
+                - .playwright-mcp/page-2026-12-02T01-37-23-978Z.png
+                - .playwright-mcp/page-2026-12-02T01-37-33-723Z.yml
+                - .playwright-mcp/page-2026-12-02T01-37-35-777Z.yml
+                - .playwright-mcp/page-2026-12-02T01-37-50-892Z.png
+                - .playwright-mcp/page-2026-12-02T01-40-22-957Z.yml
+                - .playwright-mcp/page-2026-12-02T01-40-27-474Z.yml
+                - .playwright-mcp/page-2026-12-02T01-42-06-732Z.yml
+                - .playwright-mcp/page-2026-12-02T01-42-08-848Z.png
+                - .playwright-mcp/page-2026-12-02T01-42-19-514Z.yml
+                - .playwright-mcp/page-2026-12-02T01-42-21-260Z.png
+                - .playwright-mcp/page-2026-12-02T01-46-12-828Z.yml
+                - .playwright-mcp/page-2026-12-02T01-46-14-826Z.yml
+                - .playwright-mcp/page-2026-12-02T01-46-16-660Z.png
+                - .playwright-mcp/page-2026-12-02T01-53-02-375Z.yml
+                - .playwright-mcp/page-2026-12-02T01-53-04-399Z.yml
+                - .playwright-mcp/page-2026-12-02T01-53-06-163Z.png
+                - .playwright-mcp/page-2026-12-02T01-53-47-738Z.yml
+                - .playwright-mcp/page-2026-12-02T01-53-57-775Z.yml
+                - .playwright-mcp/page-2026-12-02T01-53-59-661Z.png
+        proposalHash: 3042bade89257b613d67d1b336866b0fc45f3426aed4542a8cfc370918bb2545
+        choices:
+          - approved
+          - later
+        results: {}
+        decision:
+          id: classic-delivery-repair-dashboard-sis-report-filter-export:49-3042bade89257b613d67d1b336866b0fc45f3426aed4542a8cfc370918bb2545-approved
+          choice: approved
+          proposalHash: 3042bade89257b613d67d1b336866b0fc45f3426aed4542a8cfc370918bb2545
     evidenceWaits:
       - id: dashboard-sis-report-filter-export:2
         stepId: full.open.evidence
@@ -2133,8 +2410,8 @@ run_checkpoint:
     outputs: {}
     children: []
     lineage: []
-  sourceRevision: 75
-  sourceHash: 2c5dbde2f235c692836ce49d3dc9376ae83d31799743969d3431b4ad3323d8b2
+  sourceRevision: 79
+  sourceHash: c82fb22deac19bc8682f2f7ad6e1178e79c5c422c9102d64d80dfcb03dc8161a
   pool:
     version: 3
     values:
@@ -2812,6 +3089,181 @@ run_checkpoint:
         targetBranch: feature/report-dashboard
         verifiedBranch: feature/report-dashboard
       - archiveDirectory: openspec/changes/archive/2026-12-02-dashboard-sis-report-filter-export
+      - checks:
+          - name: delivery-commit-scope
+            note: Commit 01232f1 đã đẩy lên origin feature/report-dashboard; gồm thư mục
+              archive, spec chính report-filters, report-cross-link,
+              report-drill-drawer, báo cáo verify, plan và
+              openspec/products.yaml (thêm capability theo quy tắc archive của
+              repo)
+            result: passed
+        checksReason: openspec/products.yaml nằm trong nội dung archive đã được người
+          dùng đồng ý (thêm capability vào products.yaml) nhưng chưa khai trong
+          --delivery-path khi đề xuất archive
+        deliveryPaths:
+          - .playwright-mcp/console-2026-12-01T02-27-54-977Z.log
+          - .playwright-mcp/console-2026-12-01T02-29-13-454Z.log
+          - .playwright-mcp/console-2026-12-01T02-31-10-246Z.log
+          - .playwright-mcp/console-2026-12-01T03-51-48-082Z.log
+          - .playwright-mcp/console-2026-12-02T01-27-25-203Z.log
+          - .playwright-mcp/console-2026-12-02T01-29-00-032Z.log
+          - .playwright-mcp/console-2026-12-02T01-29-51-697Z.log
+          - .playwright-mcp/console-2026-12-02T01-30-11-625Z.log
+          - .playwright-mcp/console-2026-12-02T01-32-26-310Z.log
+          - .playwright-mcp/console-2026-12-02T01-33-05-446Z.log
+          - .playwright-mcp/console-2026-12-02T01-34-56-639Z.log
+          - .playwright-mcp/console-2026-12-02T01-35-28-735Z.log
+          - .playwright-mcp/console-2026-12-02T01-37-29-595Z.log
+          - .playwright-mcp/console-2026-12-02T01-40-13-762Z.log
+          - .playwright-mcp/console-2026-12-02T01-42-06-371Z.log
+          - .playwright-mcp/console-2026-12-02T01-42-11-478Z.log
+          - .playwright-mcp/console-2026-12-02T01-46-05-835Z.log
+          - .playwright-mcp/console-2026-12-02T01-52-52-495Z.log
+          - .playwright-mcp/console-2026-12-02T01-53-37-315Z.log
+          - .playwright-mcp/page-2026-12-01T02-28-45-115Z.yml
+          - .playwright-mcp/page-2026-12-01T02-28-50-077Z.png
+          - .playwright-mcp/page-2026-12-01T02-30-18-364Z.yml
+          - .playwright-mcp/page-2026-12-01T02-31-10-919Z.yml
+          - .playwright-mcp/page-2026-12-01T02-31-13-480Z.png
+          - .playwright-mcp/page-2026-12-01T02-31-17-439Z.yml
+          - .playwright-mcp/page-2026-12-01T02-31-19-746Z.png
+          - .playwright-mcp/page-2026-12-01T03-51-57-681Z.yml
+          - .playwright-mcp/page-2026-12-01T03-51-59-760Z.png
+          - .playwright-mcp/page-2026-12-01T03-52-08-267Z.yml
+          - .playwright-mcp/page-2026-12-01T03-52-10-524Z.png
+          - .playwright-mcp/page-2026-12-02T01-28-04-608Z.yml
+          - .playwright-mcp/page-2026-12-02T01-28-55-252Z.png
+          - .playwright-mcp/page-2026-12-02T01-29-09-562Z.yml
+          - .playwright-mcp/page-2026-12-02T01-29-42-893Z.png
+          - .playwright-mcp/page-2026-12-02T01-29-58-007Z.yml
+          - .playwright-mcp/page-2026-12-02T01-29-59-767Z.yml
+          - .playwright-mcp/page-2026-12-02T01-30-08-584Z.png
+          - .playwright-mcp/page-2026-12-02T01-30-19-769Z.yml
+          - .playwright-mcp/page-2026-12-02T01-30-21-990Z.yml
+          - .playwright-mcp/page-2026-12-02T01-30-26-444Z.png
+          - .playwright-mcp/page-2026-12-02T01-32-30-763Z.yml
+          - .playwright-mcp/page-2026-12-02T01-32-32-725Z.yml
+          - .playwright-mcp/page-2026-12-02T01-32-34-285Z.png
+          - .playwright-mcp/page-2026-12-02T01-33-15-316Z.yml
+          - .playwright-mcp/page-2026-12-02T01-33-20-125Z.yml
+          - .playwright-mcp/page-2026-12-02T01-33-24-463Z.png
+          - .playwright-mcp/page-2026-12-02T01-35-04-967Z.yml
+          - .playwright-mcp/page-2026-12-02T01-35-07-316Z.yml
+          - .playwright-mcp/page-2026-12-02T01-35-10-195Z.png
+          - .playwright-mcp/page-2026-12-02T01-35-33-952Z.yml
+          - .playwright-mcp/page-2026-12-02T01-35-35-790Z.yml
+          - .playwright-mcp/page-2026-12-02T01-35-37-319Z.png
+          - .playwright-mcp/page-2026-12-02T01-37-23-978Z.png
+          - .playwright-mcp/page-2026-12-02T01-37-33-723Z.yml
+          - .playwright-mcp/page-2026-12-02T01-37-35-777Z.yml
+          - .playwright-mcp/page-2026-12-02T01-37-50-892Z.png
+          - .playwright-mcp/page-2026-12-02T01-40-22-957Z.yml
+          - .playwright-mcp/page-2026-12-02T01-40-27-474Z.yml
+          - .playwright-mcp/page-2026-12-02T01-42-06-732Z.yml
+          - .playwright-mcp/page-2026-12-02T01-42-08-848Z.png
+          - .playwright-mcp/page-2026-12-02T01-42-19-514Z.yml
+          - .playwright-mcp/page-2026-12-02T01-42-21-260Z.png
+          - .playwright-mcp/page-2026-12-02T01-46-12-828Z.yml
+          - .playwright-mcp/page-2026-12-02T01-46-14-826Z.yml
+          - .playwright-mcp/page-2026-12-02T01-46-16-660Z.png
+          - .playwright-mcp/page-2026-12-02T01-53-02-375Z.yml
+          - .playwright-mcp/page-2026-12-02T01-53-04-399Z.yml
+          - .playwright-mcp/page-2026-12-02T01-53-06-163Z.png
+          - .playwright-mcp/page-2026-12-02T01-53-47-738Z.yml
+          - .playwright-mcp/page-2026-12-02T01-53-57-775Z.yml
+          - .playwright-mcp/page-2026-12-02T01-53-59-661Z.png
+      - choice: approved
+        proposal:
+          input:
+            change: dashboard-sis-report-filter-export
+            changeDir: openspec/changes/dashboard-sis-report-filter-export
+            workspaceBaseline:
+              ref: d96fe39c-19d7-470d-bfe7-6d1c80bea560
+          outputs:
+            full.delivery.check:
+              checks:
+                - name: delivery-commit-scope
+                  note: Commit 01232f1 đã đẩy lên origin feature/report-dashboard; gồm thư mục
+                    archive, spec chính report-filters, report-cross-link,
+                    report-drill-drawer, báo cáo verify, plan và
+                    openspec/products.yaml (thêm capability theo quy tắc archive
+                    của repo)
+                  result: passed
+              checksReason: openspec/products.yaml nằm trong nội dung archive đã được người
+                dùng đồng ý (thêm capability vào products.yaml) nhưng chưa khai
+                trong --delivery-path khi đề xuất archive
+              deliveryPaths:
+                - .playwright-mcp/console-2026-12-01T02-27-54-977Z.log
+                - .playwright-mcp/console-2026-12-01T02-29-13-454Z.log
+                - .playwright-mcp/console-2026-12-01T02-31-10-246Z.log
+                - .playwright-mcp/console-2026-12-01T03-51-48-082Z.log
+                - .playwright-mcp/console-2026-12-02T01-27-25-203Z.log
+                - .playwright-mcp/console-2026-12-02T01-29-00-032Z.log
+                - .playwright-mcp/console-2026-12-02T01-29-51-697Z.log
+                - .playwright-mcp/console-2026-12-02T01-30-11-625Z.log
+                - .playwright-mcp/console-2026-12-02T01-32-26-310Z.log
+                - .playwright-mcp/console-2026-12-02T01-33-05-446Z.log
+                - .playwright-mcp/console-2026-12-02T01-34-56-639Z.log
+                - .playwright-mcp/console-2026-12-02T01-35-28-735Z.log
+                - .playwright-mcp/console-2026-12-02T01-37-29-595Z.log
+                - .playwright-mcp/console-2026-12-02T01-40-13-762Z.log
+                - .playwright-mcp/console-2026-12-02T01-42-06-371Z.log
+                - .playwright-mcp/console-2026-12-02T01-42-11-478Z.log
+                - .playwright-mcp/console-2026-12-02T01-46-05-835Z.log
+                - .playwright-mcp/console-2026-12-02T01-52-52-495Z.log
+                - .playwright-mcp/console-2026-12-02T01-53-37-315Z.log
+                - .playwright-mcp/page-2026-12-01T02-28-45-115Z.yml
+                - .playwright-mcp/page-2026-12-01T02-28-50-077Z.png
+                - .playwright-mcp/page-2026-12-01T02-30-18-364Z.yml
+                - .playwright-mcp/page-2026-12-01T02-31-10-919Z.yml
+                - .playwright-mcp/page-2026-12-01T02-31-13-480Z.png
+                - .playwright-mcp/page-2026-12-01T02-31-17-439Z.yml
+                - .playwright-mcp/page-2026-12-01T02-31-19-746Z.png
+                - .playwright-mcp/page-2026-12-01T03-51-57-681Z.yml
+                - .playwright-mcp/page-2026-12-01T03-51-59-760Z.png
+                - .playwright-mcp/page-2026-12-01T03-52-08-267Z.yml
+                - .playwright-mcp/page-2026-12-01T03-52-10-524Z.png
+                - .playwright-mcp/page-2026-12-02T01-28-04-608Z.yml
+                - .playwright-mcp/page-2026-12-02T01-28-55-252Z.png
+                - .playwright-mcp/page-2026-12-02T01-29-09-562Z.yml
+                - .playwright-mcp/page-2026-12-02T01-29-42-893Z.png
+                - .playwright-mcp/page-2026-12-02T01-29-58-007Z.yml
+                - .playwright-mcp/page-2026-12-02T01-29-59-767Z.yml
+                - .playwright-mcp/page-2026-12-02T01-30-08-584Z.png
+                - .playwright-mcp/page-2026-12-02T01-30-19-769Z.yml
+                - .playwright-mcp/page-2026-12-02T01-30-21-990Z.yml
+                - .playwright-mcp/page-2026-12-02T01-30-26-444Z.png
+                - .playwright-mcp/page-2026-12-02T01-32-30-763Z.yml
+                - .playwright-mcp/page-2026-12-02T01-32-32-725Z.yml
+                - .playwright-mcp/page-2026-12-02T01-32-34-285Z.png
+                - .playwright-mcp/page-2026-12-02T01-33-15-316Z.yml
+                - .playwright-mcp/page-2026-12-02T01-33-20-125Z.yml
+                - .playwright-mcp/page-2026-12-02T01-33-24-463Z.png
+                - .playwright-mcp/page-2026-12-02T01-35-04-967Z.yml
+                - .playwright-mcp/page-2026-12-02T01-35-07-316Z.yml
+                - .playwright-mcp/page-2026-12-02T01-35-10-195Z.png
+                - .playwright-mcp/page-2026-12-02T01-35-33-952Z.yml
+                - .playwright-mcp/page-2026-12-02T01-35-35-790Z.yml
+                - .playwright-mcp/page-2026-12-02T01-35-37-319Z.png
+                - .playwright-mcp/page-2026-12-02T01-37-23-978Z.png
+                - .playwright-mcp/page-2026-12-02T01-37-33-723Z.yml
+                - .playwright-mcp/page-2026-12-02T01-37-35-777Z.yml
+                - .playwright-mcp/page-2026-12-02T01-37-50-892Z.png
+                - .playwright-mcp/page-2026-12-02T01-40-22-957Z.yml
+                - .playwright-mcp/page-2026-12-02T01-40-27-474Z.yml
+                - .playwright-mcp/page-2026-12-02T01-42-06-732Z.yml
+                - .playwright-mcp/page-2026-12-02T01-42-08-848Z.png
+                - .playwright-mcp/page-2026-12-02T01-42-19-514Z.yml
+                - .playwright-mcp/page-2026-12-02T01-42-21-260Z.png
+                - .playwright-mcp/page-2026-12-02T01-46-12-828Z.yml
+                - .playwright-mcp/page-2026-12-02T01-46-14-826Z.yml
+                - .playwright-mcp/page-2026-12-02T01-46-16-660Z.png
+                - .playwright-mcp/page-2026-12-02T01-53-02-375Z.yml
+                - .playwright-mcp/page-2026-12-02T01-53-04-399Z.yml
+                - .playwright-mcp/page-2026-12-02T01-53-06-163Z.png
+                - .playwright-mcp/page-2026-12-02T01-53-47-738Z.yml
+                - .playwright-mcp/page-2026-12-02T01-53-57-775Z.yml
+                - .playwright-mcp/page-2026-12-02T01-53-59-661Z.png
       - sequence: 10
         value:
           choice: approved
@@ -3454,6 +3906,185 @@ run_checkpoint:
       - sequence: 46
         value:
           archiveDirectory: openspec/changes/archive/2026-12-02-dashboard-sis-report-filter-export
+      - sequence: 48
+        value:
+          checks:
+            - name: delivery-commit-scope
+              note: Commit 01232f1 đã đẩy lên origin feature/report-dashboard; gồm thư mục
+                archive, spec chính report-filters, report-cross-link,
+                report-drill-drawer, báo cáo verify, plan và
+                openspec/products.yaml (thêm capability theo quy tắc archive của
+                repo)
+              result: passed
+          checksReason: openspec/products.yaml nằm trong nội dung archive đã được người
+            dùng đồng ý (thêm capability vào products.yaml) nhưng chưa khai
+            trong --delivery-path khi đề xuất archive
+          deliveryPaths:
+            - .playwright-mcp/console-2026-12-01T02-27-54-977Z.log
+            - .playwright-mcp/console-2026-12-01T02-29-13-454Z.log
+            - .playwright-mcp/console-2026-12-01T02-31-10-246Z.log
+            - .playwright-mcp/console-2026-12-01T03-51-48-082Z.log
+            - .playwright-mcp/console-2026-12-02T01-27-25-203Z.log
+            - .playwright-mcp/console-2026-12-02T01-29-00-032Z.log
+            - .playwright-mcp/console-2026-12-02T01-29-51-697Z.log
+            - .playwright-mcp/console-2026-12-02T01-30-11-625Z.log
+            - .playwright-mcp/console-2026-12-02T01-32-26-310Z.log
+            - .playwright-mcp/console-2026-12-02T01-33-05-446Z.log
+            - .playwright-mcp/console-2026-12-02T01-34-56-639Z.log
+            - .playwright-mcp/console-2026-12-02T01-35-28-735Z.log
+            - .playwright-mcp/console-2026-12-02T01-37-29-595Z.log
+            - .playwright-mcp/console-2026-12-02T01-40-13-762Z.log
+            - .playwright-mcp/console-2026-12-02T01-42-06-371Z.log
+            - .playwright-mcp/console-2026-12-02T01-42-11-478Z.log
+            - .playwright-mcp/console-2026-12-02T01-46-05-835Z.log
+            - .playwright-mcp/console-2026-12-02T01-52-52-495Z.log
+            - .playwright-mcp/console-2026-12-02T01-53-37-315Z.log
+            - .playwright-mcp/page-2026-12-01T02-28-45-115Z.yml
+            - .playwright-mcp/page-2026-12-01T02-28-50-077Z.png
+            - .playwright-mcp/page-2026-12-01T02-30-18-364Z.yml
+            - .playwright-mcp/page-2026-12-01T02-31-10-919Z.yml
+            - .playwright-mcp/page-2026-12-01T02-31-13-480Z.png
+            - .playwright-mcp/page-2026-12-01T02-31-17-439Z.yml
+            - .playwright-mcp/page-2026-12-01T02-31-19-746Z.png
+            - .playwright-mcp/page-2026-12-01T03-51-57-681Z.yml
+            - .playwright-mcp/page-2026-12-01T03-51-59-760Z.png
+            - .playwright-mcp/page-2026-12-01T03-52-08-267Z.yml
+            - .playwright-mcp/page-2026-12-01T03-52-10-524Z.png
+            - .playwright-mcp/page-2026-12-02T01-28-04-608Z.yml
+            - .playwright-mcp/page-2026-12-02T01-28-55-252Z.png
+            - .playwright-mcp/page-2026-12-02T01-29-09-562Z.yml
+            - .playwright-mcp/page-2026-12-02T01-29-42-893Z.png
+            - .playwright-mcp/page-2026-12-02T01-29-58-007Z.yml
+            - .playwright-mcp/page-2026-12-02T01-29-59-767Z.yml
+            - .playwright-mcp/page-2026-12-02T01-30-08-584Z.png
+            - .playwright-mcp/page-2026-12-02T01-30-19-769Z.yml
+            - .playwright-mcp/page-2026-12-02T01-30-21-990Z.yml
+            - .playwright-mcp/page-2026-12-02T01-30-26-444Z.png
+            - .playwright-mcp/page-2026-12-02T01-32-30-763Z.yml
+            - .playwright-mcp/page-2026-12-02T01-32-32-725Z.yml
+            - .playwright-mcp/page-2026-12-02T01-32-34-285Z.png
+            - .playwright-mcp/page-2026-12-02T01-33-15-316Z.yml
+            - .playwright-mcp/page-2026-12-02T01-33-20-125Z.yml
+            - .playwright-mcp/page-2026-12-02T01-33-24-463Z.png
+            - .playwright-mcp/page-2026-12-02T01-35-04-967Z.yml
+            - .playwright-mcp/page-2026-12-02T01-35-07-316Z.yml
+            - .playwright-mcp/page-2026-12-02T01-35-10-195Z.png
+            - .playwright-mcp/page-2026-12-02T01-35-33-952Z.yml
+            - .playwright-mcp/page-2026-12-02T01-35-35-790Z.yml
+            - .playwright-mcp/page-2026-12-02T01-35-37-319Z.png
+            - .playwright-mcp/page-2026-12-02T01-37-23-978Z.png
+            - .playwright-mcp/page-2026-12-02T01-37-33-723Z.yml
+            - .playwright-mcp/page-2026-12-02T01-37-35-777Z.yml
+            - .playwright-mcp/page-2026-12-02T01-37-50-892Z.png
+            - .playwright-mcp/page-2026-12-02T01-40-22-957Z.yml
+            - .playwright-mcp/page-2026-12-02T01-40-27-474Z.yml
+            - .playwright-mcp/page-2026-12-02T01-42-06-732Z.yml
+            - .playwright-mcp/page-2026-12-02T01-42-08-848Z.png
+            - .playwright-mcp/page-2026-12-02T01-42-19-514Z.yml
+            - .playwright-mcp/page-2026-12-02T01-42-21-260Z.png
+            - .playwright-mcp/page-2026-12-02T01-46-12-828Z.yml
+            - .playwright-mcp/page-2026-12-02T01-46-14-826Z.yml
+            - .playwright-mcp/page-2026-12-02T01-46-16-660Z.png
+            - .playwright-mcp/page-2026-12-02T01-53-02-375Z.yml
+            - .playwright-mcp/page-2026-12-02T01-53-04-399Z.yml
+            - .playwright-mcp/page-2026-12-02T01-53-06-163Z.png
+            - .playwright-mcp/page-2026-12-02T01-53-47-738Z.yml
+            - .playwright-mcp/page-2026-12-02T01-53-57-775Z.yml
+            - .playwright-mcp/page-2026-12-02T01-53-59-661Z.png
+      - sequence: 49
+        value:
+          choice: approved
+          proposal:
+            input:
+              change: dashboard-sis-report-filter-export
+              changeDir: openspec/changes/dashboard-sis-report-filter-export
+              workspaceBaseline:
+                ref: d96fe39c-19d7-470d-bfe7-6d1c80bea560
+            outputs:
+              full.delivery.check:
+                checks:
+                  - name: delivery-commit-scope
+                    note: Commit 01232f1 đã đẩy lên origin feature/report-dashboard; gồm thư mục
+                      archive, spec chính report-filters, report-cross-link,
+                      report-drill-drawer, báo cáo verify, plan và
+                      openspec/products.yaml (thêm capability theo quy tắc
+                      archive của repo)
+                    result: passed
+                checksReason: openspec/products.yaml nằm trong nội dung archive đã được người
+                  dùng đồng ý (thêm capability vào products.yaml) nhưng chưa
+                  khai trong --delivery-path khi đề xuất archive
+                deliveryPaths:
+                  - .playwright-mcp/console-2026-12-01T02-27-54-977Z.log
+                  - .playwright-mcp/console-2026-12-01T02-29-13-454Z.log
+                  - .playwright-mcp/console-2026-12-01T02-31-10-246Z.log
+                  - .playwright-mcp/console-2026-12-01T03-51-48-082Z.log
+                  - .playwright-mcp/console-2026-12-02T01-27-25-203Z.log
+                  - .playwright-mcp/console-2026-12-02T01-29-00-032Z.log
+                  - .playwright-mcp/console-2026-12-02T01-29-51-697Z.log
+                  - .playwright-mcp/console-2026-12-02T01-30-11-625Z.log
+                  - .playwright-mcp/console-2026-12-02T01-32-26-310Z.log
+                  - .playwright-mcp/console-2026-12-02T01-33-05-446Z.log
+                  - .playwright-mcp/console-2026-12-02T01-34-56-639Z.log
+                  - .playwright-mcp/console-2026-12-02T01-35-28-735Z.log
+                  - .playwright-mcp/console-2026-12-02T01-37-29-595Z.log
+                  - .playwright-mcp/console-2026-12-02T01-40-13-762Z.log
+                  - .playwright-mcp/console-2026-12-02T01-42-06-371Z.log
+                  - .playwright-mcp/console-2026-12-02T01-42-11-478Z.log
+                  - .playwright-mcp/console-2026-12-02T01-46-05-835Z.log
+                  - .playwright-mcp/console-2026-12-02T01-52-52-495Z.log
+                  - .playwright-mcp/console-2026-12-02T01-53-37-315Z.log
+                  - .playwright-mcp/page-2026-12-01T02-28-45-115Z.yml
+                  - .playwright-mcp/page-2026-12-01T02-28-50-077Z.png
+                  - .playwright-mcp/page-2026-12-01T02-30-18-364Z.yml
+                  - .playwright-mcp/page-2026-12-01T02-31-10-919Z.yml
+                  - .playwright-mcp/page-2026-12-01T02-31-13-480Z.png
+                  - .playwright-mcp/page-2026-12-01T02-31-17-439Z.yml
+                  - .playwright-mcp/page-2026-12-01T02-31-19-746Z.png
+                  - .playwright-mcp/page-2026-12-01T03-51-57-681Z.yml
+                  - .playwright-mcp/page-2026-12-01T03-51-59-760Z.png
+                  - .playwright-mcp/page-2026-12-01T03-52-08-267Z.yml
+                  - .playwright-mcp/page-2026-12-01T03-52-10-524Z.png
+                  - .playwright-mcp/page-2026-12-02T01-28-04-608Z.yml
+                  - .playwright-mcp/page-2026-12-02T01-28-55-252Z.png
+                  - .playwright-mcp/page-2026-12-02T01-29-09-562Z.yml
+                  - .playwright-mcp/page-2026-12-02T01-29-42-893Z.png
+                  - .playwright-mcp/page-2026-12-02T01-29-58-007Z.yml
+                  - .playwright-mcp/page-2026-12-02T01-29-59-767Z.yml
+                  - .playwright-mcp/page-2026-12-02T01-30-08-584Z.png
+                  - .playwright-mcp/page-2026-12-02T01-30-19-769Z.yml
+                  - .playwright-mcp/page-2026-12-02T01-30-21-990Z.yml
+                  - .playwright-mcp/page-2026-12-02T01-30-26-444Z.png
+                  - .playwright-mcp/page-2026-12-02T01-32-30-763Z.yml
+                  - .playwright-mcp/page-2026-12-02T01-32-32-725Z.yml
+                  - .playwright-mcp/page-2026-12-02T01-32-34-285Z.png
+                  - .playwright-mcp/page-2026-12-02T01-33-15-316Z.yml
+                  - .playwright-mcp/page-2026-12-02T01-33-20-125Z.yml
+                  - .playwright-mcp/page-2026-12-02T01-33-24-463Z.png
+                  - .playwright-mcp/page-2026-12-02T01-35-04-967Z.yml
+                  - .playwright-mcp/page-2026-12-02T01-35-07-316Z.yml
+                  - .playwright-mcp/page-2026-12-02T01-35-10-195Z.png
+                  - .playwright-mcp/page-2026-12-02T01-35-33-952Z.yml
+                  - .playwright-mcp/page-2026-12-02T01-35-35-790Z.yml
+                  - .playwright-mcp/page-2026-12-02T01-35-37-319Z.png
+                  - .playwright-mcp/page-2026-12-02T01-37-23-978Z.png
+                  - .playwright-mcp/page-2026-12-02T01-37-33-723Z.yml
+                  - .playwright-mcp/page-2026-12-02T01-37-35-777Z.yml
+                  - .playwright-mcp/page-2026-12-02T01-37-50-892Z.png
+                  - .playwright-mcp/page-2026-12-02T01-40-22-957Z.yml
+                  - .playwright-mcp/page-2026-12-02T01-40-27-474Z.yml
+                  - .playwright-mcp/page-2026-12-02T01-42-06-732Z.yml
+                  - .playwright-mcp/page-2026-12-02T01-42-08-848Z.png
+                  - .playwright-mcp/page-2026-12-02T01-42-19-514Z.yml
+                  - .playwright-mcp/page-2026-12-02T01-42-21-260Z.png
+                  - .playwright-mcp/page-2026-12-02T01-46-12-828Z.yml
+                  - .playwright-mcp/page-2026-12-02T01-46-14-826Z.yml
+                  - .playwright-mcp/page-2026-12-02T01-46-16-660Z.png
+                  - .playwright-mcp/page-2026-12-02T01-53-02-375Z.yml
+                  - .playwright-mcp/page-2026-12-02T01-53-04-399Z.yml
+                  - .playwright-mcp/page-2026-12-02T01-53-06-163Z.png
+                  - .playwright-mcp/page-2026-12-02T01-53-47-738Z.yml
+                  - .playwright-mcp/page-2026-12-02T01-53-57-775Z.yml
+                  - .playwright-mcp/page-2026-12-02T01-53-59-661Z.png
       - sequence: 6
         value:
           choice: rejected
@@ -4220,1245 +4851,1385 @@ run_checkpoint:
         left: 121
         right: 103
         height: 5
-      - key: full.design.confirm
-        value: 41
+      - key: full.delivery.confirm
+        value: 42
         left: null
         right: null
         height: 1
-      - key: full.open
+      - key: full.delivery.check
+        value: 41
+        left: null
+        right: 123
+        height: 2
+      - key: full.design.confirm
         value: 43
         left: null
         right: null
         height: 1
-      - key: full.design.handoff
-        value: 42
-        left: 123
-        right: 124
-        height: 2
-      - key: full.open.revalidate
-        value: 46
-        left: null
-        right: null
-        height: 1
-      - key: full.open.evidence
+      - key: full.open
         value: 45
         left: null
-        right: 126
-        height: 2
-      - key: full.open.confirm
-        value: 44
-        left: 125
-        right: 127
-        height: 3
-      - key: full.design.confirm
-        value: 41
-        left: null
         right: null
         height: 1
-      - key: full.design.evidence
+      - key: full.design.handoff
+        value: 44
+        left: 125
+        right: 126
+        height: 2
+      - key: full.open.revalidate
         value: 48
         left: null
         right: null
         height: 1
-      - key: full.design.document
+      - key: full.open.evidence
         value: 47
-        left: 129
-        right: 130
+        left: null
+        right: 128
+        height: 2
+      - key: full.open.confirm
+        value: 46
+        left: 127
+        right: 129
+        height: 3
+      - key: full.design.confirm
+        value: 43
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 50
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 49
+        left: 131
+        right: 132
         height: 2
       - key: full.design.handoff
-        value: 42
-        left: 131
-        right: 124
+        value: 44
+        left: 133
+        right: 126
         height: 3
       - key: full.open.confirm
-        value: 44
-        left: 132
-        right: 127
+        value: 46
+        left: 134
+        right: 129
         height: 4
       - key: full.build.configure
-        value: 49
-        left: null
-        right: null
-        height: 1
-      - key: full.design.confirm
-        value: 41
-        left: null
-        right: null
-        height: 1
-      - key: full.build.confirm
-        value: 50
-        left: 134
-        right: 135
-        height: 2
-      - key: full.design.handoff
-        value: 42
-        left: 130
-        right: 124
-        height: 2
-      - key: full.design.document
-        value: 47
-        left: 136
-        right: 137
-        height: 3
-      - key: full.open.confirm
-        value: 44
-        left: 138
-        right: 127
-        height: 4
-      - key: full.build.plan
         value: 51
         left: null
         right: null
         height: 1
       - key: full.design.confirm
-        value: 41
+        value: 43
         left: null
         right: null
         height: 1
-      - key: full.build.plan.evidence
-        value: 52
-        left: 140
-        right: 141
-        height: 2
       - key: full.build.confirm
-        value: 50
-        left: 134
-        right: 142
+        value: 52
+        left: 136
+        right: 137
+        height: 2
+      - key: full.design.handoff
+        value: 44
+        left: 132
+        right: 126
+        height: 2
+      - key: full.design.document
+        value: 49
+        left: 138
+        right: 139
         height: 3
       - key: full.open.confirm
-        value: 44
-        left: 137
-        right: 127
-        height: 3
-      - key: full.design.document
-        value: 47
-        left: 143
-        right: 144
+        value: 46
+        left: 140
+        right: 129
         height: 4
-      - key: full.build.execute
+      - key: full.build.plan
         value: 53
         left: null
         right: null
         height: 1
-      - key: full.build.confirm
-        value: 50
-        left: 134
-        right: 146
-        height: 2
-      - key: full.build.plan.evidence
-        value: 52
-        left: null
-        right: 141
-        height: 2
-      - key: full.build.plan
-        value: 51
-        left: 147
-        right: 148
-        height: 3
-      - key: full.design.document
-        value: 47
-        left: 149
-        right: 144
-        height: 4
-      - key: full.open.evidence
-        value: 45
+      - key: full.design.confirm
+        value: 43
         left: null
         right: null
         height: 1
-      - key: full.verify.run
+      - key: full.build.plan.evidence
         value: 54
-        left: null
-        right: null
-        height: 1
-      - key: full.open.revalidate
-        value: 46
-        left: 151
-        right: 152
+        left: 142
+        right: 143
         height: 2
+      - key: full.build.confirm
+        value: 52
+        left: 136
+        right: 144
+        height: 3
       - key: full.open.confirm
-        value: 44
-        left: 137
-        right: 153
+        value: 46
+        left: 139
+        right: 129
         height: 3
       - key: full.design.document
-        value: 47
-        left: 149
-        right: 154
-        height: 4
-      - key: full.build.plan.evidence
-        value: 56
-        left: null
-        right: 141
-        height: 2
-      - key: full.build.plan
-        value: 55
-        left: 147
-        right: 156
-        height: 3
-      - key: full.design.document
-        value: 47
-        left: 157
-        right: 154
+        value: 49
+        left: 145
+        right: 146
         height: 4
       - key: full.build.execute
-        value: 57
+        value: 55
         left: null
         right: null
         height: 1
       - key: full.build.confirm
-        value: 50
-        left: 134
-        right: 159
+        value: 52
+        left: 136
+        right: 148
+        height: 2
+      - key: full.build.plan.evidence
+        value: 54
+        left: null
+        right: 143
         height: 2
       - key: full.build.plan
-        value: 55
-        left: 160
-        right: 156
+        value: 53
+        left: 149
+        right: 150
         height: 3
       - key: full.design.document
-        value: 47
-        left: 161
-        right: 154
+        value: 49
+        left: 151
+        right: 146
         height: 4
-      - key: full.verify.report.evidence
-        value: 58
+      - key: full.open.evidence
+        value: 47
         left: null
         right: null
         height: 1
       - key: full.verify.run
-        value: 59
-        left: 163
+        value: 56
+        left: null
         right: null
-        height: 2
+        height: 1
       - key: full.open.revalidate
-        value: 46
-        left: 151
-        right: 164
-        height: 3
+        value: 48
+        left: 153
+        right: 154
+        height: 2
       - key: full.open.confirm
-        value: 44
-        left: 137
-        right: 165
-        height: 4
+        value: 46
+        left: 139
+        right: 155
+        height: 3
       - key: full.design.document
-        value: 47
-        left: 161
-        right: 166
-        height: 5
-      - key: full.archive.confirm
+        value: 49
+        left: 151
+        right: 156
+        height: 4
+      - key: full.build.plan.evidence
+        value: 58
+        left: null
+        right: 143
+        height: 2
+      - key: full.build.plan
+        value: 57
+        left: 149
+        right: 158
+        height: 3
+      - key: full.design.document
+        value: 49
+        left: 159
+        right: 156
+        height: 4
+      - key: full.build.execute
+        value: 59
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 52
+        left: 136
+        right: 161
+        height: 2
+      - key: full.build.plan
+        value: 57
+        left: 162
+        right: 158
+        height: 3
+      - key: full.design.document
+        value: 49
+        left: 163
+        right: 156
+        height: 4
+      - key: full.verify.report.evidence
         value: 60
         left: null
         right: null
         height: 1
-      - key: full.build.configure
-        value: 49
-        left: null
-        right: null
-        height: 1
-      - key: full.archive.prepare
+      - key: full.verify.run
         value: 61
-        left: 168
-        right: 169
+        left: 165
+        right: null
         height: 2
-      - key: full.build.confirm
-        value: 50
-        left: 170
-        right: 159
+      - key: full.open.revalidate
+        value: 48
+        left: 153
+        right: 166
         height: 3
-      - key: full.build.plan
-        value: 55
-        left: 171
-        right: 156
+      - key: full.open.confirm
+        value: 46
+        left: 139
+        right: 167
         height: 4
       - key: full.design.document
-        value: 47
-        left: 172
-        right: 166
+        value: 49
+        left: 163
+        right: 168
         height: 5
-      - key: full.archive.preflight
+      - key: full.archive.confirm
         value: 62
         left: null
         right: null
         height: 1
-      - key: full.archive.confirm
-        value: 60
-        left: null
-        right: 174
-        height: 2
-      - key: full.build.confirm
-        value: 50
-        left: 169
-        right: 159
-        height: 2
-      - key: full.archive.prepare
-        value: 61
-        left: 175
-        right: 176
-        height: 3
-      - key: full.build.plan
-        value: 55
-        left: 177
-        right: 156
-        height: 4
-      - key: full.design.document
-        value: 47
-        left: 178
-        right: 166
-        height: 5
-      - key: full.open
-        value: 63
-        left: null
-        right: null
-        height: 1
-      - key: full.open.evidence
-        value: 65
-        left: null
-        right: null
-        height: 1
-      - key: full.open.confirm
-        value: 64
-        left: 180
-        right: 181
-        height: 2
-      - key: full.open.revalidate
-        value: 66
-        left: null
-        right: null
-        height: 1
-      - key: full.open.evidence
-        value: 65
-        left: null
-        right: 183
-        height: 2
-      - key: full.open.confirm
-        value: 64
-        left: 180
-        right: 184
-        height: 3
-      - key: full.design.confirm
-        value: 67
-        left: null
-        right: null
-        height: 1
-      - key: full.open
-        value: 63
-        left: null
-        right: null
-        height: 1
-      - key: full.design.handoff
-        value: 68
-        left: 186
-        right: 187
-        height: 2
-      - key: full.open.confirm
-        value: 64
-        left: 188
-        right: 184
-        height: 3
-      - key: full.design.confirm
-        value: 67
-        left: null
-        right: null
-        height: 1
-      - key: full.design.evidence
-        value: 70
-        left: null
-        right: null
-        height: 1
-      - key: full.design.document
-        value: 69
-        left: 190
-        right: 191
-        height: 2
-      - key: full.design.handoff
-        value: 68
-        left: 192
-        right: 187
-        height: 3
-      - key: full.open.confirm
-        value: 64
-        left: 193
-        right: 184
-        height: 4
       - key: full.build.configure
-        value: 71
-        left: null
-        right: null
-        height: 1
-      - key: full.design.confirm
-        value: 67
-        left: null
-        right: null
-        height: 1
-      - key: full.build.confirm
-        value: 72
-        left: 195
-        right: 196
-        height: 2
-      - key: full.design.handoff
-        value: 68
-        left: 191
-        right: 187
-        height: 2
-      - key: full.design.document
-        value: 69
-        left: 197
-        right: 198
-        height: 3
-      - key: full.open.confirm
-        value: 64
-        left: 199
-        right: 184
-        height: 4
-      - key: full.open
-        value: 43
-        left: null
-        right: null
-        height: 1
-      - key: full.open.evidence
-        value: 45
-        left: null
-        right: null
-        height: 1
-      - key: full.open.confirm
-        value: 44
-        left: 201
-        right: 202
-        height: 2
-      - key: full.build.configure
-        value: 71
-        left: null
-        right: null
-        height: 1
-      - key: full.build.plan
-        value: 73
-        left: null
-        right: null
-        height: 1
-      - key: full.build.confirm
-        value: 72
-        left: 204
-        right: 205
-        height: 2
-      - key: full.design.confirm
-        value: 67
-        left: null
-        right: null
-        height: 1
-      - key: full.design.evidence
-        value: 70
-        left: null
-        right: null
-        height: 1
-      - key: full.design.document
-        value: 69
-        left: 207
-        right: 208
-        height: 2
-      - key: full.build.plan.evidence
-        value: 74
-        left: 206
-        right: 209
-        height: 3
-      - key: full.open
-        value: 63
-        left: null
-        right: null
-        height: 1
-      - key: full.open.revalidate
-        value: 66
-        left: null
-        right: null
-        height: 1
-      - key: full.open.evidence
-        value: 65
-        left: null
-        right: 212
-        height: 2
-      - key: full.open.confirm
-        value: 64
-        left: 211
-        right: 213
-        height: 3
-      - key: full.design.handoff
-        value: 68
-        left: 210
-        right: 214
-        height: 4
-      - key: full.build.execute
-        value: 75
-        left: null
-        right: null
-        height: 1
-      - key: full.build.plan
-        value: 73
-        left: 216
-        right: null
-        height: 2
-      - key: full.build.confirm
-        value: 72
-        left: 204
-        right: 217
-        height: 3
-      - key: full.build.plan.evidence
-        value: 74
-        left: 218
-        right: 209
-        height: 4
-      - key: full.design.handoff
-        value: 68
-        left: 219
-        right: 214
-        height: 5
-      - key: full.open.evidence
-        value: 65
-        left: null
-        right: null
-        height: 1
-      - key: full.open.confirm
-        value: 64
-        left: 211
-        right: 221
-        height: 2
-      - key: full.verify.run
-        value: 77
-        left: null
-        right: null
-        height: 1
-      - key: full.verify.report.evidence
-        value: 76
-        left: null
-        right: 223
-        height: 2
-      - key: full.open.revalidate
-        value: 66
-        left: 222
-        right: 224
-        height: 3
-      - key: full.design.handoff
-        value: 68
-        left: 219
-        right: 225
-        height: 5
-      - key: full.archive.confirm
-        value: 78
-        left: null
-        right: null
-        height: 1
-      - key: full.build.configure
-        value: 71
-        left: null
-        right: null
-        height: 1
-      - key: full.archive.prepare
-        value: 79
-        left: 227
-        right: 228
-        height: 2
-      - key: full.build.confirm
-        value: 72
-        left: 229
-        right: 217
-        height: 3
-      - key: full.build.plan.evidence
-        value: 74
-        left: 230
-        right: 209
-        height: 4
-      - key: full.design.handoff
-        value: 68
-        left: 231
-        right: 225
-        height: 5
-      - key: full.archive.preflight
-        value: 80
-        left: null
-        right: null
-        height: 1
-      - key: full.archive.confirm
-        value: 78
-        left: null
-        right: 233
-        height: 2
-      - key: full.archive.prepare
-        value: 79
-        left: 234
-        right: 228
-        height: 3
-      - key: full.build.plan.evidence
-        value: 74
-        left: 217
-        right: 209
-        height: 3
-      - key: full.build.confirm
-        value: 72
-        left: 235
-        right: 236
-        height: 4
-      - key: full.design.handoff
-        value: 68
-        left: 237
-        right: 225
-        height: 5
-      - key: full.archive.confirm
-        value: 78
-        left: null
-        right: null
-        height: 1
-      - key: full.archive.preflight
-        value: 80
-        left: null
-        right: null
-        height: 1
-      - key: full.archive.execute
-        value: 81
-        left: 239
-        right: 240
-        height: 2
-      - key: full.archive.prepare
-        value: 79
-        left: 241
-        right: 228
-        height: 3
-      - key: full.build.confirm
-        value: 72
-        left: 242
-        right: 236
-        height: 4
-      - key: full.design.handoff
-        value: 68
-        left: 243
-        right: 225
-        height: 5
-      - key: full.open
-        value: 43
-        left: null
-        right: null
-        height: 1
-      - key: full.open.revalidate
-        value: 46
-        left: null
-        right: null
-        height: 1
-      - key: full.open.evidence
-        value: 45
-        left: null
-        right: 246
-        height: 2
-      - key: full.open.confirm
-        value: 44
-        left: 245
-        right: 247
-        height: 3
-      - key: full.design.confirm
-        value: 82
-        left: null
-        right: null
-        height: 1
-      - key: full.open
-        value: 43
-        left: null
-        right: null
-        height: 1
-      - key: full.design.handoff
-        value: 83
-        left: 249
-        right: 250
-        height: 2
-      - key: full.open.confirm
-        value: 44
-        left: 251
-        right: 247
-        height: 3
-      - key: full.design.confirm
-        value: 84
-        left: null
-        right: null
-        height: 1
-      - key: full.design.handoff
-        value: 85
-        left: 253
-        right: 250
-        height: 2
-      - key: full.open.confirm
-        value: 44
-        left: 254
-        right: 247
-        height: 3
-      - key: full.open.evidence
-        value: 45
-        left: null
-        right: null
-        height: 1
-      - key: full.open
-        value: 43
-        left: null
-        right: 256
-        height: 2
-      - key: full.design.handoff
-        value: 83
-        left: null
-        right: null
-        height: 1
-      - key: full.open.confirm
-        value: 44
-        left: null
-        right: null
-        height: 1
-      - key: full.open.revalidate
-        value: 46
-        left: null
-        right: null
-        height: 1
-      - key: full.open.evidence
-        value: 45
-        left: 259
-        right: 260
-        height: 2
-      - key: full.open
-        value: 43
-        left: 258
-        right: 261
-        height: 3
-      - key: full.design.confirm
-        value: 82
-        left: null
-        right: null
-        height: 1
-      - key: full.design.handoff
-        value: 85
-        left: 263
-        right: null
-        height: 2
-      - key: full.open
-        value: 43
-        left: 264
-        right: 261
-        height: 3
-      - key: full.design.confirm
-        value: 84
-        left: null
-        right: null
-        height: 1
-      - key: full.design.handoff
-        value: 42
-        left: 266
-        right: null
-        height: 2
-      - key: full.open
-        value: 43
-        left: 267
-        right: 261
-        height: 3
-      - key: full.build.configure
-        value: 49
-        left: null
-        right: null
-        height: 1
-      - key: full.design.document
-        value: 47
-        left: null
-        right: null
-        height: 1
-      - key: full.design.handoff
-        value: 42
-        left: null
-        right: null
-        height: 1
-      - key: full.design.evidence
-        value: 48
-        left: 270
-        right: 271
-        height: 2
-      - key: full.design.confirm
-        value: 41
-        left: 269
-        right: 272
-        height: 3
-      - key: full.open
-        value: 43
-        left: 273
-        right: 261
-        height: 4
-      - key: full.archive.prepare
-        value: 61
-        left: null
-        right: null
-        height: 1
-      - key: full.build.confirm
-        value: 50
-        left: null
-        right: null
-        height: 1
-      - key: full.build.configure
-        value: 49
-        left: 275
-        right: 276
-        height: 2
-      - key: full.build.plan.evidence
-        value: 56
-        left: null
-        right: null
-        height: 1
-      - key: full.build.plan
-        value: 55
-        left: null
-        right: 278
-        height: 2
-      - key: full.build.execute
-        value: 57
-        left: 277
-        right: 279
-        height: 3
-      - key: full.open.revalidate
-        value: 46
-        left: null
-        right: null
-        height: 1
-      - key: full.verify.run
-        value: 59
-        left: null
-        right: null
-        height: 1
-      - key: full.verify.report.evidence
-        value: 58
-        left: 281
-        right: 282
-        height: 2
-      - key: full.open.evidence
-        value: 45
-        left: 259
-        right: 283
-        height: 3
-      - key: full.open
-        value: 43
-        left: 272
-        right: 284
-        height: 4
-      - key: full.design.confirm
-        value: 41
-        left: 280
-        right: 285
-        height: 5
-      - key: full.open.evidence
-        value: 65
-        left: null
-        right: null
-        height: 1
-      - key: full.open
-        value: 63
-        left: null
-        right: 287
-        height: 2
-      - key: full.design.handoff
-        value: 68
-        left: null
-        right: null
-        height: 1
-      - key: full.open.confirm
-        value: 64
-        left: null
-        right: null
-        height: 1
-      - key: full.open.revalidate
-        value: 66
-        left: null
-        right: null
-        height: 1
-      - key: full.open.evidence
-        value: 65
-        left: 290
-        right: 291
-        height: 2
-      - key: full.open
-        value: 63
-        left: 289
-        right: 292
-        height: 3
-      - key: full.build.configure
-        value: 71
-        left: null
-        right: null
-        height: 1
-      - key: full.design.document
-        value: 69
-        left: null
-        right: null
-        height: 1
-      - key: full.design.handoff
-        value: 68
-        left: null
-        right: null
-        height: 1
-      - key: full.design.evidence
-        value: 70
-        left: 295
-        right: 296
-        height: 2
-      - key: full.design.confirm
-        value: 67
-        left: 294
-        right: 297
-        height: 3
-      - key: full.open
-        value: 63
-        left: 298
-        right: 292
-        height: 4
-      - key: full.archive.prepare
-        value: 79
-        left: null
-        right: null
-        height: 1
-      - key: full.build.confirm
-        value: 72
-        left: null
-        right: null
-        height: 1
-      - key: full.build.configure
-        value: 71
-        left: 300
-        right: 301
-        height: 2
-      - key: full.build.plan.evidence
-        value: 74
-        left: null
-        right: null
-        height: 1
-      - key: full.build.plan
-        value: 73
-        left: null
-        right: 303
-        height: 2
-      - key: full.build.execute
-        value: 75
-        left: 302
-        right: 304
-        height: 3
-      - key: full.open.revalidate
-        value: 66
-        left: null
-        right: null
-        height: 1
-      - key: full.verify.run
-        value: 77
-        left: null
-        right: null
-        height: 1
-      - key: full.verify.report.evidence
-        value: 76
-        left: 306
-        right: 307
-        height: 2
-      - key: full.open.evidence
-        value: 65
-        left: 290
-        right: 308
-        height: 3
-      - key: full.open
-        value: 63
-        left: 297
-        right: 309
-        height: 4
-      - key: full.design.confirm
-        value: 67
-        left: 305
-        right: 310
-        height: 5
-      - key: full.open
-        value: 43
-        left: null
-        right: null
-        height: 1
-      - key: full.design.confirm
-        value: 41
-        left: null
-        right: null
-        height: 1
-      - key: full.design.handoff
-        value: 42
-        left: null
-        right: null
-        height: 1
-      - key: full.design.document
-        value: 47
-        left: 313
-        right: 314
-        height: 2
-      - key: full.open.confirm
-        value: 44
-        left: null
-        right: null
-        height: 1
-      - key: full.open.revalidate
-        value: 46
-        left: null
-        right: null
-        height: 1
-      - key: full.open.evidence
-        value: 45
-        left: 316
-        right: 317
-        height: 2
-      - key: full.open
-        value: 43
-        left: 315
-        right: 318
-        height: 3
-      - key: full.build.configure
-        value: 49
-        left: null
-        right: null
-        height: 1
-      - key: full.build.plan
         value: 51
         left: null
         right: null
         height: 1
-      - key: full.build.confirm
-        value: 50
-        left: 320
-        right: 321
-        height: 2
-      - key: full.design.document
-        value: 47
-        left: null
-        right: null
-        height: 1
-      - key: full.design.handoff
-        value: 42
-        left: null
-        right: null
-        height: 1
-      - key: full.design.evidence
-        value: 48
-        left: 323
-        right: 324
-        height: 2
-      - key: full.design.confirm
-        value: 41
-        left: 322
-        right: 325
-        height: 3
-      - key: full.open
-        value: 43
-        left: 326
-        right: 318
-        height: 4
-      - key: full.build.execute
-        value: 53
-        left: null
-        right: null
-        height: 1
-      - key: full.build.plan.evidence
-        value: 52
-        left: null
-        right: null
-        height: 1
-      - key: full.build.plan
-        value: 55
-        left: 328
-        right: 329
-        height: 2
-      - key: full.build.confirm
-        value: 50
-        left: 320
-        right: 330
-        height: 3
-      - key: full.verify.run
-        value: 54
-        left: null
-        right: null
-        height: 1
-      - key: full.open.revalidate
-        value: 46
-        left: null
-        right: 332
-        height: 2
-      - key: full.open.evidence
-        value: 45
-        left: 316
-        right: 333
-        height: 3
-      - key: full.open
-        value: 43
-        left: 325
-        right: 334
-        height: 4
-      - key: full.design.confirm
-        value: 41
-        left: 331
-        right: 335
-        height: 5
-      - key: full.build.execute
-        value: 57
-        left: null
-        right: null
-        height: 1
-      - key: full.build.plan.evidence
-        value: 56
-        left: null
-        right: null
-        height: 1
-      - key: full.build.plan
-        value: 55
-        left: 337
-        right: 338
-        height: 2
-      - key: full.build.confirm
-        value: 50
-        left: 320
-        right: 339
-        height: 3
-      - key: full.verify.run
-        value: 59
-        left: null
-        right: null
-        height: 1
-      - key: full.open.revalidate
-        value: 46
-        left: null
-        right: 341
-        height: 2
-      - key: full.open.evidence
-        value: 45
-        left: 316
-        right: 342
-        height: 3
-      - key: full.open
-        value: 43
-        left: 325
-        right: 343
-        height: 4
-      - key: full.design.confirm
-        value: 41
-        left: 340
-        right: 344
-        height: 5
-      - key: full.open
+      - key: full.archive.prepare
         value: 63
-        left: null
-        right: null
-        height: 1
-      - key: full.design.confirm
-        value: 67
-        left: null
-        right: null
-        height: 1
-      - key: full.design.handoff
-        value: 68
-        left: null
-        right: null
-        height: 1
-      - key: full.design.document
-        value: 69
-        left: 347
-        right: 348
+        left: 170
+        right: 171
         height: 2
-      - key: full.open.confirm
+      - key: full.build.confirm
+        value: 52
+        left: 172
+        right: 161
+        height: 3
+      - key: full.build.plan
+        value: 57
+        left: 173
+        right: 158
+        height: 4
+      - key: full.design.document
+        value: 49
+        left: 174
+        right: 168
+        height: 5
+      - key: full.archive.preflight
         value: 64
         left: null
         right: null
         height: 1
-      - key: full.open.revalidate
-        value: 66
+      - key: full.archive.confirm
+        value: 62
+        left: null
+        right: 176
+        height: 2
+      - key: full.build.confirm
+        value: 52
+        left: 171
+        right: 161
+        height: 2
+      - key: full.archive.prepare
+        value: 63
+        left: 177
+        right: 178
+        height: 3
+      - key: full.build.plan
+        value: 57
+        left: 179
+        right: 158
+        height: 4
+      - key: full.design.document
+        value: 49
+        left: 180
+        right: 168
+        height: 5
+      - key: full.open
+        value: 65
         left: null
         right: null
         height: 1
       - key: full.open.evidence
-        value: 65
-        left: 350
-        right: 351
-        height: 2
-      - key: full.open
-        value: 63
-        left: 349
-        right: 352
-        height: 3
-      - key: full.build.configure
-        value: 71
+        value: 67
         left: null
         right: null
         height: 1
-      - key: full.build.plan
+      - key: full.open.confirm
+        value: 66
+        left: 182
+        right: 183
+        height: 2
+      - key: full.open.revalidate
+        value: 68
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 67
+        left: null
+        right: 185
+        height: 2
+      - key: full.open.confirm
+        value: 66
+        left: 182
+        right: 186
+        height: 3
+      - key: full.design.confirm
+        value: 69
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 65
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 70
+        left: 188
+        right: 189
+        height: 2
+      - key: full.open.confirm
+        value: 66
+        left: 190
+        right: 186
+        height: 3
+      - key: full.design.confirm
+        value: 69
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 72
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 71
+        left: 192
+        right: 193
+        height: 2
+      - key: full.design.handoff
+        value: 70
+        left: 194
+        right: 189
+        height: 3
+      - key: full.open.confirm
+        value: 66
+        left: 195
+        right: 186
+        height: 4
+      - key: full.build.configure
         value: 73
         left: null
         right: null
         height: 1
+      - key: full.design.confirm
+        value: 69
+        left: null
+        right: null
+        height: 1
       - key: full.build.confirm
-        value: 72
-        left: 354
-        right: 355
+        value: 74
+        left: 197
+        right: 198
+        height: 2
+      - key: full.design.handoff
+        value: 70
+        left: 193
+        right: 189
         height: 2
       - key: full.design.document
+        value: 71
+        left: 199
+        right: 200
+        height: 3
+      - key: full.open.confirm
+        value: 66
+        left: 201
+        right: 186
+        height: 4
+      - key: full.open
+        value: 45
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 47
+        left: null
+        right: null
+        height: 1
+      - key: full.open.confirm
+        value: 46
+        left: 203
+        right: 204
+        height: 2
+      - key: full.build.configure
+        value: 73
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan
+        value: 75
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 74
+        left: 206
+        right: 207
+        height: 2
+      - key: full.design.confirm
+        value: 69
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 72
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 71
+        left: 209
+        right: 210
+        height: 2
+      - key: full.build.plan.evidence
+        value: 76
+        left: 208
+        right: 211
+        height: 3
+      - key: full.open
+        value: 65
+        left: null
+        right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 68
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 67
+        left: null
+        right: 214
+        height: 2
+      - key: full.open.confirm
+        value: 66
+        left: 213
+        right: 215
+        height: 3
+      - key: full.design.handoff
+        value: 70
+        left: 212
+        right: 216
+        height: 4
+      - key: full.build.execute
+        value: 77
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan
+        value: 75
+        left: 218
+        right: null
+        height: 2
+      - key: full.build.confirm
+        value: 74
+        left: 206
+        right: 219
+        height: 3
+      - key: full.build.plan.evidence
+        value: 76
+        left: 220
+        right: 211
+        height: 4
+      - key: full.design.handoff
+        value: 70
+        left: 221
+        right: 216
+        height: 5
+      - key: full.open.evidence
+        value: 67
+        left: null
+        right: null
+        height: 1
+      - key: full.open.confirm
+        value: 66
+        left: 213
+        right: 223
+        height: 2
+      - key: full.verify.run
+        value: 79
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.report.evidence
+        value: 78
+        left: null
+        right: 225
+        height: 2
+      - key: full.open.revalidate
+        value: 68
+        left: 224
+        right: 226
+        height: 3
+      - key: full.design.handoff
+        value: 70
+        left: 221
+        right: 227
+        height: 5
+      - key: full.archive.confirm
+        value: 80
+        left: null
+        right: null
+        height: 1
+      - key: full.build.configure
+        value: 73
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.prepare
+        value: 81
+        left: 229
+        right: 230
+        height: 2
+      - key: full.build.confirm
+        value: 74
+        left: 231
+        right: 219
+        height: 3
+      - key: full.build.plan.evidence
+        value: 76
+        left: 232
+        right: 211
+        height: 4
+      - key: full.design.handoff
+        value: 70
+        left: 233
+        right: 227
+        height: 5
+      - key: full.archive.preflight
+        value: 82
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.confirm
+        value: 80
+        left: null
+        right: 235
+        height: 2
+      - key: full.archive.prepare
+        value: 81
+        left: 236
+        right: 230
+        height: 3
+      - key: full.build.plan.evidence
+        value: 76
+        left: 219
+        right: 211
+        height: 3
+      - key: full.build.confirm
+        value: 74
+        left: 237
+        right: 238
+        height: 4
+      - key: full.design.handoff
+        value: 70
+        left: 239
+        right: 227
+        height: 5
+      - key: full.archive.confirm
+        value: 80
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.preflight
+        value: 82
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.execute
+        value: 83
+        left: 241
+        right: 242
+        height: 2
+      - key: full.archive.prepare
+        value: 81
+        left: 243
+        right: 230
+        height: 3
+      - key: full.build.confirm
+        value: 74
+        left: 244
+        right: 238
+        height: 4
+      - key: full.design.handoff
+        value: 70
+        left: 245
+        right: 227
+        height: 5
+      - key: full.open
+        value: 45
+        left: null
+        right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 48
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 47
+        left: null
+        right: 248
+        height: 2
+      - key: full.open.confirm
+        value: 46
+        left: 247
+        right: 249
+        height: 3
+      - key: full.delivery.confirm
+        value: 85
+        left: null
+        right: null
+        height: 1
+      - key: full.delivery.check
+        value: 84
+        left: null
+        right: 251
+        height: 2
+      - key: full.design.confirm
+        value: 86
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 45
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 87
+        left: 253
+        right: 254
+        height: 2
+      - key: full.open.revalidate
+        value: 48
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 47
+        left: null
+        right: 256
+        height: 2
+      - key: full.open.confirm
+        value: 46
+        left: 255
+        right: 257
+        height: 3
+      - key: full.design.confirm
+        value: 88
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 89
+        left: 259
+        right: 254
+        height: 2
+      - key: full.open.confirm
+        value: 46
+        left: 260
+        right: 257
+        height: 3
+      - key: full.archive.confirm
+        value: 80
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.preflight
+        value: 82
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.execute
+        value: 83
+        left: 262
+        right: 263
+        height: 2
+      - key: full.build.configure
+        value: 73
+        left: null
+        right: null
+        height: 1
+      - key: full.build.execute
+        value: 77
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 74
+        left: 265
+        right: 266
+        height: 2
+      - key: full.archive.prepare
+        value: 81
+        left: 264
+        right: 267
+        height: 3
+      - key: full.build.plan.evidence
+        value: 76
+        left: null
+        right: null
+        height: 1
+      - key: full.delivery.confirm
+        value: 85
+        left: null
+        right: null
+        height: 1
+      - key: full.delivery.check
+        value: 84
+        left: 269
+        right: 270
+        height: 2
+      - key: full.design.document
+        value: 71
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 70
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 72
+        left: 272
+        right: 273
+        height: 2
+      - key: full.design.confirm
+        value: 69
+        left: 271
+        right: 274
+        height: 3
+      - key: full.open.confirm
+        value: 66
+        left: null
+        right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 68
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.run
+        value: 79
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.report.evidence
+        value: 78
+        left: 277
+        right: 278
+        height: 2
+      - key: full.open.evidence
+        value: 67
+        left: 276
+        right: 279
+        height: 3
+      - key: full.open
+        value: 65
+        left: 275
+        right: 280
+        height: 4
+      - key: full.build.plan
+        value: 75
+        left: 268
+        right: 281
+        height: 5
+      - key: full.open.evidence
+        value: 47
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 45
+        left: null
+        right: 283
+        height: 2
+      - key: full.design.handoff
+        value: 87
+        left: null
+        right: null
+        height: 1
+      - key: full.open.confirm
+        value: 46
+        left: null
+        right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 48
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 47
+        left: 286
+        right: 287
+        height: 2
+      - key: full.open
+        value: 45
+        left: 285
+        right: 288
+        height: 3
+      - key: full.design.confirm
+        value: 86
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 89
+        left: 290
+        right: null
+        height: 2
+      - key: full.open
+        value: 45
+        left: 291
+        right: 288
+        height: 3
+      - key: full.design.confirm
+        value: 88
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 44
+        left: 293
+        right: null
+        height: 2
+      - key: full.open
+        value: 45
+        left: 294
+        right: 288
+        height: 3
+      - key: full.build.configure
+        value: 51
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 49
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 44
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 50
+        left: 297
+        right: 298
+        height: 2
+      - key: full.design.confirm
+        value: 43
+        left: 296
+        right: 299
+        height: 3
+      - key: full.open
+        value: 45
+        left: 300
+        right: 288
+        height: 4
+      - key: full.archive.prepare
+        value: 63
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 52
+        left: null
+        right: null
+        height: 1
+      - key: full.build.configure
+        value: 51
+        left: 302
+        right: 303
+        height: 2
+      - key: full.build.plan.evidence
+        value: 58
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan
+        value: 57
+        left: null
+        right: 305
+        height: 2
+      - key: full.build.execute
+        value: 59
+        left: 304
+        right: 306
+        height: 3
+      - key: full.open.revalidate
+        value: 48
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.run
+        value: 61
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.report.evidence
+        value: 60
+        left: 308
+        right: 309
+        height: 2
+      - key: full.open.evidence
+        value: 47
+        left: 286
+        right: 310
+        height: 3
+      - key: full.open
+        value: 45
+        left: 299
+        right: 311
+        height: 4
+      - key: full.design.confirm
+        value: 43
+        left: 307
+        right: 312
+        height: 5
+      - key: full.open.evidence
+        value: 67
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 65
+        left: null
+        right: 314
+        height: 2
+      - key: full.design.handoff
+        value: 70
+        left: null
+        right: null
+        height: 1
+      - key: full.open.confirm
+        value: 66
+        left: null
+        right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 68
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 67
+        left: 317
+        right: 318
+        height: 2
+      - key: full.open
+        value: 65
+        left: 316
+        right: 319
+        height: 3
+      - key: full.build.configure
+        value: 73
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 71
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 70
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 72
+        left: 322
+        right: 323
+        height: 2
+      - key: full.design.confirm
+        value: 69
+        left: 321
+        right: 324
+        height: 3
+      - key: full.open
+        value: 65
+        left: 325
+        right: 319
+        height: 4
+      - key: full.archive.prepare
+        value: 81
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 74
+        left: null
+        right: null
+        height: 1
+      - key: full.build.configure
+        value: 73
+        left: 327
+        right: 328
+        height: 2
+      - key: full.build.plan.evidence
+        value: 76
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan
+        value: 75
+        left: null
+        right: 330
+        height: 2
+      - key: full.build.execute
+        value: 77
+        left: 329
+        right: 331
+        height: 3
+      - key: full.open.revalidate
+        value: 68
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.run
+        value: 79
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.report.evidence
+        value: 78
+        left: 333
+        right: 334
+        height: 2
+      - key: full.open.evidence
+        value: 67
+        left: 317
+        right: 335
+        height: 3
+      - key: full.open
+        value: 65
+        left: 324
+        right: 336
+        height: 4
+      - key: full.design.confirm
+        value: 69
+        left: 332
+        right: 337
+        height: 5
+      - key: full.delivery.check
+        value: 84
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 45
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 43
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 44
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 49
+        left: 341
+        right: 342
+        height: 2
+      - key: full.open.confirm
+        value: 46
+        left: null
+        right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 48
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 47
+        left: 344
+        right: 345
+        height: 2
+      - key: full.open
+        value: 45
+        left: 343
+        right: 346
+        height: 3
+      - key: full.build.configure
+        value: 51
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan
+        value: 53
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 52
+        left: 348
+        right: 349
+        height: 2
+      - key: full.design.document
+        value: 49
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 44
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 50
+        left: 351
+        right: 352
+        height: 2
+      - key: full.design.confirm
+        value: 43
+        left: 350
+        right: 353
+        height: 3
+      - key: full.open
+        value: 45
+        left: 354
+        right: 346
+        height: 4
+      - key: full.build.execute
+        value: 55
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan.evidence
+        value: 54
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan
+        value: 57
+        left: 356
+        right: 357
+        height: 2
+      - key: full.build.confirm
+        value: 52
+        left: 348
+        right: 358
+        height: 3
+      - key: full.verify.run
+        value: 56
+        left: null
+        right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 48
+        left: null
+        right: 360
+        height: 2
+      - key: full.open.evidence
+        value: 47
+        left: 344
+        right: 361
+        height: 3
+      - key: full.open
+        value: 45
+        left: 353
+        right: 362
+        height: 4
+      - key: full.design.confirm
+        value: 43
+        left: 359
+        right: 363
+        height: 5
+      - key: full.build.execute
+        value: 59
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan.evidence
+        value: 58
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan
+        value: 57
+        left: 365
+        right: 366
+        height: 2
+      - key: full.build.confirm
+        value: 52
+        left: 348
+        right: 367
+        height: 3
+      - key: full.verify.run
+        value: 61
+        left: null
+        right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 48
+        left: null
+        right: 369
+        height: 2
+      - key: full.open.evidence
+        value: 47
+        left: 344
+        right: 370
+        height: 3
+      - key: full.open
+        value: 45
+        left: 353
+        right: 371
+        height: 4
+      - key: full.design.confirm
+        value: 43
+        left: 368
+        right: 372
+        height: 5
+      - key: full.open
+        value: 65
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
         value: 69
         left: null
         right: null
         height: 1
       - key: full.design.handoff
-        value: 68
-        left: null
-        right: null
-        height: 1
-      - key: full.design.evidence
         value: 70
-        left: 357
-        right: 358
-        height: 2
-      - key: full.design.confirm
-        value: 67
-        left: 356
-        right: 359
-        height: 3
-      - key: full.open
-        value: 63
-        left: 360
-        right: 352
-        height: 4
-      - key: full.build.execute
-        value: 75
         left: null
         right: null
         height: 1
-      - key: full.build.plan.evidence
-        value: 74
-        left: null
-        right: null
-        height: 1
-      - key: full.build.plan
-        value: 73
-        left: 362
-        right: 363
+      - key: full.design.document
+        value: 71
+        left: 375
+        right: 376
         height: 2
-      - key: full.build.confirm
-        value: 72
-        left: 354
-        right: 364
-        height: 3
-      - key: full.verify.run
-        value: 77
+      - key: full.open.confirm
+        value: 66
         left: null
         right: null
         height: 1
       - key: full.open.revalidate
-        value: 66
+        value: 68
         left: null
-        right: 366
-        height: 2
+        right: null
+        height: 1
       - key: full.open.evidence
+        value: 67
+        left: 378
+        right: 379
+        height: 2
+      - key: full.open
         value: 65
-        left: 350
-        right: 367
+        left: 377
+        right: 380
+        height: 3
+      - key: full.build.configure
+        value: 73
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan
+        value: 75
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 74
+        left: 382
+        right: 383
+        height: 2
+      - key: full.design.document
+        value: 71
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 70
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 72
+        left: 385
+        right: 386
+        height: 2
+      - key: full.design.confirm
+        value: 69
+        left: 384
+        right: 387
         height: 3
       - key: full.open
-        value: 63
-        left: 359
-        right: 368
+        value: 65
+        left: 388
+        right: 380
+        height: 4
+      - key: full.build.execute
+        value: 77
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan.evidence
+        value: 76
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan
+        value: 75
+        left: 390
+        right: 391
+        height: 2
+      - key: full.build.confirm
+        value: 74
+        left: 382
+        right: 392
+        height: 3
+      - key: full.verify.run
+        value: 79
+        left: null
+        right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 68
+        left: null
+        right: 394
+        height: 2
+      - key: full.open.evidence
+        value: 67
+        left: 378
+        right: 395
+        height: 3
+      - key: full.open
+        value: 65
+        left: 387
+        right: 396
         height: 4
       - key: full.design.confirm
-        value: 67
-        left: 365
-        right: 369
+        value: 69
+        left: 393
+        right: 397
         height: 5
     maps:
       - null
@@ -5488,51 +6259,55 @@ run_checkpoint:
       - 110
       - 116
       - 122
-      - 128
-      - 133
-      - 139
-      - 145
-      - 150
-      - 155
-      - 158
-      - 162
-      - 167
-      - 173
-      - 179
-      - 182
-      - 185
-      - 189
-      - 194
-      - 200
-      - 203
-      - 215
-      - 220
-      - 226
-      - 232
-      - 238
-      - 244
-      - 248
+      - 124
+      - 130
+      - 135
+      - 141
+      - 147
+      - 152
+      - 157
+      - 160
+      - 164
+      - 169
+      - 175
+      - 181
+      - 184
+      - 187
+      - 191
+      - 196
+      - 202
+      - 205
+      - 217
+      - 222
+      - 228
+      - 234
+      - 240
+      - 246
+      - 250
       - 252
-      - 255
-      - 257
-      - 262
-      - 265
-      - 268
-      - 274
-      - 286
-      - 288
-      - 293
-      - 299
-      - 311
-      - 312
-      - 319
-      - 327
-      - 336
-      - 345
-      - 346
-      - 353
-      - 361
-      - 370
+      - 258
+      - 261
+      - 282
+      - 284
+      - 289
+      - 292
+      - 295
+      - 301
+      - 313
+      - 315
+      - 320
+      - 326
+      - 338
+      - 339
+      - 340
+      - 347
+      - 355
+      - 364
+      - 373
+      - 374
+      - 381
+      - 389
+      - 398
     bindings:
       - path:
           - actions
@@ -5703,6 +6478,18 @@ run_checkpoint:
           - outputs
         map: 26
       - path:
+          - actions
+          - "28"
+          - input
+          - outputs
+        map: 0
+      - path:
+          - actions
+          - "29"
+          - input
+          - outputs
+        map: 27
+      - path:
           - actionContexts
           - dashboard-sis-report-filter-export:1
           - results
@@ -5711,57 +6498,57 @@ run_checkpoint:
           - actionContexts
           - dashboard-sis-report-filter-export:11
           - results
-        map: 27
+        map: 28
       - path:
           - actionContexts
           - dashboard-sis-report-filter-export:13
           - results
-        map: 28
+        map: 29
       - path:
           - actionContexts
           - dashboard-sis-report-filter-export:15
           - results
-        map: 29
+        map: 30
       - path:
           - actionContexts
           - dashboard-sis-report-filter-export:17
           - results
-        map: 30
+        map: 31
       - path:
           - actionContexts
           - dashboard-sis-report-filter-export:18
           - results
-        map: 31
+        map: 32
       - path:
           - actionContexts
           - dashboard-sis-report-filter-export:19
           - results
-        map: 32
+        map: 33
       - path:
           - actionContexts
           - dashboard-sis-report-filter-export:21
           - results
-        map: 33
+        map: 34
       - path:
           - actionContexts
           - dashboard-sis-report-filter-export:22
           - results
-        map: 34
+        map: 35
       - path:
           - actionContexts
           - dashboard-sis-report-filter-export:24
           - results
-        map: 35
+        map: 36
       - path:
           - actionContexts
           - dashboard-sis-report-filter-export:26
           - results
-        map: 36
+        map: 37
       - path:
           - actionContexts
           - dashboard-sis-report-filter-export:27
           - results
-        map: 37
+        map: 38
       - path:
           - actionContexts
           - dashboard-sis-report-filter-export:28
@@ -5771,176 +6558,191 @@ run_checkpoint:
           - actionContexts
           - dashboard-sis-report-filter-export:31
           - results
-        map: 38
+        map: 39
       - path:
           - actionContexts
           - dashboard-sis-report-filter-export:32
           - results
-        map: 39
+        map: 40
       - path:
           - actionContexts
           - dashboard-sis-report-filter-export:34
           - results
-        map: 40
+        map: 41
       - path:
           - actionContexts
           - dashboard-sis-report-filter-export:36
           - results
-        map: 41
+        map: 42
       - path:
           - actionContexts
           - dashboard-sis-report-filter-export:38
           - results
-        map: 42
+        map: 43
       - path:
           - actionContexts
           - dashboard-sis-report-filter-export:4
           - results
-        map: 43
+        map: 44
       - path:
           - actionContexts
           - dashboard-sis-report-filter-export:40
           - results
-        map: 44
+        map: 45
       - path:
           - actionContexts
           - dashboard-sis-report-filter-export:41
           - results
-        map: 45
+        map: 46
       - path:
           - actionContexts
           - dashboard-sis-report-filter-export:43
           - results
-        map: 46
+        map: 47
       - path:
           - actionContexts
           - dashboard-sis-report-filter-export:45
           - results
-        map: 47
+        map: 48
       - path:
           - actionContexts
           - dashboard-sis-report-filter-export:46
           - results
-        map: 48
+        map: 49
       - path:
           - actionContexts
           - dashboard-sis-report-filter-export:47
           - results
-        map: 49
+        map: 50
+      - path:
+          - actionContexts
+          - dashboard-sis-report-filter-export:48
+          - results
+        map: 0
       - path:
           - actionContexts
           - dashboard-sis-report-filter-export:5
           - results
-        map: 50
+        map: 51
+      - path:
+          - actionContexts
+          - dashboard-sis-report-filter-export:50
+          - results
+        map: 52
       - path:
           - actionContexts
           - dashboard-sis-report-filter-export:7
           - results
-        map: 51
+        map: 53
       - path:
           - actionContexts
           - dashboard-sis-report-filter-export:9
           - results
-        map: 52
-      - path:
-          - outputs
-        map: 49
-      - path:
-          - waits
-          - "0"
-          - results
-        map: 53
-      - path:
-          - waits
-          - "1"
-          - results
         map: 54
       - path:
-          - waits
-          - "2"
-          - results
+          - outputs
         map: 55
       - path:
           - waits
-          - "3"
+          - "0"
           - results
         map: 56
       - path:
           - waits
-          - "4"
+          - "1"
           - results
         map: 57
       - path:
           - waits
-          - "5"
+          - "2"
           - results
         map: 58
       - path:
           - waits
-          - "6"
+          - "3"
           - results
         map: 59
       - path:
           - waits
-          - "7"
+          - "4"
           - results
         map: 60
       - path:
           - waits
-          - "8"
+          - "5"
           - results
         map: 61
       - path:
           - waits
-          - "9"
+          - "6"
           - results
         map: 62
       - path:
-          - evidenceWaits
-          - "0"
+          - waits
+          - "7"
           - results
         map: 63
       - path:
-          - evidenceWaits
-          - "1"
+          - waits
+          - "8"
           - results
         map: 64
       - path:
-          - evidenceWaits
-          - "2"
+          - waits
+          - "9"
           - results
         map: 65
       - path:
-          - evidenceWaits
-          - "3"
+          - waits
+          - "10"
           - results
         map: 66
       - path:
           - evidenceWaits
-          - "4"
+          - "0"
           - results
         map: 67
       - path:
           - evidenceWaits
-          - "5"
+          - "1"
           - results
         map: 68
       - path:
           - evidenceWaits
-          - "6"
+          - "2"
           - results
         map: 69
       - path:
           - evidenceWaits
-          - "7"
+          - "3"
           - results
         map: 70
       - path:
           - evidenceWaits
-          - "8"
+          - "4"
           - results
         map: 71
-  storageHash: c42ba14a46610730ab38e749339b1a8b121fcdc46b40c6cd16c1166b7f85cb9d
+      - path:
+          - evidenceWaits
+          - "5"
+          - results
+        map: 72
+      - path:
+          - evidenceWaits
+          - "6"
+          - results
+        map: 73
+      - path:
+          - evidenceWaits
+          - "7"
+          - results
+        map: 74
+      - path:
+          - evidenceWaits
+          - "8"
+          - results
+        map: 75
+  storageHash: 3f4eeacc63549b36b2149ab6adf772da5e20fa67fb588004e9df384358f28dd6
 direct_override: false
 handoff_context: openspec/changes/archive/2026-12-02-dashboard-sis-report-filter-export/proposal.md
 handoff_hash: d6d2474af18cc98a8edcc261eee329d248d818a0ac125721c40f1910ca720b84
