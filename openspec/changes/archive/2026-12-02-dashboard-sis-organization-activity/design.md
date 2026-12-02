@@ -1,3 +1,11 @@
+---
+comet_change: dashboard-sis-organization-activity
+role: technical-design
+canonical_spec: openspec
+archived-with: 2026-12-02-dashboard-sis-organization-activity
+status: final
+---
+
 Tech design: /Users/hello/Documents/upbase-sources/uplnd_po_workflow/intents/261112-report-dashboard/inception/tech-design/fe-technical-design.md (bản 0.4) và be-technical-design.md cùng thư mục @ 6edf8ed
 
 # Design
@@ -14,7 +22,26 @@ FE tech design 0.4, D19: khối Points và Activity là khối riêng, có query
 | `GET /reports/organization/activity/groups` | Như trên, cộng sắp và phân trang | Trang nhóm `points`, `activities`, `active_users`; `may_differ_from_total` |
 | `GET /reports/organization/activity/members` | Như trên, cộng `only_active?`, sắp và phân trang | Trang người `user_id`, họ tên, nhóm, `points`, `activities` |
 
-Backend tính khoảng liền trước và phần trăm tăng giảm. Nguồn là sổ `gamification_achievement_history` theo `occurred_at`, cắt ở `as_of`. Xuất dùng `ORG_ACTIVITY_MEMBERS`. Khối cũng có trong dữ liệu xuất của `ORG_OVERVIEW` và `ORG_GROUP_DETAIL` (BE spec export). WP5 chưa làm, DTO `activity/index.ts` còn `export {}`.
+Backend tính khoảng liền trước và phần trăm tăng giảm. Nguồn là sổ `gamification_achievement_history` theo `occurred_at`, cắt ở `as_of`. Xuất dùng `ORG_ACTIVITY_MEMBERS`. Khối cũng có trong dữ liệu xuất của `ORG_OVERVIEW` và `ORG_GROUP_DETAIL` (BE spec export).
+
+**Hiện trạng đã đọc lại ngày 2026-12-01 (thay cho phần "chưa có" ở bản mở change):**
+
+- **Backend WP5 đã có** trên `lms-be` `origin/feature/report-dashboard` (commit `41d4b35`, `ae064d0`): controller `apps/ops/src/dashboard/organization-activity/dashboard-organization-activity.controller.ts`, DTO `libs/interface/src/lib/dto/dashboard/activity/dashboard-activity-query.dto.ts`, kiểu `libs/modules/src/lib/dashboard/activity/dashboard-activity.types.ts`. `export-data` (WP8) vẫn chưa có.
+- **Giao diện đã có sẵn ở `ops-fe`** (từ nhánh UI, dữ liệu giả), không nằm ở `report/organization/activity/` như bản mở change ghi mà ở `features/dashboard/src/report/activity/` (`ActivityBlock`, `ActivityCompare`, `ActivityGroupTable`, `ActivityPeopleTable`), đã gắn vào `OrgOverviewPage` và `OrgGroupPage`; kiểu ở `libs/core/src/types/dashboard/activity.ts`; ba lời gọi ở `DashboardReportAPI` (`getOrgActivity`, `getOrgActivityGroups`, `getOrgActivityMembers`) gọi `fetcher` thẳng, **chưa qua lớp chuẩn hoá** của `DashboardReportBeAPI`.
+- Vì vậy việc của change này là **đưa giao diện có sẵn khớp spec và hợp đồng Backend thật**, không dựng mới. Các chỗ lệch giữa FE và BE đã tìm được (căn cứ `lms-be` `dashboard-activity.types.ts` và service):
+
+| Chỗ | FE hiện tại | Backend thật |
+|---|---|---|
+| Năm con số | `current` | `metrics` (và `metrics: null` khi người xem không có phạm vi) |
+| Khoảng tính | `range` ở cấp ngoài | `range` và `previous_range` lấy từ `period`; cần đối chiếu vị trí trường trong response |
+| Tên cột số người ở bảng nhóm | `active_people`, gửi `sort_by=active_people` | `active_users`; `sort_by` chỉ nhận `name`, `points`, `activities`, `active_users`, nên `active_people` bị 422 |
+| Tỷ lệ số người, trung bình | `active_rate` | `active_user_rate`, `average_points`, `average_activities` (có thể `null`) |
+| Nhóm của người | `groups: string[]` | `groups: {id,name}[]` |
+| `sort_by` của danh sách người | tên cột FE | chỉ `full_name`, `points`, `activities` |
+| Cờ | `first_enabled_on: string \| null` | chỉ có khi khoảng cắt ngang ngày bật; `previous_not_enabled_in_range` chỉ có khi có khoảng trước |
+| Envelope danh sách | `data.page.{items,meta}` | `{data: items[], meta}` (đã có chuẩn hoá chung ở lớp API cho 10 endpoint khác, chưa áp cho ba endpoint này) |
+
+Quyết định D1 đến D5 bên dưới giữ nguyên về hành vi; chỉ vị trí tệp và cách nối API đổi theo bảng trên.
 
 ## Goals / Non-Goals
 
@@ -58,8 +85,11 @@ Backend tính khoảng liền trước và phần trăm tăng giảm. Nguồn l�
 - Bấm ô People with Points or Activities thì bật hoặc tắt tham số URL `activity_active=1`. Tham số này đi vào query `activity/members` thành `only_active=true`, và danh sách hiện một nhãn "Showing people with Points or Activities" kèm nút bỏ lọc.
   - Lọc tại chỗ theo BR21.7, không mở drawer, vì PRD nói lọc danh sách của khối.
 - Tham số trang, sắp của hai bảng có tiền tố `activity_`, để không đụng tham số bảng của change #1 trên cùng màn.
+- **Chỗ lệch có chủ ý so với bản đầu, theo giao diện có sẵn:** giao diện hiện có hai tab "By group" và "People" trong khối (tab và lọc nằm trên URL ở `act_view=groups|people` và `act_only=1`, ghi bằng replace), thay vì hai bảng cùng hiện và tham số `activity_active=1`. Giữ tab và tên tham số `act_*` của bản có sẵn vì prototype `docs/prototype/report-dashboard/index-color.html` là chuẩn giao diện và PRD không quy định bố cục này; spec chỉ đòi lọc tại chỗ và trạng thái lọc nằm trên đường dẫn, cả hai đều thoả. Cần Design PIC xác nhận (Open Questions).
 
-### D5. Xuất
+### D5. Xuất (đã chuyển sang change `dashboard-sis-report-export`, 2026-12-02)
+
+Phần xuất của khối không làm trong change này: nút xuất của danh sách người và việc kiểm file xuất của tổng quan và chi tiết nhóm đã thành tasks 1.6 và 1.7 của `dashboard-sis-report-export`, cùng yêu cầu spec "Xuất danh sách người của khối", vì cùng chờ Backend WP8 và dùng `ExportButton` của change đó. Nội dung D5 dưới đây giữ làm ngữ cảnh cho change kia.
 
 - `ActivityMembersTable` có `ExportButton` với `ORG_ACTIVITY_MEMBERS`, kèm `group_id`, `group_ids`, `user_ids`, `date_from`, `date_to` và `only_active` khi đang lọc.
 - Nút xuất của tổng quan và chi tiết nhóm (change #2) đã gồm khối theo BE spec export, nên change này không đổi nút đó; chỉ kiểm file có phần Points và Activity (task 4.2).
@@ -75,7 +105,7 @@ Không màu cứng; dấu tăng giảm không dùng màu riêng ngoài lớp có
 
 ## Risks / Trade-offs
 
-- [WP5 chưa có, DTO trống; tên cờ ghi chú chưa rõ] → Kiểu tạm ở `activity.ts`. Task 1.2 đối chiếu. Nhóm 2 đến 4 chờ WP5.
+- [Hợp đồng WP5 đã có nhưng FE còn gọi `fetcher` thẳng và dùng tên trường cũ (bảng ở Context)] → nhóm 1 đưa ba endpoint qua lớp `DashboardReportBeAPI` và chuẩn hoá về mô hình màn hình; `sort_by=active_people` hiện gây 422 trên Backend thật nên là việc đầu tiên.
 - [Dữ liệu Gamification có đủ để tính theo khoảng bất kỳ không (PRD câu hỏi mở 14)] → Backend đã chọn đọc sổ `gamification_achievement_history`. Frontend hiện số Backend trả. Ghi vào báo cáo verify nếu số lệch với Gamification.
 - [Tenant chưa chạy Gamification] → Khối vẫn hiện, kèm ghi chú theo cờ chưa bật (TR2).
 - [Hai bảng của khối và bảng của change #1 cùng nằm trên một màn, tham số URL có thể đụng nhau] → Tiền tố `activity_` (D4).
@@ -89,5 +119,5 @@ Không có dữ liệu cần chuyển. Phát hành khi WP5 đã lên và Gamific
 ## Open Questions
 
 - Backend: `export-data` với `ORG_ACTIVITY_MEMBERS` có nhận `only_active` không?
-- Backend: tên trường của các cờ `gamification_off`, `points_off`, `not_enabled`, `includes_today`, `first_enabled_on` và của khoảng liền trước trong response `activity`.
-- Design PIC: vị trí khối trên tổng quan, chi tiết nhóm và cách hiện số so sánh trong ô.
+- Backend: vị trí chính xác của `range` và `previous_range` trong response `activity` (service trải `...summary` và `...meta` cùng cấp, cần đối chiếu một response thật).
+- Design PIC: vị trí khối trên tổng quan, chi tiết nhóm, cách hiện số so sánh trong ô, và việc giữ hai tab "By group" / "People" của giao diện có sẵn so với hai bảng cùng hiện ở bản đầu.

@@ -1,0 +1,40 @@
+{
+  "schema": "comet.classic.archive-manifest.v2",
+  "execution": {
+    "workflow": {
+      "id": "comet-classic-full",
+      "version": "2",
+      "hash": "08a37da55de2d83a334a9188a4996434122fbe4f2a8102316db53ace476f73d1"
+    },
+    "runId": "dashboard-sis-organization-activity",
+    "actionId": "dashboard-sis-organization-activity:24",
+    "attempt": 1,
+    "inputHash": "346fb4864df176781d595ea00f20066a900e0435c0bcdffd6555eb5ca608f28c",
+    "claimToken": "portable-d8f951e1e3f2a28062bb32fb51f2d219bff0e26ec8b144e678b1b2b71c003684"
+  },
+  "activeRef": "openspec/changes/dashboard-sis-organization-activity",
+  "archiveRef": "openspec/changes/archive/2026-12-02-dashboard-sis-organization-activity",
+  "stateRef": "openspec/changes/archive/2026-12-02-dashboard-sis-organization-activity/comet-state.yaml",
+  "paths": [
+    "docs/superpowers/plans/dashboard-sis-organization-activity.md",
+    "openspec/changes/archive/2026-12-02-dashboard-sis-organization-activity/.comet/archive-requirements.json",
+    "openspec/changes/archive/2026-12-02-dashboard-sis-organization-activity/.openspec.yaml",
+    "openspec/changes/archive/2026-12-02-dashboard-sis-organization-activity/assignees.yaml",
+    "openspec/changes/archive/2026-12-02-dashboard-sis-organization-activity/design.md",
+    "openspec/changes/archive/2026-12-02-dashboard-sis-organization-activity/jira.yaml",
+    "openspec/changes/archive/2026-12-02-dashboard-sis-organization-activity/proposal.md",
+    "openspec/changes/archive/2026-12-02-dashboard-sis-organization-activity/specs/uplnd/dashboard-sis/organization-activity/spec.md",
+    "openspec/changes/archive/2026-12-02-dashboard-sis-organization-activity/tasks.md",
+    "openspec/specs/uplnd/dashboard-sis/organization-activity/spec.md"
+  ],
+  "sourcePaths": [
+    "openspec/changes/dashboard-sis-organization-activity/.comet/archive-requirements.json",
+    "openspec/changes/dashboard-sis-organization-activity/.openspec.yaml",
+    "openspec/changes/dashboard-sis-organization-activity/assignees.yaml",
+    "openspec/changes/dashboard-sis-organization-activity/design.md",
+    "openspec/changes/dashboard-sis-organization-activity/jira.yaml",
+    "openspec/changes/dashboard-sis-organization-activity/proposal.md",
+    "openspec/changes/dashboard-sis-organization-activity/specs/uplnd/dashboard-sis/organization-activity/spec.md",
+    "openspec/changes/dashboard-sis-organization-activity/tasks.md"
+  ]
+}

@@ -29,7 +29,7 @@ L&D cần biết mức độ tham gia học của toàn công ty, từng nhóm v
   - số có thể khác bảng xếp hạng Gamification;
   - khoảng chứa hôm nay;
   - Gamification tắt, Points tắt, khoảng trước khi bật, khoảng cắt ngang ngày bật lần đầu.
-- **Xuất:** danh sách người của khối có nút Export Excel. Khối được Backend đưa vào file xuất của tổng quan và chi tiết nhóm (change #2), theo đúng khoảng đang áp.
+- **Xuất (chuyển sang change `dashboard-sis-report-export`, 2026-12-02, chờ Backend WP8):** danh sách người của khối có nút Export Excel. Khối được Backend đưa vào file xuất của tổng quan và chi tiết nhóm (change #2), theo đúng khoảng đang áp.
 
 ## Capabilities
 

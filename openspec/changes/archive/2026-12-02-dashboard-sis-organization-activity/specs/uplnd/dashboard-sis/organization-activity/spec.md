@@ -97,10 +97,3 @@ Bấm People with Points or Activities SHALL lọc tại chỗ danh sách ngư�
 #### Scenario: Bấm số người
 - **WHEN** People with Points or Activities là 3 và người xem bấm vào số đó
 - **THEN** danh sách người của khối còn 3 dòng
-
-### Requirement: Xuất danh sách người của khối
-Danh sách người của khối SHALL có nút Export Excel theo cách xuất chung, theo khoảng, nhóm đang mở, bộ lọc Group, Person và trạng thái lọc People with Points or Activities đang áp. Nguồn: BR9.1.
-
-#### Scenario: Xuất khi đang lọc người có hoạt động
-- **WHEN** danh sách đang lọc còn 3 người và người xem bấm "Export Excel" của danh sách
-- **THEN** file có đúng 3 dòng đó

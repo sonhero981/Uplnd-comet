@@ -1,0 +1,2943 @@
+# comet-execution: managed-run
+change_id: ec80881d-b7b3-4001-aa3e-feda3bc9f92e
+workflow: full
+language: en
+phase: archive
+context_compression: off
+build_mode: subagent-driven-development
+build_pause: null
+subagent_dispatch: confirmed
+tdd_mode: direct
+review_mode: standard
+isolation: current
+verify_mode: null
+auto_transition: false
+base_ref: bc3a5d9a2f79ad5ba3561378ae067b6b62d274e6
+design_doc: openspec/changes/archive/2026-12-02-dashboard-sis-organization-activity/design.md
+plan: docs/superpowers/plans/dashboard-sis-organization-activity.md
+verify_result: pass
+verify_failures: 0
+verification_report: docs/superpowers/reports/2026-12-02-dashboard-sis-organization-activity-verify.md
+branch_status: pending
+created_at: 2026-11-30
+verified_at: 2026-12-02
+archive_confirmation: confirmed
+archived: true
+bound_branch: feature/report-dashboard
+run_checkpoint:
+  schema: comet.workflow-run-checkpoint.v2
+  hash: fa982d8adfc7e1fd5c0ad2fc9eca0344e6d0a76244b90c0e2adeb2cab37f3be4
+  run:
+    protocolVersion: 1
+    schemaVersion: 1
+    runId: dashboard-sis-organization-activity
+    revision: 1
+    workflow:
+      id: comet-classic-full
+      version: "2"
+      hash: 08a37da55de2d83a334a9188a4996434122fbe4f2a8102316db53ace476f73d1
+    definitionHashes:
+      '["comet-classic-full","2"]': 08a37da55de2d83a334a9188a4996434122fbe4f2a8102316db53ace476f73d1
+    initialStateHash: 7fe8adfbc8cf4db70e53118202681193241044f1168864e92f9704b7a21dbb31
+    input:
+      change: dashboard-sis-organization-activity
+      changeDir: openspec/changes/dashboard-sis-organization-activity
+      workspaceBaseline:
+        ref: 3686767d-96e1-4bf1-b30d-32eac071effe
+    state:
+      archiveConfirmation: confirmed
+      archived: true
+      autoTransition: false
+      baseRef: bc3a5d9a2f79ad5ba3561378ae067b6b62d274e6
+      boundBranch: feature/report-dashboard
+      branchStatus: pending
+      buildMode: subagent-driven-development
+      buildPause: null
+      checkEpoch: 8
+      classicMigration: null
+      classicProfile: null
+      contextCompression: off
+      createdAt: 2026-11-30
+      designDoc: openspec/changes/archive/2026-12-02-dashboard-sis-organization-activity/design.md
+      directOverride: false
+      handoffContext: openspec/changes/archive/2026-12-02-dashboard-sis-organization-activity/proposal.md
+      handoffHash: cec2287507c5b4175f280eaa71e94caede6d9bf6bf3e3ff07e45c33c74419b04
+      isolation: current
+      language: en
+      phase: archive
+      plan: docs/superpowers/plans/dashboard-sis-organization-activity.md
+      reviewMode: standard
+      subagentDispatch: confirmed
+      tddMode: direct
+      verificationReport: docs/superpowers/reports/2026-12-02-dashboard-sis-organization-activity-verify.md
+      verifiedAt: 2026-12-02
+      verifyFailures: 0
+      verifyMode: null
+      verifyResult: pass
+      workflow: full
+    status: running
+    sequence: 25
+    actions:
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-7f6bc2a1588735a32b0f71598b22ec0faff1343cb28efe1dd58158bda058ed7d
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-organization-activity:1
+        input:
+          input:
+            change: dashboard-sis-organization-activity
+            changeDir: openspec/changes/dashboard-sis-organization-activity
+            workspaceBaseline:
+              ref: 3686767d-96e1-4bf1-b30d-32eac071effe
+          outputs: {}
+        inputHash: e36ef1227777bf19797a4a742512eb497409f083d603e9e13e5ace26a806eee7
+        outcome:
+          actionId: dashboard-sis-organization-activity:1
+          attempt: 1
+          claimToken: portable-7f6bc2a1588735a32b0f71598b22ec0faff1343cb28efe1dd58158bda058ed7d
+          inputHash: e36ef1227777bf19797a4a742512eb497409f083d603e9e13e5ace26a806eee7
+          outcomeId: a7de331c-8ffb-41f4-8fd5-dfeeb2fdaeae
+          output:
+            event: open-complete
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 541f4ef4ff91e6770d67a1ace933aaacac06a3b663f0bf720215870f6c121adb
+            outcomeId: a7de331c-8ffb-41f4-8fd5-dfeeb2fdaeae
+        reconciliations: []
+        ref: comet-open
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-organization-activity
+        status: succeeded
+        stepId: full.open
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-open-revalidate
+          token: portable-70b842d5d44b519dc30ef72eef4e54420a993d81bd43d0c011dbe2eca1d5b23f
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-organization-activity:4
+        input:
+          input:
+            change: dashboard-sis-organization-activity
+            changeDir: openspec/changes/dashboard-sis-organization-activity
+            workspaceBaseline:
+              ref: 3686767d-96e1-4bf1-b30d-32eac071effe
+          outputs: {}
+        inputHash: a056964f5c2dbe82ab18a749879f1120bcbb17b973945827a99c5c878af4648d
+        outcome:
+          actionId: dashboard-sis-organization-activity:4
+          attempt: 1
+          claimToken: portable-70b842d5d44b519dc30ef72eef4e54420a993d81bd43d0c011dbe2eca1d5b23f
+          inputHash: a056964f5c2dbe82ab18a749879f1120bcbb17b973945827a99c5c878af4648d
+          outcomeId: dashboard-sis-organization-activity:4:1:executor-result
+          output:
+            contentHash: a056964f5c2dbe82ab18a749879f1120bcbb17b973945827a99c5c878af4648d
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: ee3222855bd831fef43dcaaccc80e3d116b5cc1a88dfc3e3a5b686d1e3c2229e
+            outcomeId: dashboard-sis-organization-activity:4:1:executor-result
+        reconciliations: []
+        ref: classic-open-revalidate
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-organization-activity
+        status: succeeded
+        stepId: full.open.revalidate
+        type: call_tool
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-f16640657afa2e434121ed8dc4337af9b500bb3649d847b5aee97920b9f791ab
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-organization-activity:5
+        input:
+          input:
+            change: dashboard-sis-organization-activity
+            changeDir: openspec/changes/dashboard-sis-organization-activity
+            workspaceBaseline:
+              ref: 3686767d-96e1-4bf1-b30d-32eac071effe
+          outputs: {}
+        inputHash: cec2287507c5b4175f280eaa71e94caede6d9bf6bf3e3ff07e45c33c74419b04
+        outcome:
+          actionId: dashboard-sis-organization-activity:5
+          attempt: 1
+          claimToken: portable-f16640657afa2e434121ed8dc4337af9b500bb3649d847b5aee97920b9f791ab
+          inputHash: cec2287507c5b4175f280eaa71e94caede6d9bf6bf3e3ff07e45c33c74419b04
+          outcomeId: cb838dd4-e515-4ae4-bd10-eb51a3ae4853
+          output:
+            handoffContext: openspec/changes/dashboard-sis-organization-activity/proposal.md
+            handoffHash: cec2287507c5b4175f280eaa71e94caede6d9bf6bf3e3ff07e45c33c74419b04
+            proposal: "Giữ design.md làm Design Doc của change
+              dashboard-sis-organization-activity (U15: US21, chỉ ops-fe), cập
+              nhật theo hiện trạng ngày 2026-12-01: WP5 của Backend đã có
+              (controller, DTO, kiểu) và giao diện khối Points và Activity đã có
+              sẵn ở ops-fe (features/dashboard/src/report/activity/, dữ liệu
+              giả, gắn vào OrgOverviewPage và OrgGroupPage). Việc của change là
+              đưa phần có sẵn khớp spec và hợp đồng Backend thật, không dựng
+              mới. Quyết định giữ nguyên D1 đến D5 về hành vi (khối riêng, ba
+              query với khoá bỏ Course, Course category, Class; năm con số kèm
+              Previous và Change do Backend tính; ghi chú theo cờ; bảng theo
+              nhóm và danh sách người; xuất ORG_ACTIVITY_MEMBERS). Chỗ lệch có
+              chủ ý: giữ hai tab By group và People với tham số URL act_view và
+              act_only của giao diện có sẵn thay vì hai bảng và activity_active,
+              chờ Design PIC xác nhận. Lệch FE và BE phải sửa: metrics thay
+              current, active_users thay active_people (sort_by active_people
+              hiện gây 422), active_user_rate, groups là mảng id và name,
+              sort_by của danh sách người chỉ full_name, points, activities,
+              envelope danh sách; ba endpoint chưa qua lớp chuẩn hoá
+              DashboardReportBeAPI. Rủi ro: export-data WP8 chưa có nên nhóm 4.1
+              và 4.2 chờ; vị trí range và previous_range cần đối chiếu response
+              thật; câu hỏi mở 14 của PRD về dữ liệu Gamification. Không có Spec
+              Patch. Tasks: 12 task, nhóm 1 sửa kiểu, nối API qua lớp chuẩn hoá
+              và dữ liệu giả; nhóm 2 đến 4 kiểm và chỉnh khối có sẵn theo spec."
+            requirementsEvidence:
+              ref: openspec/changes/dashboard-sis-organization-activity
+            sourceEvidence:
+              ref: openspec/changes/dashboard-sis-organization-activity
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 2ed75504ad8d71e4236b36c589b9af87cd56429f3d44d1aa20f22095c29adf93
+            outcomeId: cb838dd4-e515-4ae4-bd10-eb51a3ae4853
+        reconciliations: []
+        ref: comet-design
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-organization-activity
+        status: succeeded
+        stepId: full.design.handoff
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-c67a235f3cdef49528bf7288ff8c064e73dfae710a1d08cd2ea1ea3271ded425
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-organization-activity:7
+        input:
+          input:
+            change: dashboard-sis-organization-activity
+            changeDir: openspec/changes/dashboard-sis-organization-activity
+            workspaceBaseline:
+              ref: 3686767d-96e1-4bf1-b30d-32eac071effe
+          outputs: {}
+        inputHash: 27b04797e516cf58d78ffb151b90f5a6f9ce4c56d522cec551c3bd60c8109164
+        outcome:
+          actionId: dashboard-sis-organization-activity:7
+          attempt: 1
+          claimToken: portable-c67a235f3cdef49528bf7288ff8c064e73dfae710a1d08cd2ea1ea3271ded425
+          inputHash: 27b04797e516cf58d78ffb151b90f5a6f9ce4c56d522cec551c3bd60c8109164
+          outcomeId: 47f607d8-c2cc-45d6-a2ae-257344096a6c
+          output:
+            designDoc: openspec/changes/dashboard-sis-organization-activity/design.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 59919794da9a4f3017d0e20abb8d61d991fb4c3bc9cb6b69b1232ae52506934c
+            outcomeId: 47f607d8-c2cc-45d6-a2ae-257344096a6c
+        reconciliations: []
+        ref: comet-design
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-organization-activity
+        status: succeeded
+        stepId: full.design.document
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-e05406aab3663a7716b85ff0d22a7d28ae2a26821258e444f051207308de7be8
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-organization-activity:9
+        input:
+          input:
+            change: dashboard-sis-organization-activity
+            changeDir: openspec/changes/dashboard-sis-organization-activity
+            workspaceBaseline:
+              ref: 3686767d-96e1-4bf1-b30d-32eac071effe
+          outputs: {}
+        inputHash: eebbc9db997bee64cef766480df3b6c235c3260082350d876ff00a6ec109011a
+        outcome:
+          actionId: dashboard-sis-organization-activity:9
+          attempt: 1
+          claimToken: portable-e05406aab3663a7716b85ff0d22a7d28ae2a26821258e444f051207308de7be8
+          inputHash: eebbc9db997bee64cef766480df3b6c235c3260082350d876ff00a6ec109011a
+          outcomeId: 6a86834d-6ba3-4e18-b6ce-00c623a438b4
+          output:
+            boundBranch: feature/report-dashboard
+            buildMode: subagent-driven-development
+            directOverride: false
+            isolation: current
+            reviewMode: standard
+            subagentDispatch: confirmed
+            tddMode: direct
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: c9bb425a8851309d710719f6396ef95f5e3818f3a4a3c09f3ad7ef7320ce6079
+            outcomeId: 6a86834d-6ba3-4e18-b6ce-00c623a438b4
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-organization-activity
+        status: succeeded
+        stepId: full.build.configure
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-6441bcbfda2ed82a972528b5929d9d0116e7df24c729f555df2c550eebc6f4f0
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-organization-activity:11
+        input:
+          input:
+            change: dashboard-sis-organization-activity
+            changeDir: openspec/changes/dashboard-sis-organization-activity
+            workspaceBaseline:
+              ref: 3686767d-96e1-4bf1-b30d-32eac071effe
+          outputs: {}
+        inputHash: 2eec092048c2117c28702abf189cca491112446178e2c6ad2b29fbca67a4410e
+        outcome:
+          actionId: dashboard-sis-organization-activity:11
+          attempt: 1
+          claimToken: portable-6441bcbfda2ed82a972528b5929d9d0116e7df24c729f555df2c550eebc6f4f0
+          inputHash: 2eec092048c2117c28702abf189cca491112446178e2c6ad2b29fbca67a4410e
+          outcomeId: b834db61-9574-4e07-809b-c72c89cb444a
+          output:
+            designEvidence:
+              contentHash: 27b04797e516cf58d78ffb151b90f5a6f9ce4c56d522cec551c3bd60c8109164
+              ref: openspec/changes/dashboard-sis-organization-activity/design.md
+            plan: docs/superpowers/plans/dashboard-sis-organization-activity.md
+            planEvidence:
+              contentHash: 2eec092048c2117c28702abf189cca491112446178e2c6ad2b29fbca67a4410e
+              ref: docs/superpowers/plans/dashboard-sis-organization-activity.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 4e542ab2378547ffd360fc96e99831795c325211198db1e3aeca5c576a2eff12
+            outcomeId: b834db61-9574-4e07-809b-c72c89cb444a
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-organization-activity
+        status: succeeded
+        stepId: full.build.plan
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          sessionId: classic-builder/dashboard-sis-organization-activity:13/1
+          token: portable-51473517fdfe3b9c04ff69a32045f0d27e014069e2769d85e3e2788a54c11326
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-organization-activity:13
+        input:
+          input:
+            change: dashboard-sis-organization-activity
+            changeDir: openspec/changes/dashboard-sis-organization-activity
+            workspaceBaseline:
+              ref: 3686767d-96e1-4bf1-b30d-32eac071effe
+          outputs: {}
+        inputHash: 862be71a56a805069b437265e654317be4f9b50066eec564e9ff63758301120c
+        outcome:
+          actionId: dashboard-sis-organization-activity:13
+          attempt: 1
+          claimToken: portable-51473517fdfe3b9c04ff69a32045f0d27e014069e2769d85e3e2788a54c11326
+          inputHash: 862be71a56a805069b437265e654317be4f9b50066eec564e9ff63758301120c
+          outcomeId: bb6a45d0-9ba7-4b39-8a99-4a8dd0d649bd
+          output:
+            checks:
+              - name: build
+                note: VITE_REPORT_MOCK=false pnpm build:ops-fe thành công (2m32s) trên
+                  feature/report-dashboard sau 10 commit Activity; không thấy
+                  chuỗi seed mock trong bản build
+                result: passed
+              - name: lint
+                note: lint:changed sạch ở từng commit; node scripts/design-system-hook.mjs thoát
+                  0
+                result: passed
+              - name: browser-mock
+                note: "Trình duyệt, VITE_REPORT_MOCK=true: khối Points and Activities có
+                  Previous/Change với +5.7% và −11.1% (dấu trừ thật), hai câu
+                  ghi chú, tiêu đề khoảng ngày trên bảng nhóm, bấm People with
+                  Points or Activities bật act_only=1 và bấm lại thì bỏ"
+                result: passed
+              - name: type-check
+                note: Lệnh type-check bị hook typecheck-guard kill và bị cấm trong phiên; kiểu
+                  của file đã sửa chưa được kiểm, cần người dùng chạy pnpm
+                  typecheck:ops-fe ở terminal riêng
+                result: not-run
+              - name: tenant-gamification
+                note: AC21.1 đến AC21.6 trên tenant đã chạy Gamification với Entire company và
+                  My branches chưa có môi trường; range, previous_range và cờ
+                  chưa đối chiếu response Backend thật
+                result: not-run
+            checksReason: Xuất Excel của khối chuyển sang change dashboard-sis-report-export
+              (tasks 1.6 và 1.7), chờ Backend WP8
+            event: build-complete
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: c337ecd7c5a753884b490073633846a42c76fa6934456c3aee4a9b962500304e
+            outcomeId: bb6a45d0-9ba7-4b39-8a99-4a8dd0d649bd
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-organization-activity
+        status: succeeded
+        stepId: full.build.execute
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-8aa4d9007984877687ce3dbcf76152d92787c9bbaa522dd1293374c521448992
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-organization-activity:14
+        input:
+          input:
+            change: dashboard-sis-organization-activity
+            changeDir: openspec/changes/dashboard-sis-organization-activity
+            workspaceBaseline:
+              ref: 3686767d-96e1-4bf1-b30d-32eac071effe
+          outputs: {}
+        inputHash: bdb03886cc684915e77eb69677a4ae3983a9c311c7d6a3361c1c736f96f5b177
+        outcome:
+          actionId: dashboard-sis-organization-activity:14
+          attempt: 1
+          claimToken: portable-8aa4d9007984877687ce3dbcf76152d92787c9bbaa522dd1293374c521448992
+          inputHash: bdb03886cc684915e77eb69677a4ae3983a9c311c7d6a3361c1c736f96f5b177
+          outcomeId: f320a07d-a5a8-4c3e-8a2e-6671f486d2cd
+          output:
+            checks:
+              - name: independent-review
+                note: "Reviewer độc lập: không có CRITICAL hay IMPORTANT; hai cảnh báo nhỏ (ghi
+                  chú not_enabled_in_range khi All time, dòng tỷ lệ khi
+                  active_rate null) đã sửa ở 9c648868a"
+                result: passed
+              - name: lint
+                note: lint:changed sạch ở từng commit; hook design-system sạch
+                result: passed
+              - name: build
+                note: VITE_REPORT_MOCK=false pnpm build:ops-fe thành công (2m32s); không có
+                  chuỗi seed mock trong bản build
+                result: passed
+              - name: browser-mock
+                note: "Chế độ mock trên trình duyệt: khối Points and Activities đúng spec
+                  (Previous/Change +5.7% và −11.1%, ghi chú, tiêu đề khoảng
+                  ngày, lọc act_only bật và tắt)"
+                result: passed
+              - name: commits-on-remote
+                note: Các commit Activity và sửa giao diện đã đẩy lên
+                  origin/feature/report-dashboard (c0091c251)
+                result: passed
+              - name: type-check
+                note: hook typecheck-guard kill lượt chạy qua Claude; cần người dùng chạy pnpm
+                  typecheck:ops-fe ở terminal riêng
+                result: not-run
+              - name: tenant-gamification
+                note: AC21.1 đến AC21.6 trên tenant có Gamification chưa có môi trường; range,
+                  previous_range và cờ chưa đối chiếu response Backend thật
+                result: not-run
+            checksReason: Báo cáo
+              docs/superpowers/reports/2026-12-02-dashboard-sis-organization-activity-verify.md;
+              xuất Excel của khối chuyển sang dashboard-sis-report-export
+            event: verification-ready
+            verificationReport: docs/superpowers/reports/2026-12-02-dashboard-sis-organization-activity-verify.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: db5de3a6042ffeeab10c61447a9fb99e7bacc4956fcd97801b7f6c4690f0a8de
+            outcomeId: f320a07d-a5a8-4c3e-8a2e-6671f486d2cd
+        reconciliations: []
+        ref: comet-verify
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-organization-activity
+        status: succeeded
+        stepId: full.verify.run
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-cc929e901f4391f56ea8cdc40ba6be9dfa453c48821bec4f5d05bf6c9917c455
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-organization-activity:16
+        input:
+          input:
+            change: dashboard-sis-organization-activity
+            changeDir: openspec/changes/dashboard-sis-organization-activity
+            workspaceBaseline:
+              ref: 3686767d-96e1-4bf1-b30d-32eac071effe
+          outputs: {}
+        inputHash: 321a0a16e49cf585e9172e0b1d89502bb48b4d53b51336d9df5e69e21f75cf8a
+        outcome:
+          actionId: dashboard-sis-organization-activity:16
+          attempt: 1
+          claimToken: portable-cc929e901f4391f56ea8cdc40ba6be9dfa453c48821bec4f5d05bf6c9917c455
+          inputHash: 321a0a16e49cf585e9172e0b1d89502bb48b4d53b51336d9df5e69e21f75cf8a
+          outcomeId: ca5cb626-c439-4452-9be4-450aeaa576eb
+          output:
+            deliveryPaths:
+              - openspec/products.yaml
+              - openspec/changes/dashboard-sis-report-export/tasks.md
+              - openspec/changes/dashboard-sis-report-export/specs/uplnd/dashboard-sis/report-export/spec.md
+              - docs/superpowers/plans/dashboard-sis-organization-activity.md
+              - docs/superpowers/reports/2026-12-02-dashboard-sis-organization-activity-verify.md
+            remote: origin
+            summary: "Archive dashboard-sis-organization-activity (US21: khối Points và
+              Activity của Organization Report); gộp spec organization-activity
+              vào openspec/specs/uplnd/dashboard-sis/; thêm capability vào
+              products.yaml; commit kèm các thay đổi chuyển task xuất sang
+              change dashboard-sis-report-export (tasks và spec) và plan, báo
+              cáo verify; push repo spec lên origin feature/report-dashboard
+              (push thường, không force). Verify đã qua; type-check và AC21 trên
+              tenant thật ghi not-run."
+            targetBranch: feature/report-dashboard
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: c951ee4883cdcab61bec81d904a17bef611b10e199beb758b8a4e5a0846f7b76
+            outcomeId: ca5cb626-c439-4452-9be4-450aeaa576eb
+        reconciliations: []
+        ref: comet-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-organization-activity
+        status: succeeded
+        stepId: full.archive.prepare
+        type: invoke_skill
+      - attempt: 1
+        id: dashboard-sis-organization-activity:18
+        input:
+          input:
+            change: dashboard-sis-organization-activity
+            changeDir: openspec/changes/dashboard-sis-organization-activity
+            workspaceBaseline:
+              ref: 3686767d-96e1-4bf1-b30d-32eac071effe
+          outputs: {}
+        inputHash: fe61d8c4dbd22444c3a79265d62ca41ebd6ff9043a56ffb8c20f65df20e690e7
+        protocolVersion: 1
+        reason: 命令 reopen-verification 已取代待执行 Action
+        receipts: []
+        reconciliations: []
+        ref: classic-archive-preflight
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-organization-activity
+        status: cancelled
+        stepId: full.archive.preflight
+        type: call_tool
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-993ade205e2b99c7c0036e010b3f5a2ffb329bffd9303105e6443f5b092b7cfa
+        executionOrigin:
+          workflow:
+            hash: 08a37da55de2d83a334a9188a4996434122fbe4f2a8102316db53ace476f73d1
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-organization-activity:19
+        input:
+          activation:
+            expectedRevision: 27
+            fromPhase: archive
+          input:
+            change: dashboard-sis-organization-activity
+            changeDir: openspec/changes/dashboard-sis-organization-activity
+            workspaceBaseline:
+              ref: 3686767d-96e1-4bf1-b30d-32eac071effe
+          outputs: {}
+        inputHash: ec5aec77eabea8fc150f5ed7710c90b70f2d7372ed49bb3ff956a3621b8a2355
+        outcome:
+          actionId: dashboard-sis-organization-activity:19
+          attempt: 1
+          claimToken: portable-993ade205e2b99c7c0036e010b3f5a2ffb329bffd9303105e6443f5b092b7cfa
+          inputHash: ec5aec77eabea8fc150f5ed7710c90b70f2d7372ed49bb3ff956a3621b8a2355
+          outcomeId: 0412c69c-d205-46d0-b79b-5b133de30eb5
+          output:
+            checks:
+              - name: independent-review
+                note: "Reviewer độc lập: không có CRITICAL hay IMPORTANT; hai cảnh báo nhỏ (ghi
+                  chú not_enabled_in_range khi All time, dòng tỷ lệ khi
+                  active_rate null) đã sửa ở 9c648868a"
+                result: passed
+              - name: lint
+                note: lint:changed sạch ở từng commit; hook design-system sạch
+                result: passed
+              - name: build
+                note: VITE_REPORT_MOCK=false pnpm build:ops-fe thành công (2m32s); không có
+                  chuỗi seed mock trong bản build
+                result: passed
+              - name: browser-mock
+                note: "Chế độ mock trên trình duyệt: khối Points and Activities đúng spec
+                  (Previous/Change +5.7% và −11.1%, ghi chú, tiêu đề khoảng
+                  ngày, lọc act_only bật và tắt)"
+                result: passed
+              - name: commits-on-remote
+                note: Các commit Activity và sửa giao diện đã đẩy lên
+                  origin/feature/report-dashboard (c0091c251)
+                result: passed
+              - name: type-check
+                note: hook typecheck-guard kill lượt chạy qua Claude; cần người dùng chạy pnpm
+                  typecheck:ops-fe ở terminal riêng
+                result: not-run
+              - name: tenant-gamification
+                note: AC21.1 đến AC21.6 trên tenant có Gamification chưa có môi trường; range,
+                  previous_range và cờ chưa đối chiếu response Backend thật
+                result: not-run
+            checksReason: Chạy lại verify sau reopen-verification (đề xuất archive đầu có
+              đường dẫn giao nộp không hợp lệ); báo cáo
+              docs/superpowers/reports/2026-12-02-dashboard-sis-organization-activity-verify.md
+            event: verification-ready
+            verificationReport: docs/superpowers/reports/2026-12-02-dashboard-sis-organization-activity-verify.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 0943b0da6fdf24050c4a59f44fdbcc720fd3d69d516bf20212a9d603fd25c63d
+            outcomeId: 0412c69c-d205-46d0-b79b-5b133de30eb5
+        reconciliations: []
+        ref: comet-verify
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-organization-activity
+        status: succeeded
+        stepId: full.verify.run
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-4b05df7d9ea002d29e8f5b80b5c9413b89864aa28147dfedcdcc0b4f39b2edb6
+        executionOrigin:
+          workflow:
+            hash: 08a37da55de2d83a334a9188a4996434122fbe4f2a8102316db53ace476f73d1
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-organization-activity:21
+        input:
+          input:
+            change: dashboard-sis-organization-activity
+            changeDir: openspec/changes/dashboard-sis-organization-activity
+            workspaceBaseline:
+              ref: 3686767d-96e1-4bf1-b30d-32eac071effe
+          outputs: {}
+        inputHash: 62a25ca50d9f5e64d2a9530197fa3177ada8a71371e6545e19c7cbe0494752a1
+        outcome:
+          actionId: dashboard-sis-organization-activity:21
+          attempt: 1
+          claimToken: portable-4b05df7d9ea002d29e8f5b80b5c9413b89864aa28147dfedcdcc0b4f39b2edb6
+          inputHash: 62a25ca50d9f5e64d2a9530197fa3177ada8a71371e6545e19c7cbe0494752a1
+          outcomeId: ea53371b-c4a3-4031-a7a1-68548deff77e
+          output:
+            remote: origin
+            summary: "Archive dashboard-sis-organization-activity (US21: khối Points và
+              Activity của Organization Report); gộp spec organization-activity
+              vào openspec/specs/uplnd/dashboard-sis/; commit archive gồm thư
+              mục archive, spec chính, plan và báo cáo verify; push repo spec
+              lên origin feature/report-dashboard (push thường, không force).
+              Các thay đổi products.yaml và change xuất đã commit riêng ở
+              815b9bf. Verify đã qua; type-check và AC21 trên tenant thật ghi
+              not-run."
+            targetBranch: feature/report-dashboard
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 450bd7388e7fcb74910d2898013f85a088d2b53d3c8d65fceee9c2540fc7f9dc
+            outcomeId: ea53371b-c4a3-4031-a7a1-68548deff77e
+        reconciliations: []
+        ref: comet-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-organization-activity
+        status: succeeded
+        stepId: full.archive.prepare
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-archive-preflight
+          token: portable-a46f9dce9d326031f04d58d276092b29c790488b3f12828dc75d0356719ada6c
+        executionOrigin:
+          workflow:
+            hash: 08a37da55de2d83a334a9188a4996434122fbe4f2a8102316db53ace476f73d1
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-organization-activity:23
+        input:
+          input:
+            change: dashboard-sis-organization-activity
+            changeDir: openspec/changes/dashboard-sis-organization-activity
+            workspaceBaseline:
+              ref: 3686767d-96e1-4bf1-b30d-32eac071effe
+          outputs: {}
+        inputHash: ee40bd5c465a874c8b09552a7fb9be6acd6eea1b96ca9f67f6851c93ad1ea6b8
+        outcome:
+          actionId: dashboard-sis-organization-activity:23
+          attempt: 1
+          claimToken: portable-a46f9dce9d326031f04d58d276092b29c790488b3f12828dc75d0356719ada6c
+          inputHash: ee40bd5c465a874c8b09552a7fb9be6acd6eea1b96ca9f67f6851c93ad1ea6b8
+          outcomeId: 04007953-6724-426c-aef2-f7158a2cd738
+          output:
+            baseCommit: 815b9bf0b233ac3463f060ee7f3faadbd77bc161
+            deliveryAction: push
+            deliveryPaths: []
+            remote: origin
+            remoteIdentity: 3146d98fbbf02b278873bf870d1afd8ed0d190a9083e245c120c31ae08278c2d
+            targetBranch: feature/report-dashboard
+            verifiedBranch: feature/report-dashboard
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 3ce9949e2d9666f4636f82d935b6fd83734676e43758aea086b5051c254d006a
+            outcomeId: 04007953-6724-426c-aef2-f7158a2cd738
+        reconciliations: []
+        ref: classic-archive-preflight
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-organization-activity
+        status: succeeded
+        stepId: full.archive.preflight
+        type: call_tool
+      - attempt: 1
+        claim:
+          executorId: comet-classic-archive
+          token: portable-d8f951e1e3f2a28062bb32fb51f2d219bff0e26ec8b144e678b1b2b71c003684
+        executionOrigin:
+          workflow:
+            hash: 08a37da55de2d83a334a9188a4996434122fbe4f2a8102316db53ace476f73d1
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-organization-activity:24
+        input:
+          input:
+            change: dashboard-sis-organization-activity
+            changeDir: openspec/changes/dashboard-sis-organization-activity
+            workspaceBaseline:
+              ref: 3686767d-96e1-4bf1-b30d-32eac071effe
+          outputs: {}
+        inputHash: 346fb4864df176781d595ea00f20066a900e0435c0bcdffd6555eb5ca608f28c
+        outcome:
+          actionId: dashboard-sis-organization-activity:24
+          artifacts: []
+          attempt: 1
+          claimToken: portable-d8f951e1e3f2a28062bb32fb51f2d219bff0e26ec8b144e678b1b2b71c003684
+          inputHash: 346fb4864df176781d595ea00f20066a900e0435c0bcdffd6555eb5ca608f28c
+          outcomeId: 86e4d413-6f15-4fbf-873e-ec8de46c7c51
+          output:
+            archiveDirectory: openspec/changes/archive/2026-12-02-dashboard-sis-organization-activity
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: fc9edb4bd625b873d125fdc3c3b69892f6b1248f21982e196851ab0be5c9f98c
+            outcomeId: 86e4d413-6f15-4fbf-873e-ec8de46c7c51
+        reconciliations: []
+        ref: classic-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-organization-activity
+        status: succeeded
+        stepId: full.archive.execute
+        type: call_tool
+      - attempt: 1
+        id: dashboard-sis-organization-activity:25
+        input:
+          input:
+            change: dashboard-sis-organization-activity
+            changeDir: openspec/changes/dashboard-sis-organization-activity
+            workspaceBaseline:
+              ref: 3686767d-96e1-4bf1-b30d-32eac071effe
+          outputs: {}
+        inputHash: 9f9b65f77e712e5d0e27420cb25776afe95b2a1906765b4052664cc20d98183a
+        protocolVersion: 1
+        receipts: []
+        reconciliations: []
+        ref: comet-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-organization-activity
+        status: pending
+        stepId: full.archive.deliver
+        type: invoke_skill
+    commands:
+      - id: f559e1d181cf8af807af0a516ec41494a3e62a67c3a1db9fd1ce9fc5ec170d29
+        name: reopen-verification
+        inputHash: 11e668dc629978a2f63096d1f25c715589990f722568be962e92a287fab71977
+        actionId: dashboard-sis-organization-activity:19
+    actionContexts:
+      dashboard-sis-organization-activity:1:
+        results: {}
+        sequence: 1
+      dashboard-sis-organization-activity:11:
+        results: {}
+        sequence: 11
+      dashboard-sis-organization-activity:13:
+        results: {}
+        sequence: 13
+      dashboard-sis-organization-activity:14:
+        results: {}
+        sequence: 14
+      dashboard-sis-organization-activity:16:
+        results: {}
+        sequence: 16
+      dashboard-sis-organization-activity:18:
+        results: {}
+        sequence: 18
+      dashboard-sis-organization-activity:19:
+        results: {}
+        sequence: 19
+      dashboard-sis-organization-activity:21:
+        results: {}
+        sequence: 21
+      dashboard-sis-organization-activity:23:
+        results: {}
+        sequence: 23
+      dashboard-sis-organization-activity:24:
+        results: {}
+        sequence: 24
+      dashboard-sis-organization-activity:25:
+        results: {}
+        sequence: 25
+      dashboard-sis-organization-activity:4:
+        results: {}
+        sequence: 4
+      dashboard-sis-organization-activity:5:
+        results: {}
+        sequence: 5
+      dashboard-sis-organization-activity:7:
+        results: {}
+        sequence: 7
+      dashboard-sis-organization-activity:9:
+        results: {}
+        sequence: 9
+    waits:
+      - id: dashboard-sis-organization-activity:3
+        stepId: full.open.confirm
+        sequence: 3
+        status: resolved
+        proposal:
+          input:
+            change: dashboard-sis-organization-activity
+            changeDir: openspec/changes/dashboard-sis-organization-activity
+            workspaceBaseline:
+              ref: 3686767d-96e1-4bf1-b30d-32eac071effe
+          outputs:
+            full.open:
+              event: open-complete
+            full.open.evidence:
+              contentHash: e36ef1227777bf19797a4a742512eb497409f083d603e9e13e5ace26a806eee7
+              ref: openspec/changes/dashboard-sis-organization-activity
+        proposalHash: 7500a02dd3bbdf6fd602590e6678a783f51908ccec005827d9f33bbb5fcefdb2
+        choices:
+          - approved
+          - rejected
+        results: {}
+        decision:
+          id: classic-open-e36ef1227777bf19797a4a742512eb497409f083d603e9e13e5ace26a806eee7
+          choice: approved
+          proposalHash: 7500a02dd3bbdf6fd602590e6678a783f51908ccec005827d9f33bbb5fcefdb2
+      - id: dashboard-sis-organization-activity:6
+        stepId: full.design.confirm
+        sequence: 6
+        status: resolved
+        proposal:
+          input:
+            change: dashboard-sis-organization-activity
+            changeDir: openspec/changes/dashboard-sis-organization-activity
+            workspaceBaseline:
+              ref: 3686767d-96e1-4bf1-b30d-32eac071effe
+          outputs:
+            full.design.handoff:
+              handoffContext: openspec/changes/dashboard-sis-organization-activity/proposal.md
+              handoffHash: cec2287507c5b4175f280eaa71e94caede6d9bf6bf3e3ff07e45c33c74419b04
+              proposal: "Giữ design.md làm Design Doc của change
+                dashboard-sis-organization-activity (U15: US21, chỉ ops-fe), cập
+                nhật theo hiện trạng ngày 2026-12-01: WP5 của Backend đã có
+                (controller, DTO, kiểu) và giao diện khối Points và Activity đã
+                có sẵn ở ops-fe (features/dashboard/src/report/activity/, dữ
+                liệu giả, gắn vào OrgOverviewPage và OrgGroupPage). Việc của
+                change là đưa phần có sẵn khớp spec và hợp đồng Backend thật,
+                không dựng mới. Quyết định giữ nguyên D1 đến D5 về hành vi (khối
+                riêng, ba query với khoá bỏ Course, Course category, Class; năm
+                con số kèm Previous và Change do Backend tính; ghi chú theo cờ;
+                bảng theo nhóm và danh sách người; xuất ORG_ACTIVITY_MEMBERS).
+                Chỗ lệch có chủ ý: giữ hai tab By group và People với tham số
+                URL act_view và act_only của giao diện có sẵn thay vì hai bảng
+                và activity_active, chờ Design PIC xác nhận. Lệch FE và BE phải
+                sửa: metrics thay current, active_users thay active_people
+                (sort_by active_people hiện gây 422), active_user_rate, groups
+                là mảng id và name, sort_by của danh sách người chỉ full_name,
+                points, activities, envelope danh sách; ba endpoint chưa qua lớp
+                chuẩn hoá DashboardReportBeAPI. Rủi ro: export-data WP8 chưa có
+                nên nhóm 4.1 và 4.2 chờ; vị trí range và previous_range cần đối
+                chiếu response thật; câu hỏi mở 14 của PRD về dữ liệu
+                Gamification. Không có Spec Patch. Tasks: 12 task, nhóm 1 sửa
+                kiểu, nối API qua lớp chuẩn hoá và dữ liệu giả; nhóm 2 đến 4
+                kiểm và chỉnh khối có sẵn theo spec."
+              requirementsEvidence:
+                ref: openspec/changes/dashboard-sis-organization-activity
+              sourceEvidence:
+                ref: openspec/changes/dashboard-sis-organization-activity
+        proposalHash: 69d3279b320675f5d7b67b39446e58586b9f93338956fa56d71f62c9c71ea4d2
+        choices:
+          - approved
+          - rejected
+        results: {}
+        decision:
+          id: classic-design-69d3279b320675f5d7b67b39446e58586b9f93338956fa56d71f62c9c71ea4d2-approved
+          choice: approved
+          proposalHash: 69d3279b320675f5d7b67b39446e58586b9f93338956fa56d71f62c9c71ea4d2
+      - id: dashboard-sis-organization-activity:10
+        stepId: full.build.confirm
+        sequence: 10
+        status: resolved
+        proposal:
+          input:
+            change: dashboard-sis-organization-activity
+            changeDir: openspec/changes/dashboard-sis-organization-activity
+            workspaceBaseline:
+              ref: 3686767d-96e1-4bf1-b30d-32eac071effe
+          outputs:
+            full.build.configure:
+              boundBranch: feature/report-dashboard
+              buildMode: subagent-driven-development
+              directOverride: false
+              isolation: current
+              reviewMode: standard
+              subagentDispatch: confirmed
+              tddMode: direct
+        proposalHash: 14e37c6a0c8049b035b12b559df0fb24861ccabada18525c7714ddeb7b3b4a03
+        choices:
+          - approved
+          - rejected
+        results: {}
+        decision:
+          id: 2dfbcf54-ae1b-459a-8a14-36b31f37df57
+          choice: approved
+          proposalHash: 14e37c6a0c8049b035b12b559df0fb24861ccabada18525c7714ddeb7b3b4a03
+      - id: dashboard-sis-organization-activity:17
+        stepId: full.archive.confirm
+        sequence: 17
+        status: resolved
+        proposal:
+          input:
+            change: dashboard-sis-organization-activity
+            changeDir: openspec/changes/dashboard-sis-organization-activity
+            workspaceBaseline:
+              ref: 3686767d-96e1-4bf1-b30d-32eac071effe
+          outputs:
+            full.archive.prepare:
+              deliveryPaths:
+                - openspec/products.yaml
+                - openspec/changes/dashboard-sis-report-export/tasks.md
+                - openspec/changes/dashboard-sis-report-export/specs/uplnd/dashboard-sis/report-export/spec.md
+                - docs/superpowers/plans/dashboard-sis-organization-activity.md
+                - docs/superpowers/reports/2026-12-02-dashboard-sis-organization-activity-verify.md
+              remote: origin
+              summary: "Archive dashboard-sis-organization-activity (US21: khối Points và
+                Activity của Organization Report); gộp spec
+                organization-activity vào openspec/specs/uplnd/dashboard-sis/;
+                thêm capability vào products.yaml; commit kèm các thay đổi
+                chuyển task xuất sang change dashboard-sis-report-export (tasks
+                và spec) và plan, báo cáo verify; push repo spec lên origin
+                feature/report-dashboard (push thường, không force). Verify đã
+                qua; type-check và AC21 trên tenant thật ghi not-run."
+              targetBranch: feature/report-dashboard
+        proposalHash: 13cefc3b5dcd7f29eb5d44574e0ab407c2ad7d02e497fbbdaade56a2fc842130
+        choices:
+          - local
+          - push
+          - pr
+          - reverify
+          - later
+        results: {}
+        decision:
+          id: classic-archive-13cefc3b5dcd7f29eb5d44574e0ab407c2ad7d02e497fbbdaade56a2fc842130-push
+          choice: push
+          proposalHash: 13cefc3b5dcd7f29eb5d44574e0ab407c2ad7d02e497fbbdaade56a2fc842130
+      - id: dashboard-sis-organization-activity:22
+        stepId: full.archive.confirm
+        sequence: 22
+        status: resolved
+        proposal:
+          input:
+            change: dashboard-sis-organization-activity
+            changeDir: openspec/changes/dashboard-sis-organization-activity
+            workspaceBaseline:
+              ref: 3686767d-96e1-4bf1-b30d-32eac071effe
+          outputs:
+            full.archive.prepare:
+              remote: origin
+              summary: "Archive dashboard-sis-organization-activity (US21: khối Points và
+                Activity của Organization Report); gộp spec
+                organization-activity vào openspec/specs/uplnd/dashboard-sis/;
+                commit archive gồm thư mục archive, spec chính, plan và báo cáo
+                verify; push repo spec lên origin feature/report-dashboard (push
+                thường, không force). Các thay đổi products.yaml và change xuất
+                đã commit riêng ở 815b9bf. Verify đã qua; type-check và AC21
+                trên tenant thật ghi not-run."
+              targetBranch: feature/report-dashboard
+        proposalHash: 7aaa93f8c92ea1856e56497b2c25dcf9191fd67ac81149e93af0d8703583d8f4
+        choices:
+          - local
+          - push
+          - pr
+          - reverify
+          - later
+        results: {}
+        decision:
+          id: classic-archive-7aaa93f8c92ea1856e56497b2c25dcf9191fd67ac81149e93af0d8703583d8f4-push
+          choice: push
+          proposalHash: 7aaa93f8c92ea1856e56497b2c25dcf9191fd67ac81149e93af0d8703583d8f4
+    evidenceWaits:
+      - id: dashboard-sis-organization-activity:2
+        stepId: full.open.evidence
+        sequence: 2
+        kind: classic-open-artifacts
+        status: resolved
+        results: {}
+        receipt:
+          ref: openspec/changes/dashboard-sis-organization-activity
+          contentHash: e36ef1227777bf19797a4a742512eb497409f083d603e9e13e5ace26a806eee7
+          submissionId: ae332cdc-5866-40fb-9b11-a046352291b3
+      - id: dashboard-sis-organization-activity:8
+        stepId: full.design.evidence
+        sequence: 8
+        kind: classic-design-document
+        status: resolved
+        results: {}
+        receipt:
+          ref: openspec/changes/dashboard-sis-organization-activity/design.md
+          contentHash: 27b04797e516cf58d78ffb151b90f5a6f9ce4c56d522cec551c3bd60c8109164
+          submissionId: 65f7d6e5-4abb-4de8-b2be-6160c0d83241
+      - id: dashboard-sis-organization-activity:12
+        stepId: full.build.plan.evidence
+        sequence: 12
+        kind: classic-build-plan
+        status: resolved
+        results: {}
+        receipt:
+          ref: docs/superpowers/plans/dashboard-sis-organization-activity.md
+          contentHash: 2eec092048c2117c28702abf189cca491112446178e2c6ad2b29fbca67a4410e
+          submissionId: 0cccecc4-389b-405a-b83d-592be721004d
+      - id: dashboard-sis-organization-activity:15
+        stepId: full.verify.report.evidence
+        sequence: 15
+        kind: classic-verification-report
+        status: resolved
+        results: {}
+        receipt:
+          ref: docs/superpowers/reports/2026-12-02-dashboard-sis-organization-activity-verify.md
+          contentHash: bdb03886cc684915e77eb69677a4ae3983a9c311c7d6a3361c1c736f96f5b177
+          submissionId: a2291244-af03-4deb-969f-b049ed1cd19e
+      - id: dashboard-sis-organization-activity:20
+        stepId: full.verify.report.evidence
+        sequence: 20
+        kind: classic-verification-report
+        status: resolved
+        results: {}
+        receipt:
+          ref: docs/superpowers/reports/2026-12-02-dashboard-sis-organization-activity-verify.md
+          contentHash: ec5aec77eabea8fc150f5ed7710c90b70f2d7372ed49bb3ff956a3621b8a2355
+          submissionId: 682324af-d349-4d1e-a6a5-48324decd415
+    ready: []
+    joins: {}
+    outputs: {}
+    children: []
+    lineage: []
+  sourceRevision: 38
+  sourceHash: 1a2c2a0d4f3c49d47572601e313753a171eef8299ec5953d83c106fc86f4dd5b
+  pool:
+    version: 3
+    values:
+      - event: open-complete
+      - choice: approved
+        proposal:
+          input:
+            change: dashboard-sis-organization-activity
+            changeDir: openspec/changes/dashboard-sis-organization-activity
+            workspaceBaseline:
+              ref: 3686767d-96e1-4bf1-b30d-32eac071effe
+          outputs:
+            full.open:
+              event: open-complete
+            full.open.evidence:
+              contentHash: e36ef1227777bf19797a4a742512eb497409f083d603e9e13e5ace26a806eee7
+              ref: openspec/changes/dashboard-sis-organization-activity
+      - contentHash: e36ef1227777bf19797a4a742512eb497409f083d603e9e13e5ace26a806eee7
+        ref: openspec/changes/dashboard-sis-organization-activity
+      - contentHash: a056964f5c2dbe82ab18a749879f1120bcbb17b973945827a99c5c878af4648d
+      - choice: approved
+        proposal:
+          input:
+            change: dashboard-sis-organization-activity
+            changeDir: openspec/changes/dashboard-sis-organization-activity
+            workspaceBaseline:
+              ref: 3686767d-96e1-4bf1-b30d-32eac071effe
+          outputs:
+            full.design.handoff:
+              handoffContext: openspec/changes/dashboard-sis-organization-activity/proposal.md
+              handoffHash: cec2287507c5b4175f280eaa71e94caede6d9bf6bf3e3ff07e45c33c74419b04
+              proposal: "Giữ design.md làm Design Doc của change
+                dashboard-sis-organization-activity (U15: US21, chỉ ops-fe), cập
+                nhật theo hiện trạng ngày 2026-12-01: WP5 của Backend đã có
+                (controller, DTO, kiểu) và giao diện khối Points và Activity đã
+                có sẵn ở ops-fe (features/dashboard/src/report/activity/, dữ
+                liệu giả, gắn vào OrgOverviewPage và OrgGroupPage). Việc của
+                change là đưa phần có sẵn khớp spec và hợp đồng Backend thật,
+                không dựng mới. Quyết định giữ nguyên D1 đến D5 về hành vi (khối
+                riêng, ba query với khoá bỏ Course, Course category, Class; năm
+                con số kèm Previous và Change do Backend tính; ghi chú theo cờ;
+                bảng theo nhóm và danh sách người; xuất ORG_ACTIVITY_MEMBERS).
+                Chỗ lệch có chủ ý: giữ hai tab By group và People với tham số
+                URL act_view và act_only của giao diện có sẵn thay vì hai bảng
+                và activity_active, chờ Design PIC xác nhận. Lệch FE và BE phải
+                sửa: metrics thay current, active_users thay active_people
+                (sort_by active_people hiện gây 422), active_user_rate, groups
+                là mảng id và name, sort_by của danh sách người chỉ full_name,
+                points, activities, envelope danh sách; ba endpoint chưa qua lớp
+                chuẩn hoá DashboardReportBeAPI. Rủi ro: export-data WP8 chưa có
+                nên nhóm 4.1 và 4.2 chờ; vị trí range và previous_range cần đối
+                chiếu response thật; câu hỏi mở 14 của PRD về dữ liệu
+                Gamification. Không có Spec Patch. Tasks: 12 task, nhóm 1 sửa
+                kiểu, nối API qua lớp chuẩn hoá và dữ liệu giả; nhóm 2 đến 4
+                kiểm và chỉnh khối có sẵn theo spec."
+              requirementsEvidence:
+                ref: openspec/changes/dashboard-sis-organization-activity
+              sourceEvidence:
+                ref: openspec/changes/dashboard-sis-organization-activity
+      - handoffContext: openspec/changes/dashboard-sis-organization-activity/proposal.md
+        handoffHash: cec2287507c5b4175f280eaa71e94caede6d9bf6bf3e3ff07e45c33c74419b04
+        proposal: "Giữ design.md làm Design Doc của change
+          dashboard-sis-organization-activity (U15: US21, chỉ ops-fe), cập nhật
+          theo hiện trạng ngày 2026-12-01: WP5 của Backend đã có (controller,
+          DTO, kiểu) và giao diện khối Points và Activity đã có sẵn ở ops-fe
+          (features/dashboard/src/report/activity/, dữ liệu giả, gắn vào
+          OrgOverviewPage và OrgGroupPage). Việc của change là đưa phần có sẵn
+          khớp spec và hợp đồng Backend thật, không dựng mới. Quyết định giữ
+          nguyên D1 đến D5 về hành vi (khối riêng, ba query với khoá bỏ Course,
+          Course category, Class; năm con số kèm Previous và Change do Backend
+          tính; ghi chú theo cờ; bảng theo nhóm và danh sách người; xuất
+          ORG_ACTIVITY_MEMBERS). Chỗ lệch có chủ ý: giữ hai tab By group và
+          People với tham số URL act_view và act_only của giao diện có sẵn thay
+          vì hai bảng và activity_active, chờ Design PIC xác nhận. Lệch FE và BE
+          phải sửa: metrics thay current, active_users thay active_people
+          (sort_by active_people hiện gây 422), active_user_rate, groups là mảng
+          id và name, sort_by của danh sách người chỉ full_name, points,
+          activities, envelope danh sách; ba endpoint chưa qua lớp chuẩn hoá
+          DashboardReportBeAPI. Rủi ro: export-data WP8 chưa có nên nhóm 4.1 và
+          4.2 chờ; vị trí range và previous_range cần đối chiếu response thật;
+          câu hỏi mở 14 của PRD về dữ liệu Gamification. Không có Spec Patch.
+          Tasks: 12 task, nhóm 1 sửa kiểu, nối API qua lớp chuẩn hoá và dữ liệu
+          giả; nhóm 2 đến 4 kiểm và chỉnh khối có sẵn theo spec."
+        requirementsEvidence:
+          ref: openspec/changes/dashboard-sis-organization-activity
+        sourceEvidence:
+          ref: openspec/changes/dashboard-sis-organization-activity
+      - designDoc: openspec/changes/dashboard-sis-organization-activity/design.md
+      - contentHash: 27b04797e516cf58d78ffb151b90f5a6f9ce4c56d522cec551c3bd60c8109164
+        ref: openspec/changes/dashboard-sis-organization-activity/design.md
+      - boundBranch: feature/report-dashboard
+        buildMode: subagent-driven-development
+        directOverride: false
+        isolation: current
+        reviewMode: standard
+        subagentDispatch: confirmed
+        tddMode: direct
+      - choice: approved
+        proposal:
+          input:
+            change: dashboard-sis-organization-activity
+            changeDir: openspec/changes/dashboard-sis-organization-activity
+            workspaceBaseline:
+              ref: 3686767d-96e1-4bf1-b30d-32eac071effe
+          outputs:
+            full.build.configure:
+              boundBranch: feature/report-dashboard
+              buildMode: subagent-driven-development
+              directOverride: false
+              isolation: current
+              reviewMode: standard
+              subagentDispatch: confirmed
+              tddMode: direct
+      - designEvidence:
+          contentHash: 27b04797e516cf58d78ffb151b90f5a6f9ce4c56d522cec551c3bd60c8109164
+          ref: openspec/changes/dashboard-sis-organization-activity/design.md
+        plan: docs/superpowers/plans/dashboard-sis-organization-activity.md
+        planEvidence:
+          contentHash: 2eec092048c2117c28702abf189cca491112446178e2c6ad2b29fbca67a4410e
+          ref: docs/superpowers/plans/dashboard-sis-organization-activity.md
+      - contentHash: 2eec092048c2117c28702abf189cca491112446178e2c6ad2b29fbca67a4410e
+        ref: docs/superpowers/plans/dashboard-sis-organization-activity.md
+      - checks:
+          - name: build
+            note: VITE_REPORT_MOCK=false pnpm build:ops-fe thành công (2m32s) trên
+              feature/report-dashboard sau 10 commit Activity; không thấy chuỗi
+              seed mock trong bản build
+            result: passed
+          - name: lint
+            note: lint:changed sạch ở từng commit; node scripts/design-system-hook.mjs thoát
+              0
+            result: passed
+          - name: browser-mock
+            note: "Trình duyệt, VITE_REPORT_MOCK=true: khối Points and Activities có
+              Previous/Change với +5.7% và −11.1% (dấu trừ thật), hai câu ghi
+              chú, tiêu đề khoảng ngày trên bảng nhóm, bấm People with Points or
+              Activities bật act_only=1 và bấm lại thì bỏ"
+            result: passed
+          - name: type-check
+            note: Lệnh type-check bị hook typecheck-guard kill và bị cấm trong phiên; kiểu
+              của file đã sửa chưa được kiểm, cần người dùng chạy pnpm
+              typecheck:ops-fe ở terminal riêng
+            result: not-run
+          - name: tenant-gamification
+            note: AC21.1 đến AC21.6 trên tenant đã chạy Gamification với Entire company và
+              My branches chưa có môi trường; range, previous_range và cờ chưa
+              đối chiếu response Backend thật
+            result: not-run
+        checksReason: Xuất Excel của khối chuyển sang change dashboard-sis-report-export
+          (tasks 1.6 và 1.7), chờ Backend WP8
+        event: build-complete
+      - contentHash: bdb03886cc684915e77eb69677a4ae3983a9c311c7d6a3361c1c736f96f5b177
+        ref: docs/superpowers/reports/2026-12-02-dashboard-sis-organization-activity-verify.md
+      - checks:
+          - name: independent-review
+            note: "Reviewer độc lập: không có CRITICAL hay IMPORTANT; hai cảnh báo nhỏ (ghi
+              chú not_enabled_in_range khi All time, dòng tỷ lệ khi active_rate
+              null) đã sửa ở 9c648868a"
+            result: passed
+          - name: lint
+            note: lint:changed sạch ở từng commit; hook design-system sạch
+            result: passed
+          - name: build
+            note: VITE_REPORT_MOCK=false pnpm build:ops-fe thành công (2m32s); không có
+              chuỗi seed mock trong bản build
+            result: passed
+          - name: browser-mock
+            note: "Chế độ mock trên trình duyệt: khối Points and Activities đúng spec
+              (Previous/Change +5.7% và −11.1%, ghi chú, tiêu đề khoảng ngày,
+              lọc act_only bật và tắt)"
+            result: passed
+          - name: commits-on-remote
+            note: Các commit Activity và sửa giao diện đã đẩy lên
+              origin/feature/report-dashboard (c0091c251)
+            result: passed
+          - name: type-check
+            note: hook typecheck-guard kill lượt chạy qua Claude; cần người dùng chạy pnpm
+              typecheck:ops-fe ở terminal riêng
+            result: not-run
+          - name: tenant-gamification
+            note: AC21.1 đến AC21.6 trên tenant có Gamification chưa có môi trường; range,
+              previous_range và cờ chưa đối chiếu response Backend thật
+            result: not-run
+        checksReason: Báo cáo
+          docs/superpowers/reports/2026-12-02-dashboard-sis-organization-activity-verify.md;
+          xuất Excel của khối chuyển sang dashboard-sis-report-export
+        event: verification-ready
+        verificationReport: docs/superpowers/reports/2026-12-02-dashboard-sis-organization-activity-verify.md
+      - choice: push
+        proposal:
+          input:
+            change: dashboard-sis-organization-activity
+            changeDir: openspec/changes/dashboard-sis-organization-activity
+            workspaceBaseline:
+              ref: 3686767d-96e1-4bf1-b30d-32eac071effe
+          outputs:
+            full.archive.prepare:
+              deliveryPaths:
+                - openspec/products.yaml
+                - openspec/changes/dashboard-sis-report-export/tasks.md
+                - openspec/changes/dashboard-sis-report-export/specs/uplnd/dashboard-sis/report-export/spec.md
+                - docs/superpowers/plans/dashboard-sis-organization-activity.md
+                - docs/superpowers/reports/2026-12-02-dashboard-sis-organization-activity-verify.md
+              remote: origin
+              summary: "Archive dashboard-sis-organization-activity (US21: khối Points và
+                Activity của Organization Report); gộp spec
+                organization-activity vào openspec/specs/uplnd/dashboard-sis/;
+                thêm capability vào products.yaml; commit kèm các thay đổi
+                chuyển task xuất sang change dashboard-sis-report-export (tasks
+                và spec) và plan, báo cáo verify; push repo spec lên origin
+                feature/report-dashboard (push thường, không force). Verify đã
+                qua; type-check và AC21 trên tenant thật ghi not-run."
+              targetBranch: feature/report-dashboard
+      - deliveryPaths:
+          - openspec/products.yaml
+          - openspec/changes/dashboard-sis-report-export/tasks.md
+          - openspec/changes/dashboard-sis-report-export/specs/uplnd/dashboard-sis/report-export/spec.md
+          - docs/superpowers/plans/dashboard-sis-organization-activity.md
+          - docs/superpowers/reports/2026-12-02-dashboard-sis-organization-activity-verify.md
+        remote: origin
+        summary: "Archive dashboard-sis-organization-activity (US21: khối Points và
+          Activity của Organization Report); gộp spec organization-activity vào
+          openspec/specs/uplnd/dashboard-sis/; thêm capability vào
+          products.yaml; commit kèm các thay đổi chuyển task xuất sang change
+          dashboard-sis-report-export (tasks và spec) và plan, báo cáo verify;
+          push repo spec lên origin feature/report-dashboard (push thường, không
+          force). Verify đã qua; type-check và AC21 trên tenant thật ghi
+          not-run."
+        targetBranch: feature/report-dashboard
+      - contentHash: ec5aec77eabea8fc150f5ed7710c90b70f2d7372ed49bb3ff956a3621b8a2355
+        ref: docs/superpowers/reports/2026-12-02-dashboard-sis-organization-activity-verify.md
+      - checks:
+          - name: independent-review
+            note: "Reviewer độc lập: không có CRITICAL hay IMPORTANT; hai cảnh báo nhỏ (ghi
+              chú not_enabled_in_range khi All time, dòng tỷ lệ khi active_rate
+              null) đã sửa ở 9c648868a"
+            result: passed
+          - name: lint
+            note: lint:changed sạch ở từng commit; hook design-system sạch
+            result: passed
+          - name: build
+            note: VITE_REPORT_MOCK=false pnpm build:ops-fe thành công (2m32s); không có
+              chuỗi seed mock trong bản build
+            result: passed
+          - name: browser-mock
+            note: "Chế độ mock trên trình duyệt: khối Points and Activities đúng spec
+              (Previous/Change +5.7% và −11.1%, ghi chú, tiêu đề khoảng ngày,
+              lọc act_only bật và tắt)"
+            result: passed
+          - name: commits-on-remote
+            note: Các commit Activity và sửa giao diện đã đẩy lên
+              origin/feature/report-dashboard (c0091c251)
+            result: passed
+          - name: type-check
+            note: hook typecheck-guard kill lượt chạy qua Claude; cần người dùng chạy pnpm
+              typecheck:ops-fe ở terminal riêng
+            result: not-run
+          - name: tenant-gamification
+            note: AC21.1 đến AC21.6 trên tenant có Gamification chưa có môi trường; range,
+              previous_range và cờ chưa đối chiếu response Backend thật
+            result: not-run
+        checksReason: Chạy lại verify sau reopen-verification (đề xuất archive đầu có
+          đường dẫn giao nộp không hợp lệ); báo cáo
+          docs/superpowers/reports/2026-12-02-dashboard-sis-organization-activity-verify.md
+        event: verification-ready
+        verificationReport: docs/superpowers/reports/2026-12-02-dashboard-sis-organization-activity-verify.md
+      - choice: push
+        proposal:
+          input:
+            change: dashboard-sis-organization-activity
+            changeDir: openspec/changes/dashboard-sis-organization-activity
+            workspaceBaseline:
+              ref: 3686767d-96e1-4bf1-b30d-32eac071effe
+          outputs:
+            full.archive.prepare:
+              remote: origin
+              summary: "Archive dashboard-sis-organization-activity (US21: khối Points và
+                Activity của Organization Report); gộp spec
+                organization-activity vào openspec/specs/uplnd/dashboard-sis/;
+                commit archive gồm thư mục archive, spec chính, plan và báo cáo
+                verify; push repo spec lên origin feature/report-dashboard (push
+                thường, không force). Các thay đổi products.yaml và change xuất
+                đã commit riêng ở 815b9bf. Verify đã qua; type-check và AC21
+                trên tenant thật ghi not-run."
+              targetBranch: feature/report-dashboard
+      - remote: origin
+        summary: "Archive dashboard-sis-organization-activity (US21: khối Points và
+          Activity của Organization Report); gộp spec organization-activity vào
+          openspec/specs/uplnd/dashboard-sis/; commit archive gồm thư mục
+          archive, spec chính, plan và báo cáo verify; push repo spec lên origin
+          feature/report-dashboard (push thường, không force). Các thay đổi
+          products.yaml và change xuất đã commit riêng ở 815b9bf. Verify đã qua;
+          type-check và AC21 trên tenant thật ghi not-run."
+        targetBranch: feature/report-dashboard
+      - baseCommit: 815b9bf0b233ac3463f060ee7f3faadbd77bc161
+        deliveryAction: push
+        deliveryPaths: []
+        remote: origin
+        remoteIdentity: 3146d98fbbf02b278873bf870d1afd8ed0d190a9083e245c120c31ae08278c2d
+        targetBranch: feature/report-dashboard
+        verifiedBranch: feature/report-dashboard
+      - archiveDirectory: openspec/changes/archive/2026-12-02-dashboard-sis-organization-activity
+      - sequence: 9
+        value:
+          boundBranch: feature/report-dashboard
+          buildMode: subagent-driven-development
+          directOverride: false
+          isolation: current
+          reviewMode: standard
+          subagentDispatch: confirmed
+          tddMode: direct
+      - sequence: 10
+        value:
+          choice: approved
+          proposal:
+            input:
+              change: dashboard-sis-organization-activity
+              changeDir: openspec/changes/dashboard-sis-organization-activity
+              workspaceBaseline:
+                ref: 3686767d-96e1-4bf1-b30d-32eac071effe
+            outputs:
+              full.build.configure:
+                boundBranch: feature/report-dashboard
+                buildMode: subagent-driven-development
+                directOverride: false
+                isolation: current
+                reviewMode: standard
+                subagentDispatch: confirmed
+                tddMode: direct
+      - sequence: 6
+        value:
+          choice: approved
+          proposal:
+            input:
+              change: dashboard-sis-organization-activity
+              changeDir: openspec/changes/dashboard-sis-organization-activity
+              workspaceBaseline:
+                ref: 3686767d-96e1-4bf1-b30d-32eac071effe
+            outputs:
+              full.design.handoff:
+                handoffContext: openspec/changes/dashboard-sis-organization-activity/proposal.md
+                handoffHash: cec2287507c5b4175f280eaa71e94caede6d9bf6bf3e3ff07e45c33c74419b04
+                proposal: "Giữ design.md làm Design Doc của change
+                  dashboard-sis-organization-activity (U15: US21, chỉ ops-fe),
+                  cập nhật theo hiện trạng ngày 2026-12-01: WP5 của Backend đã
+                  có (controller, DTO, kiểu) và giao diện khối Points và
+                  Activity đã có sẵn ở ops-fe
+                  (features/dashboard/src/report/activity/, dữ liệu giả, gắn vào
+                  OrgOverviewPage và OrgGroupPage). Việc của change là đưa phần
+                  có sẵn khớp spec và hợp đồng Backend thật, không dựng mới.
+                  Quyết định giữ nguyên D1 đến D5 về hành vi (khối riêng, ba
+                  query với khoá bỏ Course, Course category, Class; năm con số
+                  kèm Previous và Change do Backend tính; ghi chú theo cờ; bảng
+                  theo nhóm và danh sách người; xuất ORG_ACTIVITY_MEMBERS). Chỗ
+                  lệch có chủ ý: giữ hai tab By group và People với tham số URL
+                  act_view và act_only của giao diện có sẵn thay vì hai bảng và
+                  activity_active, chờ Design PIC xác nhận. Lệch FE và BE phải
+                  sửa: metrics thay current, active_users thay active_people
+                  (sort_by active_people hiện gây 422), active_user_rate, groups
+                  là mảng id và name, sort_by của danh sách người chỉ full_name,
+                  points, activities, envelope danh sách; ba endpoint chưa qua
+                  lớp chuẩn hoá DashboardReportBeAPI. Rủi ro: export-data WP8
+                  chưa có nên nhóm 4.1 và 4.2 chờ; vị trí range và
+                  previous_range cần đối chiếu response thật; câu hỏi mở 14 của
+                  PRD về dữ liệu Gamification. Không có Spec Patch. Tasks: 12
+                  task, nhóm 1 sửa kiểu, nối API qua lớp chuẩn hoá và dữ liệu
+                  giả; nhóm 2 đến 4 kiểm và chỉnh khối có sẵn theo spec."
+                requirementsEvidence:
+                  ref: openspec/changes/dashboard-sis-organization-activity
+                sourceEvidence:
+                  ref: openspec/changes/dashboard-sis-organization-activity
+      - sequence: 7
+        value:
+          designDoc: openspec/changes/dashboard-sis-organization-activity/design.md
+      - sequence: 8
+        value:
+          contentHash: 27b04797e516cf58d78ffb151b90f5a6f9ce4c56d522cec551c3bd60c8109164
+          ref: openspec/changes/dashboard-sis-organization-activity/design.md
+      - sequence: 5
+        value:
+          handoffContext: openspec/changes/dashboard-sis-organization-activity/proposal.md
+          handoffHash: cec2287507c5b4175f280eaa71e94caede6d9bf6bf3e3ff07e45c33c74419b04
+          proposal: "Giữ design.md làm Design Doc của change
+            dashboard-sis-organization-activity (U15: US21, chỉ ops-fe), cập
+            nhật theo hiện trạng ngày 2026-12-01: WP5 của Backend đã có
+            (controller, DTO, kiểu) và giao diện khối Points và Activity đã có
+            sẵn ở ops-fe (features/dashboard/src/report/activity/, dữ liệu giả,
+            gắn vào OrgOverviewPage và OrgGroupPage). Việc của change là đưa
+            phần có sẵn khớp spec và hợp đồng Backend thật, không dựng mới.
+            Quyết định giữ nguyên D1 đến D5 về hành vi (khối riêng, ba query với
+            khoá bỏ Course, Course category, Class; năm con số kèm Previous và
+            Change do Backend tính; ghi chú theo cờ; bảng theo nhóm và danh sách
+            người; xuất ORG_ACTIVITY_MEMBERS). Chỗ lệch có chủ ý: giữ hai tab By
+            group và People với tham số URL act_view và act_only của giao diện
+            có sẵn thay vì hai bảng và activity_active, chờ Design PIC xác nhận.
+            Lệch FE và BE phải sửa: metrics thay current, active_users thay
+            active_people (sort_by active_people hiện gây 422),
+            active_user_rate, groups là mảng id và name, sort_by của danh sách
+            người chỉ full_name, points, activities, envelope danh sách; ba
+            endpoint chưa qua lớp chuẩn hoá DashboardReportBeAPI. Rủi ro:
+            export-data WP8 chưa có nên nhóm 4.1 và 4.2 chờ; vị trí range và
+            previous_range cần đối chiếu response thật; câu hỏi mở 14 của PRD về
+            dữ liệu Gamification. Không có Spec Patch. Tasks: 12 task, nhóm 1
+            sửa kiểu, nối API qua lớp chuẩn hoá và dữ liệu giả; nhóm 2 đến 4
+            kiểm và chỉnh khối có sẵn theo spec."
+          requirementsEvidence:
+            ref: openspec/changes/dashboard-sis-organization-activity
+          sourceEvidence:
+            ref: openspec/changes/dashboard-sis-organization-activity
+      - sequence: 1
+        value:
+          event: open-complete
+      - sequence: 3
+        value:
+          choice: approved
+          proposal:
+            input:
+              change: dashboard-sis-organization-activity
+              changeDir: openspec/changes/dashboard-sis-organization-activity
+              workspaceBaseline:
+                ref: 3686767d-96e1-4bf1-b30d-32eac071effe
+            outputs:
+              full.open:
+                event: open-complete
+              full.open.evidence:
+                contentHash: e36ef1227777bf19797a4a742512eb497409f083d603e9e13e5ace26a806eee7
+                ref: openspec/changes/dashboard-sis-organization-activity
+      - sequence: 2
+        value:
+          contentHash: e36ef1227777bf19797a4a742512eb497409f083d603e9e13e5ace26a806eee7
+          ref: openspec/changes/dashboard-sis-organization-activity
+      - sequence: 4
+        value:
+          contentHash: a056964f5c2dbe82ab18a749879f1120bcbb17b973945827a99c5c878af4648d
+      - sequence: 11
+        value:
+          designEvidence:
+            contentHash: 27b04797e516cf58d78ffb151b90f5a6f9ce4c56d522cec551c3bd60c8109164
+            ref: openspec/changes/dashboard-sis-organization-activity/design.md
+          plan: docs/superpowers/plans/dashboard-sis-organization-activity.md
+          planEvidence:
+            contentHash: 2eec092048c2117c28702abf189cca491112446178e2c6ad2b29fbca67a4410e
+            ref: docs/superpowers/plans/dashboard-sis-organization-activity.md
+      - sequence: 12
+        value:
+          contentHash: 2eec092048c2117c28702abf189cca491112446178e2c6ad2b29fbca67a4410e
+          ref: docs/superpowers/plans/dashboard-sis-organization-activity.md
+      - sequence: 13
+        value:
+          checks:
+            - name: build
+              note: VITE_REPORT_MOCK=false pnpm build:ops-fe thành công (2m32s) trên
+                feature/report-dashboard sau 10 commit Activity; không thấy
+                chuỗi seed mock trong bản build
+              result: passed
+            - name: lint
+              note: lint:changed sạch ở từng commit; node scripts/design-system-hook.mjs thoát
+                0
+              result: passed
+            - name: browser-mock
+              note: "Trình duyệt, VITE_REPORT_MOCK=true: khối Points and Activities có
+                Previous/Change với +5.7% và −11.1% (dấu trừ thật), hai câu ghi
+                chú, tiêu đề khoảng ngày trên bảng nhóm, bấm People with Points
+                or Activities bật act_only=1 và bấm lại thì bỏ"
+              result: passed
+            - name: type-check
+              note: Lệnh type-check bị hook typecheck-guard kill và bị cấm trong phiên; kiểu
+                của file đã sửa chưa được kiểm, cần người dùng chạy pnpm
+                typecheck:ops-fe ở terminal riêng
+              result: not-run
+            - name: tenant-gamification
+              note: AC21.1 đến AC21.6 trên tenant đã chạy Gamification với Entire company và
+                My branches chưa có môi trường; range, previous_range và cờ chưa
+                đối chiếu response Backend thật
+              result: not-run
+          checksReason: Xuất Excel của khối chuyển sang change dashboard-sis-report-export
+            (tasks 1.6 và 1.7), chờ Backend WP8
+          event: build-complete
+      - sequence: 15
+        value:
+          contentHash: bdb03886cc684915e77eb69677a4ae3983a9c311c7d6a3361c1c736f96f5b177
+          ref: docs/superpowers/reports/2026-12-02-dashboard-sis-organization-activity-verify.md
+      - sequence: 14
+        value:
+          checks:
+            - name: independent-review
+              note: "Reviewer độc lập: không có CRITICAL hay IMPORTANT; hai cảnh báo nhỏ (ghi
+                chú not_enabled_in_range khi All time, dòng tỷ lệ khi
+                active_rate null) đã sửa ở 9c648868a"
+              result: passed
+            - name: lint
+              note: lint:changed sạch ở từng commit; hook design-system sạch
+              result: passed
+            - name: build
+              note: VITE_REPORT_MOCK=false pnpm build:ops-fe thành công (2m32s); không có
+                chuỗi seed mock trong bản build
+              result: passed
+            - name: browser-mock
+              note: "Chế độ mock trên trình duyệt: khối Points and Activities đúng spec
+                (Previous/Change +5.7% và −11.1%, ghi chú, tiêu đề khoảng ngày,
+                lọc act_only bật và tắt)"
+              result: passed
+            - name: commits-on-remote
+              note: Các commit Activity và sửa giao diện đã đẩy lên
+                origin/feature/report-dashboard (c0091c251)
+              result: passed
+            - name: type-check
+              note: hook typecheck-guard kill lượt chạy qua Claude; cần người dùng chạy pnpm
+                typecheck:ops-fe ở terminal riêng
+              result: not-run
+            - name: tenant-gamification
+              note: AC21.1 đến AC21.6 trên tenant có Gamification chưa có môi trường; range,
+                previous_range và cờ chưa đối chiếu response Backend thật
+              result: not-run
+          checksReason: Báo cáo
+            docs/superpowers/reports/2026-12-02-dashboard-sis-organization-activity-verify.md;
+            xuất Excel của khối chuyển sang dashboard-sis-report-export
+          event: verification-ready
+          verificationReport: docs/superpowers/reports/2026-12-02-dashboard-sis-organization-activity-verify.md
+      - sequence: 17
+        value:
+          choice: push
+          proposal:
+            input:
+              change: dashboard-sis-organization-activity
+              changeDir: openspec/changes/dashboard-sis-organization-activity
+              workspaceBaseline:
+                ref: 3686767d-96e1-4bf1-b30d-32eac071effe
+            outputs:
+              full.archive.prepare:
+                deliveryPaths:
+                  - openspec/products.yaml
+                  - openspec/changes/dashboard-sis-report-export/tasks.md
+                  - openspec/changes/dashboard-sis-report-export/specs/uplnd/dashboard-sis/report-export/spec.md
+                  - docs/superpowers/plans/dashboard-sis-organization-activity.md
+                  - docs/superpowers/reports/2026-12-02-dashboard-sis-organization-activity-verify.md
+                remote: origin
+                summary: "Archive dashboard-sis-organization-activity (US21: khối Points và
+                  Activity của Organization Report); gộp spec
+                  organization-activity vào openspec/specs/uplnd/dashboard-sis/;
+                  thêm capability vào products.yaml; commit kèm các thay đổi
+                  chuyển task xuất sang change dashboard-sis-report-export
+                  (tasks và spec) và plan, báo cáo verify; push repo spec lên
+                  origin feature/report-dashboard (push thường, không force).
+                  Verify đã qua; type-check và AC21 trên tenant thật ghi
+                  not-run."
+                targetBranch: feature/report-dashboard
+      - sequence: 16
+        value:
+          deliveryPaths:
+            - openspec/products.yaml
+            - openspec/changes/dashboard-sis-report-export/tasks.md
+            - openspec/changes/dashboard-sis-report-export/specs/uplnd/dashboard-sis/report-export/spec.md
+            - docs/superpowers/plans/dashboard-sis-organization-activity.md
+            - docs/superpowers/reports/2026-12-02-dashboard-sis-organization-activity-verify.md
+          remote: origin
+          summary: "Archive dashboard-sis-organization-activity (US21: khối Points và
+            Activity của Organization Report); gộp spec organization-activity
+            vào openspec/specs/uplnd/dashboard-sis/; thêm capability vào
+            products.yaml; commit kèm các thay đổi chuyển task xuất sang change
+            dashboard-sis-report-export (tasks và spec) và plan, báo cáo verify;
+            push repo spec lên origin feature/report-dashboard (push thường,
+            không force). Verify đã qua; type-check và AC21 trên tenant thật ghi
+            not-run."
+          targetBranch: feature/report-dashboard
+      - sequence: 20
+        value:
+          contentHash: ec5aec77eabea8fc150f5ed7710c90b70f2d7372ed49bb3ff956a3621b8a2355
+          ref: docs/superpowers/reports/2026-12-02-dashboard-sis-organization-activity-verify.md
+      - sequence: 19
+        value:
+          checks:
+            - name: independent-review
+              note: "Reviewer độc lập: không có CRITICAL hay IMPORTANT; hai cảnh báo nhỏ (ghi
+                chú not_enabled_in_range khi All time, dòng tỷ lệ khi
+                active_rate null) đã sửa ở 9c648868a"
+              result: passed
+            - name: lint
+              note: lint:changed sạch ở từng commit; hook design-system sạch
+              result: passed
+            - name: build
+              note: VITE_REPORT_MOCK=false pnpm build:ops-fe thành công (2m32s); không có
+                chuỗi seed mock trong bản build
+              result: passed
+            - name: browser-mock
+              note: "Chế độ mock trên trình duyệt: khối Points and Activities đúng spec
+                (Previous/Change +5.7% và −11.1%, ghi chú, tiêu đề khoảng ngày,
+                lọc act_only bật và tắt)"
+              result: passed
+            - name: commits-on-remote
+              note: Các commit Activity và sửa giao diện đã đẩy lên
+                origin/feature/report-dashboard (c0091c251)
+              result: passed
+            - name: type-check
+              note: hook typecheck-guard kill lượt chạy qua Claude; cần người dùng chạy pnpm
+                typecheck:ops-fe ở terminal riêng
+              result: not-run
+            - name: tenant-gamification
+              note: AC21.1 đến AC21.6 trên tenant có Gamification chưa có môi trường; range,
+                previous_range và cờ chưa đối chiếu response Backend thật
+              result: not-run
+          checksReason: Chạy lại verify sau reopen-verification (đề xuất archive đầu có
+            đường dẫn giao nộp không hợp lệ); báo cáo
+            docs/superpowers/reports/2026-12-02-dashboard-sis-organization-activity-verify.md
+          event: verification-ready
+          verificationReport: docs/superpowers/reports/2026-12-02-dashboard-sis-organization-activity-verify.md
+      - sequence: 22
+        value:
+          choice: push
+          proposal:
+            input:
+              change: dashboard-sis-organization-activity
+              changeDir: openspec/changes/dashboard-sis-organization-activity
+              workspaceBaseline:
+                ref: 3686767d-96e1-4bf1-b30d-32eac071effe
+            outputs:
+              full.archive.prepare:
+                remote: origin
+                summary: "Archive dashboard-sis-organization-activity (US21: khối Points và
+                  Activity của Organization Report); gộp spec
+                  organization-activity vào openspec/specs/uplnd/dashboard-sis/;
+                  commit archive gồm thư mục archive, spec chính, plan và báo
+                  cáo verify; push repo spec lên origin feature/report-dashboard
+                  (push thường, không force). Các thay đổi products.yaml và
+                  change xuất đã commit riêng ở 815b9bf. Verify đã qua;
+                  type-check và AC21 trên tenant thật ghi not-run."
+                targetBranch: feature/report-dashboard
+      - sequence: 21
+        value:
+          remote: origin
+          summary: "Archive dashboard-sis-organization-activity (US21: khối Points và
+            Activity của Organization Report); gộp spec organization-activity
+            vào openspec/specs/uplnd/dashboard-sis/; commit archive gồm thư mục
+            archive, spec chính, plan và báo cáo verify; push repo spec lên
+            origin feature/report-dashboard (push thường, không force). Các thay
+            đổi products.yaml và change xuất đã commit riêng ở 815b9bf. Verify
+            đã qua; type-check và AC21 trên tenant thật ghi not-run."
+          targetBranch: feature/report-dashboard
+      - sequence: 23
+        value:
+          baseCommit: 815b9bf0b233ac3463f060ee7f3faadbd77bc161
+          deliveryAction: push
+          deliveryPaths: []
+          remote: origin
+          remoteIdentity: 3146d98fbbf02b278873bf870d1afd8ed0d190a9083e245c120c31ae08278c2d
+          targetBranch: feature/report-dashboard
+          verifiedBranch: feature/report-dashboard
+      - sequence: 24
+        value:
+          archiveDirectory: openspec/changes/archive/2026-12-02-dashboard-sis-organization-activity
+    nodes:
+      - key: full.open
+        value: 0
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 2
+        left: null
+        right: null
+        height: 1
+      - key: full.open.confirm
+        value: 1
+        left: 0
+        right: 1
+        height: 2
+      - key: full.open.revalidate
+        value: 3
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 2
+        left: null
+        right: 3
+        height: 2
+      - key: full.open.confirm
+        value: 1
+        left: 0
+        right: 4
+        height: 3
+      - key: full.design.confirm
+        value: 4
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 0
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 5
+        left: 6
+        right: 7
+        height: 2
+      - key: full.open.confirm
+        value: 1
+        left: 8
+        right: 4
+        height: 3
+      - key: full.design.confirm
+        value: 4
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 7
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 6
+        left: 10
+        right: 11
+        height: 2
+      - key: full.design.handoff
+        value: 5
+        left: 12
+        right: 7
+        height: 3
+      - key: full.open.confirm
+        value: 1
+        left: 13
+        right: 4
+        height: 4
+      - key: full.build.configure
+        value: 8
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 4
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 9
+        left: 15
+        right: 16
+        height: 2
+      - key: full.design.handoff
+        value: 5
+        left: 11
+        right: 7
+        height: 2
+      - key: full.design.document
+        value: 6
+        left: 17
+        right: 18
+        height: 3
+      - key: full.open.confirm
+        value: 1
+        left: 19
+        right: 4
+        height: 4
+      - key: full.build.plan
+        value: 10
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 4
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan.evidence
+        value: 11
+        left: 21
+        right: 22
+        height: 2
+      - key: full.build.confirm
+        value: 9
+        left: 15
+        right: 23
+        height: 3
+      - key: full.open.confirm
+        value: 1
+        left: 18
+        right: 4
+        height: 3
+      - key: full.design.document
+        value: 6
+        left: 24
+        right: 25
+        height: 4
+      - key: full.build.execute
+        value: 12
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 9
+        left: 15
+        right: 27
+        height: 2
+      - key: full.build.plan.evidence
+        value: 11
+        left: null
+        right: 22
+        height: 2
+      - key: full.build.plan
+        value: 10
+        left: 28
+        right: 29
+        height: 3
+      - key: full.design.document
+        value: 6
+        left: 30
+        right: 25
+        height: 4
+      - key: full.open.evidence
+        value: 2
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.run
+        value: 14
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.report.evidence
+        value: 13
+        left: null
+        right: 33
+        height: 2
+      - key: full.open.revalidate
+        value: 3
+        left: 32
+        right: 34
+        height: 3
+      - key: full.open.confirm
+        value: 1
+        left: 18
+        right: 35
+        height: 4
+      - key: full.design.document
+        value: 6
+        left: 30
+        right: 36
+        height: 5
+      - key: full.archive.confirm
+        value: 15
+        left: null
+        right: null
+        height: 1
+      - key: full.build.configure
+        value: 8
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.prepare
+        value: 16
+        left: 38
+        right: 39
+        height: 2
+      - key: full.build.confirm
+        value: 9
+        left: 40
+        right: 27
+        height: 3
+      - key: full.build.plan
+        value: 10
+        left: 41
+        right: 29
+        height: 4
+      - key: full.design.document
+        value: 6
+        left: 42
+        right: 36
+        height: 5
+      - key: full.verify.run
+        value: 18
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.report.evidence
+        value: 17
+        left: null
+        right: 44
+        height: 2
+      - key: full.archive.prepare
+        value: 20
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.confirm
+        value: 19
+        left: null
+        right: 46
+        height: 2
+      - key: full.verify.report.evidence
+        value: 17
+        left: 47
+        right: 44
+        height: 3
+      - key: full.archive.confirm
+        value: 19
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.prepare
+        value: 20
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.preflight
+        value: 21
+        left: 49
+        right: 50
+        height: 2
+      - key: full.verify.report.evidence
+        value: 17
+        left: 51
+        right: 44
+        height: 3
+      - key: full.archive.execute
+        value: 22
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.confirm
+        value: 19
+        left: null
+        right: 53
+        height: 2
+      - key: full.verify.report.evidence
+        value: 17
+        left: 50
+        right: 44
+        height: 2
+      - key: full.archive.preflight
+        value: 21
+        left: 54
+        right: 55
+        height: 3
+      - key: full.build.configure
+        value: 23
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 25
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 24
+        left: 57
+        right: 58
+        height: 2
+      - key: full.design.evidence
+        value: 27
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 29
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 28
+        left: 60
+        right: 61
+        height: 2
+      - key: full.open.revalidate
+        value: 32
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 31
+        left: null
+        right: 63
+        height: 2
+      - key: full.open.confirm
+        value: 30
+        left: 62
+        right: 64
+        height: 3
+      - key: full.design.document
+        value: 26
+        left: 59
+        right: 65
+        height: 4
+      - key: full.build.plan
+        value: 33
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 25
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan.evidence
+        value: 34
+        left: 67
+        right: 68
+        height: 2
+      - key: full.build.confirm
+        value: 24
+        left: 57
+        right: 69
+        height: 3
+      - key: full.design.document
+        value: 26
+        left: 70
+        right: 65
+        height: 4
+      - key: full.build.execute
+        value: 35
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 24
+        left: 57
+        right: 72
+        height: 2
+      - key: full.build.plan.evidence
+        value: 34
+        left: null
+        right: 68
+        height: 2
+      - key: full.build.plan
+        value: 33
+        left: 73
+        right: 74
+        height: 3
+      - key: full.design.document
+        value: 26
+        left: 75
+        right: 65
+        height: 4
+      - key: full.open.evidence
+        value: 31
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.run
+        value: 37
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.report.evidence
+        value: 36
+        left: null
+        right: 78
+        height: 2
+      - key: full.open.revalidate
+        value: 32
+        left: 77
+        right: 79
+        height: 3
+      - key: full.open.confirm
+        value: 30
+        left: 62
+        right: 80
+        height: 4
+      - key: full.design.document
+        value: 26
+        left: 75
+        right: 81
+        height: 5
+      - key: full.archive.confirm
+        value: 38
+        left: null
+        right: null
+        height: 1
+      - key: full.build.configure
+        value: 23
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.prepare
+        value: 39
+        left: 83
+        right: 84
+        height: 2
+      - key: full.build.confirm
+        value: 24
+        left: 85
+        right: 72
+        height: 3
+      - key: full.build.plan
+        value: 33
+        left: 86
+        right: 74
+        height: 4
+      - key: full.design.document
+        value: 26
+        left: 87
+        right: 81
+        height: 5
+      - key: full.verify.run
+        value: 41
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.report.evidence
+        value: 40
+        left: null
+        right: 89
+        height: 2
+      - key: full.archive.prepare
+        value: 43
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.confirm
+        value: 42
+        left: null
+        right: 91
+        height: 2
+      - key: full.verify.report.evidence
+        value: 40
+        left: 92
+        right: 89
+        height: 3
+      - key: full.archive.confirm
+        value: 42
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.prepare
+        value: 43
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.preflight
+        value: 44
+        left: 94
+        right: 95
+        height: 2
+      - key: full.verify.report.evidence
+        value: 40
+        left: 96
+        right: 89
+        height: 3
+      - key: full.archive.execute
+        value: 45
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.confirm
+        value: 42
+        left: null
+        right: 98
+        height: 2
+      - key: full.verify.report.evidence
+        value: 40
+        left: 95
+        right: 89
+        height: 2
+      - key: full.archive.preflight
+        value: 44
+        left: 99
+        right: 100
+        height: 3
+      - key: full.open
+        value: 29
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 31
+        left: null
+        right: null
+        height: 1
+      - key: full.open.confirm
+        value: 30
+        left: 102
+        right: 103
+        height: 2
+      - key: full.open.revalidate
+        value: 32
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 31
+        left: null
+        right: 105
+        height: 2
+      - key: full.open.confirm
+        value: 30
+        left: 102
+        right: 106
+        height: 3
+      - key: full.design.confirm
+        value: 25
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 29
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 28
+        left: 108
+        right: 109
+        height: 2
+      - key: full.open.confirm
+        value: 30
+        left: 110
+        right: 106
+        height: 3
+      - key: full.design.confirm
+        value: 25
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 27
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 26
+        left: 112
+        right: 113
+        height: 2
+      - key: full.design.handoff
+        value: 28
+        left: 114
+        right: 109
+        height: 3
+      - key: full.open.confirm
+        value: 30
+        left: 115
+        right: 106
+        height: 4
+      - key: full.archive.confirm
+        value: 42
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.preflight
+        value: 44
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.execute
+        value: 45
+        left: 117
+        right: 118
+        height: 2
+      - key: full.build.configure
+        value: 23
+        left: null
+        right: null
+        height: 1
+      - key: full.build.execute
+        value: 35
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 24
+        left: 120
+        right: 121
+        height: 2
+      - key: full.build.plan.evidence
+        value: 34
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 25
+        left: 123
+        right: null
+        height: 2
+      - key: full.build.plan
+        value: 33
+        left: 122
+        right: 124
+        height: 3
+      - key: full.archive.prepare
+        value: 43
+        left: 119
+        right: 125
+        height: 4
+      - key: full.design.handoff
+        value: 28
+        left: 113
+        right: 109
+        height: 2
+      - key: full.open.evidence
+        value: 31
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.run
+        value: 41
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.report.evidence
+        value: 40
+        left: null
+        right: 129
+        height: 2
+      - key: full.open.revalidate
+        value: 32
+        left: 128
+        right: 130
+        height: 3
+      - key: full.open.confirm
+        value: 30
+        left: 127
+        right: 131
+        height: 4
+      - key: full.design.document
+        value: 26
+        left: 126
+        right: 132
+        height: 5
+      - key: full.open.evidence
+        value: 31
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 29
+        left: null
+        right: 134
+        height: 2
+      - key: full.design.handoff
+        value: 28
+        left: null
+        right: null
+        height: 1
+      - key: full.open.confirm
+        value: 30
+        left: null
+        right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 32
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 31
+        left: 137
+        right: 138
+        height: 2
+      - key: full.open
+        value: 29
+        left: 136
+        right: 139
+        height: 3
+      - key: full.build.configure
+        value: 23
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 26
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 28
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 27
+        left: 142
+        right: 143
+        height: 2
+      - key: full.design.confirm
+        value: 25
+        left: 141
+        right: 144
+        height: 3
+      - key: full.open
+        value: 29
+        left: 145
+        right: 139
+        height: 4
+      - key: full.archive.prepare
+        value: 39
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 24
+        left: null
+        right: null
+        height: 1
+      - key: full.build.configure
+        value: 23
+        left: 147
+        right: 148
+        height: 2
+      - key: full.build.plan.evidence
+        value: 34
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan
+        value: 33
+        left: null
+        right: 150
+        height: 2
+      - key: full.build.execute
+        value: 35
+        left: 149
+        right: 151
+        height: 3
+      - key: full.open.revalidate
+        value: 32
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.run
+        value: 37
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.report.evidence
+        value: 36
+        left: 153
+        right: 154
+        height: 2
+      - key: full.open.evidence
+        value: 31
+        left: 137
+        right: 155
+        height: 3
+      - key: full.open
+        value: 29
+        left: 144
+        right: 156
+        height: 4
+      - key: full.design.confirm
+        value: 25
+        left: 152
+        right: 157
+        height: 5
+      - key: full.archive.prepare
+        value: 43
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.run
+        value: 41
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.report.evidence
+        value: 40
+        left: 159
+        right: 160
+        height: 2
+      - key: full.open
+        value: 29
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 25
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 28
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 26
+        left: 163
+        right: 164
+        height: 2
+      - key: full.open.confirm
+        value: 30
+        left: null
+        right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 32
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 31
+        left: 166
+        right: 167
+        height: 2
+      - key: full.open
+        value: 29
+        left: 165
+        right: 168
+        height: 3
+      - key: full.build.configure
+        value: 23
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan
+        value: 33
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 24
+        left: 170
+        right: 171
+        height: 2
+      - key: full.design.document
+        value: 26
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 28
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 27
+        left: 173
+        right: 174
+        height: 2
+      - key: full.design.confirm
+        value: 25
+        left: 172
+        right: 175
+        height: 3
+      - key: full.open
+        value: 29
+        left: 176
+        right: 168
+        height: 4
+      - key: full.build.execute
+        value: 35
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan.evidence
+        value: 34
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan
+        value: 33
+        left: 178
+        right: 179
+        height: 2
+      - key: full.build.confirm
+        value: 24
+        left: 170
+        right: 180
+        height: 3
+      - key: full.verify.run
+        value: 37
+        left: null
+        right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 32
+        left: null
+        right: 182
+        height: 2
+      - key: full.open.evidence
+        value: 31
+        left: 166
+        right: 183
+        height: 3
+      - key: full.open
+        value: 29
+        left: 175
+        right: 184
+        height: 4
+      - key: full.design.confirm
+        value: 25
+        left: 181
+        right: 185
+        height: 5
+      - key: full.verify.run
+        value: 41
+        left: null
+        right: null
+        height: 1
+    maps:
+      - null
+      - 2
+      - 5
+      - 9
+      - 14
+      - 20
+      - 26
+      - 31
+      - 37
+      - 43
+      - 45
+      - 48
+      - 52
+      - 56
+      - 66
+      - 71
+      - 76
+      - 82
+      - 88
+      - 90
+      - 93
+      - 97
+      - 101
+      - 104
+      - 107
+      - 111
+      - 116
+      - 133
+      - 135
+      - 140
+      - 146
+      - 158
+      - 161
+      - 162
+      - 169
+      - 177
+      - 186
+      - 187
+    bindings:
+      - path:
+          - actions
+          - "0"
+          - input
+          - outputs
+        map: 0
+      - path:
+          - actions
+          - "1"
+          - input
+          - outputs
+        map: 1
+      - path:
+          - actions
+          - "2"
+          - input
+          - outputs
+        map: 2
+      - path:
+          - actions
+          - "3"
+          - input
+          - outputs
+        map: 3
+      - path:
+          - actions
+          - "4"
+          - input
+          - outputs
+        map: 4
+      - path:
+          - actions
+          - "5"
+          - input
+          - outputs
+        map: 5
+      - path:
+          - actions
+          - "6"
+          - input
+          - outputs
+        map: 6
+      - path:
+          - actions
+          - "7"
+          - input
+          - outputs
+        map: 7
+      - path:
+          - actions
+          - "8"
+          - input
+          - outputs
+        map: 8
+      - path:
+          - actions
+          - "9"
+          - input
+          - outputs
+        map: 9
+      - path:
+          - actions
+          - "10"
+          - input
+          - outputs
+        map: 0
+      - path:
+          - actions
+          - "11"
+          - input
+          - outputs
+        map: 10
+      - path:
+          - actions
+          - "12"
+          - input
+          - outputs
+        map: 11
+      - path:
+          - actions
+          - "13"
+          - input
+          - outputs
+        map: 12
+      - path:
+          - actions
+          - "14"
+          - input
+          - outputs
+        map: 13
+      - path:
+          - actionContexts
+          - dashboard-sis-organization-activity:1
+          - results
+        map: 0
+      - path:
+          - actionContexts
+          - dashboard-sis-organization-activity:11
+          - results
+        map: 14
+      - path:
+          - actionContexts
+          - dashboard-sis-organization-activity:13
+          - results
+        map: 15
+      - path:
+          - actionContexts
+          - dashboard-sis-organization-activity:14
+          - results
+        map: 16
+      - path:
+          - actionContexts
+          - dashboard-sis-organization-activity:16
+          - results
+        map: 17
+      - path:
+          - actionContexts
+          - dashboard-sis-organization-activity:18
+          - results
+        map: 18
+      - path:
+          - actionContexts
+          - dashboard-sis-organization-activity:19
+          - results
+        map: 0
+      - path:
+          - actionContexts
+          - dashboard-sis-organization-activity:21
+          - results
+        map: 19
+      - path:
+          - actionContexts
+          - dashboard-sis-organization-activity:23
+          - results
+        map: 20
+      - path:
+          - actionContexts
+          - dashboard-sis-organization-activity:24
+          - results
+        map: 21
+      - path:
+          - actionContexts
+          - dashboard-sis-organization-activity:25
+          - results
+        map: 22
+      - path:
+          - actionContexts
+          - dashboard-sis-organization-activity:4
+          - results
+        map: 23
+      - path:
+          - actionContexts
+          - dashboard-sis-organization-activity:5
+          - results
+        map: 24
+      - path:
+          - actionContexts
+          - dashboard-sis-organization-activity:7
+          - results
+        map: 25
+      - path:
+          - actionContexts
+          - dashboard-sis-organization-activity:9
+          - results
+        map: 26
+      - path:
+          - outputs
+        map: 27
+      - path:
+          - waits
+          - "0"
+          - results
+        map: 28
+      - path:
+          - waits
+          - "1"
+          - results
+        map: 29
+      - path:
+          - waits
+          - "2"
+          - results
+        map: 30
+      - path:
+          - waits
+          - "3"
+          - results
+        map: 31
+      - path:
+          - waits
+          - "4"
+          - results
+        map: 32
+      - path:
+          - evidenceWaits
+          - "0"
+          - results
+        map: 33
+      - path:
+          - evidenceWaits
+          - "1"
+          - results
+        map: 34
+      - path:
+          - evidenceWaits
+          - "2"
+          - results
+        map: 35
+      - path:
+          - evidenceWaits
+          - "3"
+          - results
+        map: 36
+      - path:
+          - evidenceWaits
+          - "4"
+          - results
+        map: 37
+  storageHash: 1cb4dd6916b4bd2665285c492eef2a7bf7740c0fbcd0e082b668a330baa12b8e
+direct_override: false
+handoff_context: openspec/changes/archive/2026-12-02-dashboard-sis-organization-activity/proposal.md
+handoff_hash: cec2287507c5b4175f280eaa71e94caede6d9bf6bf3e3ff07e45c33c74419b04
+classic_profile: null
+classic_migration: null
+check_epoch: 8
