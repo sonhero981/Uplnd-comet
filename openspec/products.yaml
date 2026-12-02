@@ -77,3 +77,4 @@ products:
           report-drill-drawer: { repos: [ops-fe], features: [LMS-F003] }
           organization-activity: { repos: [lms-be, ops-fe], features: [LMS-F003] }
           report-schedule: { repos: [lms-be, ops-fe], features: [LMS-F003] }
+          training-report: { repos: [lms-be, ops-fe], features: [LMS-F003] }
