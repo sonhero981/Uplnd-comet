@@ -1,0 +1,40 @@
+{
+  "schema": "comet.classic.archive-manifest.v2",
+  "execution": {
+    "workflow": {
+      "id": "comet-classic-full",
+      "version": "2",
+      "hash": "7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe"
+    },
+    "runId": "dashboard-sis-report-schedule",
+    "actionId": "dashboard-sis-report-schedule:23",
+    "attempt": 1,
+    "inputHash": "4cc4617931e59e0dfb5f1a68e2f7bc719d013ebc0f4f02cbab794cd18c0bd00d",
+    "claimToken": "portable-005d9f83a0a571fbcc820b8f517549b60d87d023c27afc643d155466009aad96"
+  },
+  "activeRef": "openspec/changes/dashboard-sis-report-schedule",
+  "archiveRef": "openspec/changes/archive/2026-12-02-dashboard-sis-report-schedule",
+  "stateRef": "openspec/changes/archive/2026-12-02-dashboard-sis-report-schedule/comet-state.yaml",
+  "paths": [
+    "docs/superpowers/plans/2026-12-02-dashboard-sis-report-schedule.md",
+    "openspec/changes/archive/2026-12-02-dashboard-sis-report-schedule/.comet/archive-requirements.json",
+    "openspec/changes/archive/2026-12-02-dashboard-sis-report-schedule/.openspec.yaml",
+    "openspec/changes/archive/2026-12-02-dashboard-sis-report-schedule/assignees.yaml",
+    "openspec/changes/archive/2026-12-02-dashboard-sis-report-schedule/design.md",
+    "openspec/changes/archive/2026-12-02-dashboard-sis-report-schedule/jira.yaml",
+    "openspec/changes/archive/2026-12-02-dashboard-sis-report-schedule/proposal.md",
+    "openspec/changes/archive/2026-12-02-dashboard-sis-report-schedule/specs/uplnd/dashboard-sis/report-schedule/spec.md",
+    "openspec/changes/archive/2026-12-02-dashboard-sis-report-schedule/tasks.md",
+    "openspec/specs/uplnd/dashboard-sis/report-schedule/spec.md"
+  ],
+  "sourcePaths": [
+    "openspec/changes/dashboard-sis-report-schedule/.comet/archive-requirements.json",
+    "openspec/changes/dashboard-sis-report-schedule/.openspec.yaml",
+    "openspec/changes/dashboard-sis-report-schedule/assignees.yaml",
+    "openspec/changes/dashboard-sis-report-schedule/design.md",
+    "openspec/changes/dashboard-sis-report-schedule/jira.yaml",
+    "openspec/changes/dashboard-sis-report-schedule/proposal.md",
+    "openspec/changes/dashboard-sis-report-schedule/specs/uplnd/dashboard-sis/report-schedule/spec.md",
+    "openspec/changes/dashboard-sis-report-schedule/tasks.md"
+  ]
+}
