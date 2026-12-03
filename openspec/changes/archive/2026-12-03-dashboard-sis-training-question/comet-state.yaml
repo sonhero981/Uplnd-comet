@@ -1,0 +1,2699 @@
+# comet-execution: managed-run
+change_id: a5dddc37-e4ec-45bd-a8f5-1188b292a1d8
+workflow: full
+language: en
+phase: archive
+context_compression: off
+build_mode: subagent-driven-development
+build_pause: null
+subagent_dispatch: confirmed
+tdd_mode: direct
+review_mode: standard
+isolation: current
+verify_mode: null
+auto_transition: false
+base_ref: bc3a5d9a2f79ad5ba3561378ae067b6b62d274e6
+design_doc: openspec/changes/archive/2026-12-03-dashboard-sis-training-question/design.md
+plan: docs/superpowers/plans/2026-12-03-dashboard-sis-training-question.md
+verify_result: pass
+verify_failures: 0
+verification_report: docs/superpowers/reports/2026-12-03-dashboard-sis-training-question-verify.md
+branch_status: pending
+created_at: 2026-11-30
+verified_at: 2026-12-03
+archive_confirmation: confirmed
+archived: true
+bound_branch: feature/report-dashboard
+run_checkpoint:
+  schema: comet.workflow-run-checkpoint.v2
+  hash: 6e13e893ceae2fb84e69aa1ab24fdcdafcc4ef2a4013401fcbbf5d426d566ad6
+  run:
+    protocolVersion: 1
+    schemaVersion: 1
+    runId: dashboard-sis-training-question
+    revision: 1
+    workflow:
+      id: comet-classic-full
+      version: "2"
+      hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+    definitionHashes:
+      '["comet-classic-full","2"]': 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+    initialStateHash: 7fe8adfbc8cf4db70e53118202681193241044f1168864e92f9704b7a21dbb31
+    input:
+      change: dashboard-sis-training-question
+      changeDir: openspec/changes/dashboard-sis-training-question
+      workspaceBaseline:
+        ref: 5ed8b7ff-3ea3-44de-ab4c-8a1bc9680003
+    state:
+      archiveConfirmation: confirmed
+      archived: true
+      autoTransition: false
+      baseRef: bc3a5d9a2f79ad5ba3561378ae067b6b62d274e6
+      boundBranch: feature/report-dashboard
+      branchStatus: pending
+      buildMode: subagent-driven-development
+      buildPause: null
+      checkEpoch: 8
+      classicMigration: null
+      classicProfile: null
+      contextCompression: off
+      createdAt: 2026-11-30
+      designDoc: openspec/changes/archive/2026-12-03-dashboard-sis-training-question/design.md
+      directOverride: false
+      handoffContext: openspec/changes/archive/2026-12-03-dashboard-sis-training-question/proposal.md
+      handoffHash: 9cec46905a5ca137c4f4350ff6390cf83c0e8477f33c3af8ae37a91498788a35
+      isolation: current
+      language: en
+      phase: archive
+      plan: docs/superpowers/plans/2026-12-03-dashboard-sis-training-question.md
+      reviewMode: standard
+      subagentDispatch: confirmed
+      tddMode: direct
+      verificationReport: docs/superpowers/reports/2026-12-03-dashboard-sis-training-question-verify.md
+      verifiedAt: 2026-12-03
+      verifyFailures: 0
+      verifyMode: null
+      verifyResult: pass
+      workflow: full
+    status: running
+    sequence: 24
+    actions:
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-9fea03428079ee3151ad04b772029d41002f662c1f9d6c4352ead30a01a535ea
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-training-question:1
+        input:
+          input:
+            change: dashboard-sis-training-question
+            changeDir: openspec/changes/dashboard-sis-training-question
+            workspaceBaseline:
+              ref: 5ed8b7ff-3ea3-44de-ab4c-8a1bc9680003
+          outputs: {}
+        inputHash: 311610d9f7d95cae30497ff0ec9ec07572d9791867b49bf3820892f31a40b1db
+        outcome:
+          actionId: dashboard-sis-training-question:1
+          attempt: 1
+          claimToken: portable-9fea03428079ee3151ad04b772029d41002f662c1f9d6c4352ead30a01a535ea
+          inputHash: 311610d9f7d95cae30497ff0ec9ec07572d9791867b49bf3820892f31a40b1db
+          outcomeId: 74b424dc-638c-43a9-a5a5-36fa659535c1
+          output:
+            event: open-complete
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 9f23c11b49a7d3563551f51a0eb8f5bbd03ceae79c4fb5cbe6547d52ef112dd0
+            outcomeId: 74b424dc-638c-43a9-a5a5-36fa659535c1
+        reconciliations: []
+        ref: comet-open
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-training-question
+        status: succeeded
+        stepId: full.open
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-open-revalidate
+          token: portable-6228958fb12847d57588f15b69df06f5ae2191ff067795f526708ded724945a0
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-training-question:4
+        input:
+          input:
+            change: dashboard-sis-training-question
+            changeDir: openspec/changes/dashboard-sis-training-question
+            workspaceBaseline:
+              ref: 5ed8b7ff-3ea3-44de-ab4c-8a1bc9680003
+          outputs: {}
+        inputHash: 3b7c685f0bf2754917e59c3276e9fccbb4a205190c589ee3a84f5611c052a69b
+        outcome:
+          actionId: dashboard-sis-training-question:4
+          attempt: 1
+          claimToken: portable-6228958fb12847d57588f15b69df06f5ae2191ff067795f526708ded724945a0
+          inputHash: 3b7c685f0bf2754917e59c3276e9fccbb4a205190c589ee3a84f5611c052a69b
+          outcomeId: dashboard-sis-training-question:4:1:executor-result
+          output:
+            contentHash: 3b7c685f0bf2754917e59c3276e9fccbb4a205190c589ee3a84f5611c052a69b
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: a97823857059e22a923f12fa4ed17ac47dfb4a589fef9c6b0d6662f40379acbb
+            outcomeId: dashboard-sis-training-question:4:1:executor-result
+        reconciliations: []
+        ref: classic-open-revalidate
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-training-question
+        status: succeeded
+        stepId: full.open.revalidate
+        type: call_tool
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-7a9ebf841179ec35ba362e615c13674b11e922aaa464a77e8b718e1d1fb6ddd9
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-training-question:5
+        input:
+          input:
+            change: dashboard-sis-training-question
+            changeDir: openspec/changes/dashboard-sis-training-question
+            workspaceBaseline:
+              ref: 5ed8b7ff-3ea3-44de-ab4c-8a1bc9680003
+          outputs: {}
+        inputHash: 9cec46905a5ca137c4f4350ff6390cf83c0e8477f33c3af8ae37a91498788a35
+        outcome:
+          actionId: dashboard-sis-training-question:5
+          attempt: 1
+          claimToken: portable-7a9ebf841179ec35ba362e615c13674b11e922aaa464a77e8b718e1d1fb6ddd9
+          inputHash: 9cec46905a5ca137c4f4350ff6390cf83c0e8477f33c3af8ae37a91498788a35
+          outcomeId: 54af4f04-71df-4314-a6ce-dbbe972a1ace
+          output:
+            handoffContext: openspec/changes/dashboard-sis-training-question/proposal.md
+            handoffHash: 9cec46905a5ca137c4f4350ff6390cf83c0e8477f33c3af8ae37a91498788a35
+            proposal: "Thiết kế FE ops-fe cho báo cáo theo câu hỏi của một bài (US20, U14),
+              gọi API thật WP7.4/WP7.5. D1 route
+              /operation-dashboard/training/courses/:courseId/tests/:quizId/que\
+              stions, bật lối View by question ở chi tiết bài và từng dòng
+              CourseTestsTable. D2 QuestionsTable dựng trên Table, sắp Correct
+              rate ở server, nội dung câu chỉ hiện chữ thuần (gỡ thẻ HTML), câu
+              tự luận N/A hoặc điểm TB/tối đa kèm Pending grading hoặc Not
+              graded. D3 phân bố đáp án là dòng mở rộng (expandable) của Table,
+              thanh ngang bằng div theo token, không dùng popover vì @ops/ui
+              không có wrapper. D4 TopicsTable từ topics[] của trang đầu, không
+              request riêng. D5 DrillDrawer cấu hình theo bảng (result,
+              answer_id, blank_only), SelectedAnswerCell theo loại câu. D6 xuất
+              TRAINING_QUESTIONS và TRAINING_QUESTION_STUDENTS. Đánh đổi: dòng
+              mở rộng thay popover của FE D11; một câu một chủ đề theo Backend,
+              lệch BR20.5. Rủi ro: WP7.4/7.5 chưa có DTO nên dùng kiểu tạm, hình
+              dạng đáp án đã chọn theo loại câu chưa rõ, topics[] có thể tính
+              theo trang. Spec Patch: không có, giữ nguyên delta spec
+              training-question-report."
+            requirementsEvidence:
+              ref: openspec/changes/dashboard-sis-training-question
+            sourceEvidence:
+              ref: openspec/changes/dashboard-sis-training-question
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: e557d591ac1fea3004e12f115f86a7e2556f13ba8360dd44b0e90071608b2990
+            outcomeId: 54af4f04-71df-4314-a6ce-dbbe972a1ace
+        reconciliations: []
+        ref: comet-design
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-training-question
+        status: succeeded
+        stepId: full.design.handoff
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-a88b50096f705af4116c21f32da9e4d4ebc1e6208baff9fd8c9cacd1e52a871a
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-training-question:7
+        input:
+          input:
+            change: dashboard-sis-training-question
+            changeDir: openspec/changes/dashboard-sis-training-question
+            workspaceBaseline:
+              ref: 5ed8b7ff-3ea3-44de-ab4c-8a1bc9680003
+          outputs: {}
+        inputHash: cced0a38cff86e8cb6e69005140ec949c7417e3bbfb4bf0a27a298b7e6f62623
+        outcome:
+          actionId: dashboard-sis-training-question:7
+          attempt: 1
+          claimToken: portable-a88b50096f705af4116c21f32da9e4d4ebc1e6208baff9fd8c9cacd1e52a871a
+          inputHash: cced0a38cff86e8cb6e69005140ec949c7417e3bbfb4bf0a27a298b7e6f62623
+          outcomeId: a3896409-585f-469f-950e-3bd3a6700db2
+          output:
+            designDoc: openspec/changes/dashboard-sis-training-question/design.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: bc2c1735d982dcc16e637f79e1ed6033f53330c0871ffcd1dbfbb0fa20c9374d
+            outcomeId: a3896409-585f-469f-950e-3bd3a6700db2
+        reconciliations: []
+        ref: comet-design
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-training-question
+        status: succeeded
+        stepId: full.design.document
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-c39eddff3198ef0997f6a287126c19d4a9d60c10462bf7658e6cd42fd28c44d9
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-training-question:9
+        input:
+          input:
+            change: dashboard-sis-training-question
+            changeDir: openspec/changes/dashboard-sis-training-question
+            workspaceBaseline:
+              ref: 5ed8b7ff-3ea3-44de-ab4c-8a1bc9680003
+          outputs: {}
+        inputHash: 436759a778ad7c8216d4684c561a6c663e460ffeb24e654645e7fcc1ba0e161c
+        outcome:
+          actionId: dashboard-sis-training-question:9
+          attempt: 1
+          claimToken: portable-c39eddff3198ef0997f6a287126c19d4a9d60c10462bf7658e6cd42fd28c44d9
+          inputHash: 436759a778ad7c8216d4684c561a6c663e460ffeb24e654645e7fcc1ba0e161c
+          outcomeId: 2cad02e3-5fbb-4d50-b370-dbbc7f81f03d
+          output:
+            boundBranch: feature/report-dashboard
+            buildMode: subagent-driven-development
+            directOverride: false
+            isolation: current
+            reviewMode: standard
+            subagentDispatch: confirmed
+            tddMode: direct
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 4db83b044bd06c8712289ccc83e84a0a78e43122b0a7effa51b9cb0937a1957b
+            outcomeId: 2cad02e3-5fbb-4d50-b370-dbbc7f81f03d
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-training-question
+        status: succeeded
+        stepId: full.build.configure
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-d2a52d67d210add32b3320ce006392c9c2169293851b9e59b017a6ffb23f695d
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-training-question:11
+        input:
+          input:
+            change: dashboard-sis-training-question
+            changeDir: openspec/changes/dashboard-sis-training-question
+            workspaceBaseline:
+              ref: 5ed8b7ff-3ea3-44de-ab4c-8a1bc9680003
+          outputs: {}
+        inputHash: aaebad08137b3bf74d55902a39c15a8811c47ee76b0d79f911f692e9a9ef07d9
+        outcome:
+          actionId: dashboard-sis-training-question:11
+          attempt: 1
+          claimToken: portable-d2a52d67d210add32b3320ce006392c9c2169293851b9e59b017a6ffb23f695d
+          inputHash: aaebad08137b3bf74d55902a39c15a8811c47ee76b0d79f911f692e9a9ef07d9
+          outcomeId: e9eabc5e-f8ff-4c4d-b87b-bc2190aa097a
+          output:
+            designEvidence:
+              contentHash: cced0a38cff86e8cb6e69005140ec949c7417e3bbfb4bf0a27a298b7e6f62623
+              ref: openspec/changes/dashboard-sis-training-question/design.md
+            plan: docs/superpowers/plans/2026-12-03-dashboard-sis-training-question.md
+            planEvidence:
+              contentHash: aaebad08137b3bf74d55902a39c15a8811c47ee76b0d79f911f692e9a9ef07d9
+              ref: docs/superpowers/plans/2026-12-03-dashboard-sis-training-question.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 8639cbc1e676199140e6d451537f0eb0bb94fcfb8a14257969791191230eaf1b
+            outcomeId: e9eabc5e-f8ff-4c4d-b87b-bc2190aa097a
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-training-question
+        status: succeeded
+        stepId: full.build.plan
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          sessionId: classic-builder/dashboard-sis-training-question:13/1
+          token: portable-9594bf952ad1610199489a7347abd6442e5227c3799cca62f2b8b281ae69c384
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-training-question:13
+        input:
+          input:
+            change: dashboard-sis-training-question
+            changeDir: openspec/changes/dashboard-sis-training-question
+            workspaceBaseline:
+              ref: 5ed8b7ff-3ea3-44de-ab4c-8a1bc9680003
+          outputs: {}
+        inputHash: c18fc70fa2b88d441c65fd8e69f0df7d633610491bebda7617e8e28bed271cec
+        outcome:
+          actionId: dashboard-sis-training-question:13
+          attempt: 1
+          claimToken: portable-9594bf952ad1610199489a7347abd6442e5227c3799cca62f2b8b281ae69c384
+          inputHash: c18fc70fa2b88d441c65fd8e69f0df7d633610491bebda7617e8e28bed271cec
+          outcomeId: 78932693-5af4-47cd-ac84-b5d62605765e
+          output:
+            checks:
+              - name: node --test dashboardReportTrainingAnalyticsNormalize.test.ts
+                note: 35/35 pass (ops-fe feat/uplnd-sprint-5/training-question @ 736c115ed)
+                result: passed
+              - name: pnpm lint:design-system (ops-fe)
+                note: 0 errors; 535 pre-existing warnings, none in changed files
+                result: passed
+              - name: pnpm build:ops-fe
+                note: built in 36s, exit 0
+                result: passed
+              - name: scoped tsc on changed files
+                note: 0 errors in changed files
+                result: passed
+              - name: browser check against real local lms-be (rpt_all, rpt_branch)
+                note: AC20.1-AC20.6 flows verified; screenshots in
+                  .superpowers/sdd/2026-12-03-dashboard-sis-training-question/
+                result: passed
+              - name: pnpm typecheck:ops-fe (full)
+                note: takes 30+ min and exits non-zero from ~1100 pre-existing errors; replaced
+                  by scoped tsc on changed files
+                result: not-run
+            event: build-complete
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: fb157e15424d9721ff3e863b3e8b4d9421851ee7de2d888246a0c028550fb8c1
+            outcomeId: 78932693-5af4-47cd-ac84-b5d62605765e
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-training-question
+        status: succeeded
+        stepId: full.build.execute
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-0f35fb8f575749e7713ba0d0271a6c876995daabd54f653d080236c7fb807be0
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-training-question:14
+        input:
+          input:
+            change: dashboard-sis-training-question
+            changeDir: openspec/changes/dashboard-sis-training-question
+            workspaceBaseline:
+              ref: 5ed8b7ff-3ea3-44de-ab4c-8a1bc9680003
+          outputs: {}
+        inputHash: e0b46f21de18680283a3194ff6f54e55700d8aadd6c8ff702691d03fc929b72b
+        outcome:
+          actionId: dashboard-sis-training-question:14
+          attempt: 1
+          claimToken: portable-0f35fb8f575749e7713ba0d0271a6c876995daabd54f653d080236c7fb807be0
+          inputHash: e0b46f21de18680283a3194ff6f54e55700d8aadd6c8ff702691d03fc929b72b
+          outcomeId: dd805b77-3dbd-4643-a7d6-be06fc7396b2
+          output:
+            event: verify-fail
+            reason: "Người dùng yêu cầu chỉnh UI trước khi verify: nút Export của drawer
+              thành menu 3 chấm cùng dòng bộ lọc, icon mở phân bố thành icon
+              biểu đồ, bố cục dòng phân bố đáp án"
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 8e44cd7fc91e0dbc8964ac15b6c1a00aef69fb2174ebb92c2afca5c5986942e4
+            outcomeId: dd805b77-3dbd-4643-a7d6-be06fc7396b2
+        reconciliations: []
+        ref: comet-verify
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-training-question
+        status: succeeded
+        stepId: full.verify.run
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-331bf357fdfed82f3d602b62a79848b9491b8a3517c305fe3eb4ecf6bba932bd
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-training-question:15
+        input:
+          input:
+            change: dashboard-sis-training-question
+            changeDir: openspec/changes/dashboard-sis-training-question
+            workspaceBaseline:
+              ref: 5ed8b7ff-3ea3-44de-ab4c-8a1bc9680003
+          outputs: {}
+        inputHash: 59af005a7f8b58c353856b119fda32f3f8ec59584103c815132ce94442bf57a7
+        outcome:
+          actionId: dashboard-sis-training-question:15
+          attempt: 1
+          claimToken: portable-331bf357fdfed82f3d602b62a79848b9491b8a3517c305fe3eb4ecf6bba932bd
+          inputHash: 59af005a7f8b58c353856b119fda32f3f8ec59584103c815132ce94442bf57a7
+          outcomeId: ba17edd7-51ef-4e89-9c67-f58ec0134575
+          output:
+            designEvidence:
+              contentHash: cced0a38cff86e8cb6e69005140ec949c7417e3bbfb4bf0a27a298b7e6f62623
+              ref: openspec/changes/dashboard-sis-training-question/design.md
+            plan: docs/superpowers/plans/2026-12-03-dashboard-sis-training-question.md
+            planEvidence:
+              contentHash: 59af005a7f8b58c353856b119fda32f3f8ec59584103c815132ce94442bf57a7
+              ref: docs/superpowers/plans/2026-12-03-dashboard-sis-training-question.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: fcee9abcef75d8033d904d634f7833f4b1a9d5025abf0c4494245868fb48c0ed
+            outcomeId: ba17edd7-51ef-4e89-9c67-f58ec0134575
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-training-question
+        status: succeeded
+        stepId: full.build.plan
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          sessionId: sdd-ui-polish
+          token: portable-b441989f6f08c31b1282c6276024d40394fa6c5d3d1632072fddf950f45be0ad
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-training-question:17
+        input:
+          input:
+            change: dashboard-sis-training-question
+            changeDir: openspec/changes/dashboard-sis-training-question
+            workspaceBaseline:
+              ref: 5ed8b7ff-3ea3-44de-ab4c-8a1bc9680003
+          outputs: {}
+        inputHash: 4665068e3bdf2b9300ff8421e18043b05f43a828bd6611e5c47df88b22b9b4db
+        outcome:
+          actionId: dashboard-sis-training-question:17
+          attempt: 1
+          claimToken: portable-b441989f6f08c31b1282c6276024d40394fa6c5d3d1632072fddf950f45be0ad
+          inputHash: 4665068e3bdf2b9300ff8421e18043b05f43a828bd6611e5c47df88b22b9b4db
+          outcomeId: a8840c1c-a7fe-4880-addc-7db0e5d3932e
+          output:
+            checks:
+              - name: lint-changed ops-fe (origin/staging)
+                note: "node scripts/lint-changed.mjs origin/staging: 19 file, không lỗi (chạy
+                  lại ở controller)"
+                result: passed
+              - name: node --test normalize + answerShare
+                note: 37/37 đạt, 0 lỗi
+                result: passed
+              - name: kiểm trên trình duyệt (giao diện sau review)
+                note: người dùng đã xem bản chạy local và chấp nhận popup phân bố, menu 3 chấm,
+                  cột Action gim phải, nút Export cùng dòng bộ lọc
+                result: passed
+              - name: typecheck:ops-fe đầy đủ
+                note: mất hơn 30 phút và ~1100 lỗi có sẵn trên staging; chỉ lint và build được
+                  chạy
+                result: not-run
+            event: build-complete
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 54647c22945ed7e174bb898ea4517f85a9f7d555408154df7fb359dd2af7476d
+            outcomeId: a8840c1c-a7fe-4880-addc-7db0e5d3932e
+        reconciliations: []
+        ref: comet-build
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-training-question
+        status: succeeded
+        stepId: full.build.execute
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-guard
+          token: portable-e170fd6533c5eb383d87a0bcd8cec83cf3418270b2346406169812a8c3c3674e
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-training-question:18
+        input:
+          input:
+            change: dashboard-sis-training-question
+            changeDir: openspec/changes/dashboard-sis-training-question
+            workspaceBaseline:
+              ref: 5ed8b7ff-3ea3-44de-ab4c-8a1bc9680003
+          outputs: {}
+        inputHash: 02fc02bdf9dd8fd62cd43832d67ae49eb51999294f8047c5b0c109db34c77526
+        outcome:
+          actionId: dashboard-sis-training-question:18
+          attempt: 1
+          claimToken: portable-e170fd6533c5eb383d87a0bcd8cec83cf3418270b2346406169812a8c3c3674e
+          inputHash: 02fc02bdf9dd8fd62cd43832d67ae49eb51999294f8047c5b0c109db34c77526
+          outcomeId: 738b8bfe-864f-4587-bde0-b6ba210ed529
+          output:
+            checks:
+              - name: review tích hợp toàn nhánh (reviewer độc lập)
+                note: không Critical/Important; 6 phát hiện nhỏ ghi trong báo cáo verify, chưa
+                  sửa
+                result: passed
+              - name: lint-changed ops-fe
+                note: 19 file, không lỗi
+                result: passed
+              - name: node --test normalize + answerShare
+                note: 37/37
+                result: passed
+              - name: kiểm trình duyệt với BE thật và giao diện sau review
+                note: AC20.1-20.6 kiểm ở task 4.2; giao diện D9 người dùng đã xem và chấp nhận
+                result: passed
+              - name: typecheck:ops-fe đầy đủ
+                note: hơn 30 phút, khoảng 1100 lỗi có sẵn trên staging; chỉ typecheck giới hạn
+                  theo thư mục ở từng task
+                result: not-run
+            event: verification-ready
+            verificationReport: docs/superpowers/reports/2026-12-03-dashboard-sis-training-question-verify.md
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 51d3ab650f0dbec5e27b08cb0aa30a248ba10e267868004c0285568ff4d4ffae
+            outcomeId: 738b8bfe-864f-4587-bde0-b6ba210ed529
+        reconciliations: []
+        ref: comet-verify
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-training-question
+        status: succeeded
+        stepId: full.verify.run
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-state
+          token: portable-da836b447506302b5533e897f53bddf5497154ac394606b11833ff72d2bc1ff4
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-training-question:20
+        input:
+          input:
+            change: dashboard-sis-training-question
+            changeDir: openspec/changes/dashboard-sis-training-question
+            workspaceBaseline:
+              ref: 5ed8b7ff-3ea3-44de-ab4c-8a1bc9680003
+          outputs: {}
+        inputHash: edca819401a623fdc4af93cd39c4cb58e0a2d717135d56ab47196c4e3ab67ee8
+        outcome:
+          actionId: dashboard-sis-training-question:20
+          attempt: 1
+          claimToken: portable-da836b447506302b5533e897f53bddf5497154ac394606b11833ff72d2bc1ff4
+          inputHash: edca819401a623fdc4af93cd39c4cb58e0a2d717135d56ab47196c4e3ab67ee8
+          outcomeId: 283eb167-a367-4b66-bf21-286e1ca691b1
+          output:
+            summary: "Archive change dashboard-sis-training-question (LMS-F003 U14): gộp
+              delta spec training-question-report vào openspec/specs, chuyển
+              change sang archive, commit local trên feature/report-dashboard;
+              ops-fe (18 commit trên feat/uplnd-sprint-5/training-question) chưa
+              push"
+            targetBranch: feature/report-dashboard
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: 832bdb0c1fa7fbda6b127be1ad4bd1be0d1360f2de13a4e086a775a2b29c800c
+            outcomeId: 283eb167-a367-4b66-bf21-286e1ca691b1
+        reconciliations: []
+        ref: comet-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-training-question
+        status: succeeded
+        stepId: full.archive.prepare
+        type: invoke_skill
+      - attempt: 1
+        claim:
+          executorId: comet-classic-archive-preflight
+          token: portable-b30dfe9012196778d30b9dd7ffc50b5bea991b9329660aba0366a5d4ccb2e91f
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-training-question:22
+        input:
+          input:
+            change: dashboard-sis-training-question
+            changeDir: openspec/changes/dashboard-sis-training-question
+            workspaceBaseline:
+              ref: 5ed8b7ff-3ea3-44de-ab4c-8a1bc9680003
+          outputs: {}
+        inputHash: c43a4f6547e40f78e4873ac498ddaa235732beead9caa87cc27f999c903876c3
+        outcome:
+          actionId: dashboard-sis-training-question:22
+          attempt: 1
+          claimToken: portable-b30dfe9012196778d30b9dd7ffc50b5bea991b9329660aba0366a5d4ccb2e91f
+          inputHash: c43a4f6547e40f78e4873ac498ddaa235732beead9caa87cc27f999c903876c3
+          outcomeId: 0aafeaa5-e3ac-42ee-af5f-63fc84277d04
+          output:
+            baseCommit: a19ad091935934f8304b00756b462111b4c9936a
+            deliveryAction: local
+            deliveryPaths: []
+            targetBranch: feature/report-dashboard
+            verifiedBranch: feature/report-dashboard
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: aab7039258cf3b96ac944ffb21ceee9f8b8dd3e7fbcb9d059829ad6cd4f3957b
+            outcomeId: 0aafeaa5-e3ac-42ee-af5f-63fc84277d04
+        reconciliations: []
+        ref: classic-archive-preflight
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-training-question
+        status: succeeded
+        stepId: full.archive.preflight
+        type: call_tool
+      - attempt: 1
+        claim:
+          executorId: comet-classic-archive
+          token: portable-9dae0153da956428e9108237aeb40c4ab561412ccacd30619c4edf95f1bb45cf
+        executionOrigin:
+          workflow:
+            hash: 7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe
+            id: comet-classic-full
+            version: "2"
+        id: dashboard-sis-training-question:23
+        input:
+          input:
+            change: dashboard-sis-training-question
+            changeDir: openspec/changes/dashboard-sis-training-question
+            workspaceBaseline:
+              ref: 5ed8b7ff-3ea3-44de-ab4c-8a1bc9680003
+          outputs: {}
+        inputHash: f23d7728726f5efb0594ff0e7e9c5de70f33a11b28dfdcb29232efffcea37f21
+        outcome:
+          actionId: dashboard-sis-training-question:23
+          artifacts: []
+          attempt: 1
+          claimToken: portable-9dae0153da956428e9108237aeb40c4ab561412ccacd30619c4edf95f1bb45cf
+          inputHash: f23d7728726f5efb0594ff0e7e9c5de70f33a11b28dfdcb29232efffcea37f21
+          outcomeId: b254a44b-0e8e-4b8c-b2ba-2bbe007a6baf
+          output:
+            archiveDirectory: openspec/changes/archive/2026-12-03-dashboard-sis-training-question
+          status: succeeded
+        protocolVersion: 1
+        receipts:
+          - hash: d8df4488caca71ccfd20dcdf02fb6ecd23578011c5eff8d4db6de9972f1bcd00
+            outcomeId: b254a44b-0e8e-4b8c-b2ba-2bbe007a6baf
+        reconciliations: []
+        ref: classic-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-training-question
+        status: succeeded
+        stepId: full.archive.execute
+        type: call_tool
+      - attempt: 1
+        id: dashboard-sis-training-question:24
+        input:
+          input:
+            change: dashboard-sis-training-question
+            changeDir: openspec/changes/dashboard-sis-training-question
+            workspaceBaseline:
+              ref: 5ed8b7ff-3ea3-44de-ab4c-8a1bc9680003
+          outputs: {}
+        inputHash: 1b7c56637d5420a147495ee0df2b716f4004c49319f56c22bbbb2862b6637c47
+        protocolVersion: 1
+        receipts: []
+        reconciliations: []
+        ref: comet-archive
+        requiredCapabilities: []
+        retry: manual
+        runId: dashboard-sis-training-question
+        status: pending
+        stepId: full.archive.deliver
+        type: invoke_skill
+    actionContexts:
+      dashboard-sis-training-question:1:
+        results: {}
+        sequence: 1
+      dashboard-sis-training-question:11:
+        results: {}
+        sequence: 11
+      dashboard-sis-training-question:13:
+        results: {}
+        sequence: 13
+      dashboard-sis-training-question:14:
+        results: {}
+        sequence: 14
+      dashboard-sis-training-question:15:
+        results: {}
+        sequence: 15
+      dashboard-sis-training-question:17:
+        results: {}
+        sequence: 17
+      dashboard-sis-training-question:18:
+        results: {}
+        sequence: 18
+      dashboard-sis-training-question:20:
+        results: {}
+        sequence: 20
+      dashboard-sis-training-question:22:
+        results: {}
+        sequence: 22
+      dashboard-sis-training-question:23:
+        results: {}
+        sequence: 23
+      dashboard-sis-training-question:24:
+        results: {}
+        sequence: 24
+      dashboard-sis-training-question:4:
+        results: {}
+        sequence: 4
+      dashboard-sis-training-question:5:
+        results: {}
+        sequence: 5
+      dashboard-sis-training-question:7:
+        results: {}
+        sequence: 7
+      dashboard-sis-training-question:9:
+        results: {}
+        sequence: 9
+    waits:
+      - id: dashboard-sis-training-question:3
+        stepId: full.open.confirm
+        sequence: 3
+        status: resolved
+        proposal:
+          input:
+            change: dashboard-sis-training-question
+            changeDir: openspec/changes/dashboard-sis-training-question
+            workspaceBaseline:
+              ref: 5ed8b7ff-3ea3-44de-ab4c-8a1bc9680003
+          outputs:
+            full.open:
+              event: open-complete
+            full.open.evidence:
+              contentHash: 311610d9f7d95cae30497ff0ec9ec07572d9791867b49bf3820892f31a40b1db
+              ref: openspec/changes/dashboard-sis-training-question
+        proposalHash: 1d067fc6f2123115329294ae1512c9b91c2e1fa784b1e5100572f39580bee567
+        choices:
+          - approved
+          - rejected
+        results: {}
+        decision:
+          id: classic-open-311610d9f7d95cae30497ff0ec9ec07572d9791867b49bf3820892f31a40b1db
+          choice: approved
+          proposalHash: 1d067fc6f2123115329294ae1512c9b91c2e1fa784b1e5100572f39580bee567
+      - id: dashboard-sis-training-question:6
+        stepId: full.design.confirm
+        sequence: 6
+        status: resolved
+        proposal:
+          input:
+            change: dashboard-sis-training-question
+            changeDir: openspec/changes/dashboard-sis-training-question
+            workspaceBaseline:
+              ref: 5ed8b7ff-3ea3-44de-ab4c-8a1bc9680003
+          outputs:
+            full.design.handoff:
+              handoffContext: openspec/changes/dashboard-sis-training-question/proposal.md
+              handoffHash: 9cec46905a5ca137c4f4350ff6390cf83c0e8477f33c3af8ae37a91498788a35
+              proposal: "Thiết kế FE ops-fe cho báo cáo theo câu hỏi của một bài (US20, U14),
+                gọi API thật WP7.4/WP7.5. D1 route
+                /operation-dashboard/training/courses/:courseId/tests/:quizId/q\
+                uestions, bật lối View by question ở chi tiết bài và từng dòng
+                CourseTestsTable. D2 QuestionsTable dựng trên Table, sắp Correct
+                rate ở server, nội dung câu chỉ hiện chữ thuần (gỡ thẻ HTML),
+                câu tự luận N/A hoặc điểm TB/tối đa kèm Pending grading hoặc Not
+                graded. D3 phân bố đáp án là dòng mở rộng (expandable) của
+                Table, thanh ngang bằng div theo token, không dùng popover vì
+                @ops/ui không có wrapper. D4 TopicsTable từ topics[] của trang
+                đầu, không request riêng. D5 DrillDrawer cấu hình theo bảng
+                (result, answer_id, blank_only), SelectedAnswerCell theo loại
+                câu. D6 xuất TRAINING_QUESTIONS và TRAINING_QUESTION_STUDENTS.
+                Đánh đổi: dòng mở rộng thay popover của FE D11; một câu một chủ
+                đề theo Backend, lệch BR20.5. Rủi ro: WP7.4/7.5 chưa có DTO nên
+                dùng kiểu tạm, hình dạng đáp án đã chọn theo loại câu chưa rõ,
+                topics[] có thể tính theo trang. Spec Patch: không có, giữ
+                nguyên delta spec training-question-report."
+              requirementsEvidence:
+                ref: openspec/changes/dashboard-sis-training-question
+              sourceEvidence:
+                ref: openspec/changes/dashboard-sis-training-question
+        proposalHash: 185859cf511ec5130867b5f225568e79095185bab38ea18415f43a732b6e5758
+        choices:
+          - approved
+          - rejected
+        results: {}
+        decision:
+          id: classic-design-185859cf511ec5130867b5f225568e79095185bab38ea18415f43a732b6e5758-approved
+          choice: approved
+          proposalHash: 185859cf511ec5130867b5f225568e79095185bab38ea18415f43a732b6e5758
+      - id: dashboard-sis-training-question:10
+        stepId: full.build.confirm
+        sequence: 10
+        status: resolved
+        proposal:
+          input:
+            change: dashboard-sis-training-question
+            changeDir: openspec/changes/dashboard-sis-training-question
+            workspaceBaseline:
+              ref: 5ed8b7ff-3ea3-44de-ab4c-8a1bc9680003
+          outputs:
+            full.build.configure:
+              boundBranch: feature/report-dashboard
+              buildMode: subagent-driven-development
+              directOverride: false
+              isolation: current
+              reviewMode: standard
+              subagentDispatch: confirmed
+              tddMode: direct
+        proposalHash: 9b663989dc62c2a931eb335b29a2885efaac3ff8c76de3f8ad1c742d6819ea59
+        choices:
+          - approved
+          - rejected
+        results: {}
+        decision:
+          id: 4850cbb0-cf89-433e-b312-6ff0b008c869
+          choice: approved
+          proposalHash: 9b663989dc62c2a931eb335b29a2885efaac3ff8c76de3f8ad1c742d6819ea59
+      - id: dashboard-sis-training-question:21
+        stepId: full.archive.confirm
+        sequence: 21
+        status: resolved
+        proposal:
+          input:
+            change: dashboard-sis-training-question
+            changeDir: openspec/changes/dashboard-sis-training-question
+            workspaceBaseline:
+              ref: 5ed8b7ff-3ea3-44de-ab4c-8a1bc9680003
+          outputs:
+            full.archive.prepare:
+              summary: "Archive change dashboard-sis-training-question (LMS-F003 U14): gộp
+                delta spec training-question-report vào openspec/specs, chuyển
+                change sang archive, commit local trên feature/report-dashboard;
+                ops-fe (18 commit trên feat/uplnd-sprint-5/training-question)
+                chưa push"
+              targetBranch: feature/report-dashboard
+        proposalHash: 4aacd7bdac8a8fb8108f48abc4ab744034de0282e7856d681ac0016225f459d9
+        choices:
+          - local
+          - push
+          - pr
+          - reverify
+          - later
+        results: {}
+        decision:
+          id: classic-archive-4aacd7bdac8a8fb8108f48abc4ab744034de0282e7856d681ac0016225f459d9-local
+          choice: local
+          proposalHash: 4aacd7bdac8a8fb8108f48abc4ab744034de0282e7856d681ac0016225f459d9
+    evidenceWaits:
+      - id: dashboard-sis-training-question:2
+        stepId: full.open.evidence
+        sequence: 2
+        kind: classic-open-artifacts
+        status: resolved
+        results: {}
+        receipt:
+          ref: openspec/changes/dashboard-sis-training-question
+          contentHash: 311610d9f7d95cae30497ff0ec9ec07572d9791867b49bf3820892f31a40b1db
+          submissionId: 58bbfea0-be4d-4424-aa7d-a82419d602f7
+      - id: dashboard-sis-training-question:8
+        stepId: full.design.evidence
+        sequence: 8
+        kind: classic-design-document
+        status: resolved
+        results: {}
+        receipt:
+          ref: openspec/changes/dashboard-sis-training-question/design.md
+          contentHash: cced0a38cff86e8cb6e69005140ec949c7417e3bbfb4bf0a27a298b7e6f62623
+          submissionId: 7e5746e5-996c-47f5-9147-ae9007cac4f0
+      - id: dashboard-sis-training-question:12
+        stepId: full.build.plan.evidence
+        sequence: 12
+        kind: classic-build-plan
+        status: resolved
+        results: {}
+        receipt:
+          ref: docs/superpowers/plans/2026-12-03-dashboard-sis-training-question.md
+          contentHash: aaebad08137b3bf74d55902a39c15a8811c47ee76b0d79f911f692e9a9ef07d9
+          submissionId: 21a04a0d-1a05-4886-b224-825abadf8769
+      - id: dashboard-sis-training-question:16
+        stepId: full.build.plan.evidence
+        sequence: 16
+        kind: classic-build-plan
+        status: resolved
+        results: {}
+        receipt:
+          ref: docs/superpowers/plans/2026-12-03-dashboard-sis-training-question.md
+          contentHash: 59af005a7f8b58c353856b119fda32f3f8ec59584103c815132ce94442bf57a7
+          submissionId: f9593525-25ac-435b-9fd6-7c582f644987
+      - id: dashboard-sis-training-question:19
+        stepId: full.verify.report.evidence
+        sequence: 19
+        kind: classic-verification-report
+        status: resolved
+        results: {}
+        receipt:
+          ref: docs/superpowers/reports/2026-12-03-dashboard-sis-training-question-verify.md
+          contentHash: 02fc02bdf9dd8fd62cd43832d67ae49eb51999294f8047c5b0c109db34c77526
+          submissionId: 2ac17859-cd27-4da8-b5fa-a3428165db37
+    ready: []
+    joins: {}
+    outputs: {}
+    children: []
+    lineage: []
+  sourceRevision: 38
+  sourceHash: e2511975059199ca12f52d9a3de2823adc5b968982512f6d0d0b976c7c81c399
+  pool:
+    version: 3
+    values:
+      - event: open-complete
+      - choice: approved
+        proposal:
+          input:
+            change: dashboard-sis-training-question
+            changeDir: openspec/changes/dashboard-sis-training-question
+            workspaceBaseline:
+              ref: 5ed8b7ff-3ea3-44de-ab4c-8a1bc9680003
+          outputs:
+            full.open:
+              event: open-complete
+            full.open.evidence:
+              contentHash: 311610d9f7d95cae30497ff0ec9ec07572d9791867b49bf3820892f31a40b1db
+              ref: openspec/changes/dashboard-sis-training-question
+      - contentHash: 311610d9f7d95cae30497ff0ec9ec07572d9791867b49bf3820892f31a40b1db
+        ref: openspec/changes/dashboard-sis-training-question
+      - contentHash: 3b7c685f0bf2754917e59c3276e9fccbb4a205190c589ee3a84f5611c052a69b
+      - choice: approved
+        proposal:
+          input:
+            change: dashboard-sis-training-question
+            changeDir: openspec/changes/dashboard-sis-training-question
+            workspaceBaseline:
+              ref: 5ed8b7ff-3ea3-44de-ab4c-8a1bc9680003
+          outputs:
+            full.design.handoff:
+              handoffContext: openspec/changes/dashboard-sis-training-question/proposal.md
+              handoffHash: 9cec46905a5ca137c4f4350ff6390cf83c0e8477f33c3af8ae37a91498788a35
+              proposal: "Thiết kế FE ops-fe cho báo cáo theo câu hỏi của một bài (US20, U14),
+                gọi API thật WP7.4/WP7.5. D1 route
+                /operation-dashboard/training/courses/:courseId/tests/:quizId/q\
+                uestions, bật lối View by question ở chi tiết bài và từng dòng
+                CourseTestsTable. D2 QuestionsTable dựng trên Table, sắp Correct
+                rate ở server, nội dung câu chỉ hiện chữ thuần (gỡ thẻ HTML),
+                câu tự luận N/A hoặc điểm TB/tối đa kèm Pending grading hoặc Not
+                graded. D3 phân bố đáp án là dòng mở rộng (expandable) của
+                Table, thanh ngang bằng div theo token, không dùng popover vì
+                @ops/ui không có wrapper. D4 TopicsTable từ topics[] của trang
+                đầu, không request riêng. D5 DrillDrawer cấu hình theo bảng
+                (result, answer_id, blank_only), SelectedAnswerCell theo loại
+                câu. D6 xuất TRAINING_QUESTIONS và TRAINING_QUESTION_STUDENTS.
+                Đánh đổi: dòng mở rộng thay popover của FE D11; một câu một chủ
+                đề theo Backend, lệch BR20.5. Rủi ro: WP7.4/7.5 chưa có DTO nên
+                dùng kiểu tạm, hình dạng đáp án đã chọn theo loại câu chưa rõ,
+                topics[] có thể tính theo trang. Spec Patch: không có, giữ
+                nguyên delta spec training-question-report."
+              requirementsEvidence:
+                ref: openspec/changes/dashboard-sis-training-question
+              sourceEvidence:
+                ref: openspec/changes/dashboard-sis-training-question
+      - handoffContext: openspec/changes/dashboard-sis-training-question/proposal.md
+        handoffHash: 9cec46905a5ca137c4f4350ff6390cf83c0e8477f33c3af8ae37a91498788a35
+        proposal: "Thiết kế FE ops-fe cho báo cáo theo câu hỏi của một bài (US20, U14),
+          gọi API thật WP7.4/WP7.5. D1 route
+          /operation-dashboard/training/courses/:courseId/tests/:quizId/questio\
+          ns, bật lối View by question ở chi tiết bài và từng dòng
+          CourseTestsTable. D2 QuestionsTable dựng trên Table, sắp Correct rate
+          ở server, nội dung câu chỉ hiện chữ thuần (gỡ thẻ HTML), câu tự luận
+          N/A hoặc điểm TB/tối đa kèm Pending grading hoặc Not graded. D3 phân
+          bố đáp án là dòng mở rộng (expandable) của Table, thanh ngang bằng div
+          theo token, không dùng popover vì @ops/ui không có wrapper. D4
+          TopicsTable từ topics[] của trang đầu, không request riêng. D5
+          DrillDrawer cấu hình theo bảng (result, answer_id, blank_only),
+          SelectedAnswerCell theo loại câu. D6 xuất TRAINING_QUESTIONS và
+          TRAINING_QUESTION_STUDENTS. Đánh đổi: dòng mở rộng thay popover của FE
+          D11; một câu một chủ đề theo Backend, lệch BR20.5. Rủi ro: WP7.4/7.5
+          chưa có DTO nên dùng kiểu tạm, hình dạng đáp án đã chọn theo loại câu
+          chưa rõ, topics[] có thể tính theo trang. Spec Patch: không có, giữ
+          nguyên delta spec training-question-report."
+        requirementsEvidence:
+          ref: openspec/changes/dashboard-sis-training-question
+        sourceEvidence:
+          ref: openspec/changes/dashboard-sis-training-question
+      - designDoc: openspec/changes/dashboard-sis-training-question/design.md
+      - contentHash: cced0a38cff86e8cb6e69005140ec949c7417e3bbfb4bf0a27a298b7e6f62623
+        ref: openspec/changes/dashboard-sis-training-question/design.md
+      - boundBranch: feature/report-dashboard
+        buildMode: subagent-driven-development
+        directOverride: false
+        isolation: current
+        reviewMode: standard
+        subagentDispatch: confirmed
+        tddMode: direct
+      - choice: approved
+        proposal:
+          input:
+            change: dashboard-sis-training-question
+            changeDir: openspec/changes/dashboard-sis-training-question
+            workspaceBaseline:
+              ref: 5ed8b7ff-3ea3-44de-ab4c-8a1bc9680003
+          outputs:
+            full.build.configure:
+              boundBranch: feature/report-dashboard
+              buildMode: subagent-driven-development
+              directOverride: false
+              isolation: current
+              reviewMode: standard
+              subagentDispatch: confirmed
+              tddMode: direct
+      - designEvidence:
+          contentHash: cced0a38cff86e8cb6e69005140ec949c7417e3bbfb4bf0a27a298b7e6f62623
+          ref: openspec/changes/dashboard-sis-training-question/design.md
+        plan: docs/superpowers/plans/2026-12-03-dashboard-sis-training-question.md
+        planEvidence:
+          contentHash: aaebad08137b3bf74d55902a39c15a8811c47ee76b0d79f911f692e9a9ef07d9
+          ref: docs/superpowers/plans/2026-12-03-dashboard-sis-training-question.md
+      - contentHash: aaebad08137b3bf74d55902a39c15a8811c47ee76b0d79f911f692e9a9ef07d9
+        ref: docs/superpowers/plans/2026-12-03-dashboard-sis-training-question.md
+      - checks:
+          - name: node --test dashboardReportTrainingAnalyticsNormalize.test.ts
+            note: 35/35 pass (ops-fe feat/uplnd-sprint-5/training-question @ 736c115ed)
+            result: passed
+          - name: pnpm lint:design-system (ops-fe)
+            note: 0 errors; 535 pre-existing warnings, none in changed files
+            result: passed
+          - name: pnpm build:ops-fe
+            note: built in 36s, exit 0
+            result: passed
+          - name: scoped tsc on changed files
+            note: 0 errors in changed files
+            result: passed
+          - name: browser check against real local lms-be (rpt_all, rpt_branch)
+            note: AC20.1-AC20.6 flows verified; screenshots in
+              .superpowers/sdd/2026-12-03-dashboard-sis-training-question/
+            result: passed
+          - name: pnpm typecheck:ops-fe (full)
+            note: takes 30+ min and exits non-zero from ~1100 pre-existing errors; replaced
+              by scoped tsc on changed files
+            result: not-run
+        event: build-complete
+      - event: verify-fail
+        reason: "Người dùng yêu cầu chỉnh UI trước khi verify: nút Export của drawer
+          thành menu 3 chấm cùng dòng bộ lọc, icon mở phân bố thành icon biểu
+          đồ, bố cục dòng phân bố đáp án"
+      - designEvidence:
+          contentHash: cced0a38cff86e8cb6e69005140ec949c7417e3bbfb4bf0a27a298b7e6f62623
+          ref: openspec/changes/dashboard-sis-training-question/design.md
+        plan: docs/superpowers/plans/2026-12-03-dashboard-sis-training-question.md
+        planEvidence:
+          contentHash: 59af005a7f8b58c353856b119fda32f3f8ec59584103c815132ce94442bf57a7
+          ref: docs/superpowers/plans/2026-12-03-dashboard-sis-training-question.md
+      - contentHash: 59af005a7f8b58c353856b119fda32f3f8ec59584103c815132ce94442bf57a7
+        ref: docs/superpowers/plans/2026-12-03-dashboard-sis-training-question.md
+      - checks:
+          - name: lint-changed ops-fe (origin/staging)
+            note: "node scripts/lint-changed.mjs origin/staging: 19 file, không lỗi (chạy
+              lại ở controller)"
+            result: passed
+          - name: node --test normalize + answerShare
+            note: 37/37 đạt, 0 lỗi
+            result: passed
+          - name: kiểm trên trình duyệt (giao diện sau review)
+            note: người dùng đã xem bản chạy local và chấp nhận popup phân bố, menu 3 chấm,
+              cột Action gim phải, nút Export cùng dòng bộ lọc
+            result: passed
+          - name: typecheck:ops-fe đầy đủ
+            note: mất hơn 30 phút và ~1100 lỗi có sẵn trên staging; chỉ lint và build được
+              chạy
+            result: not-run
+        event: build-complete
+      - contentHash: 02fc02bdf9dd8fd62cd43832d67ae49eb51999294f8047c5b0c109db34c77526
+        ref: docs/superpowers/reports/2026-12-03-dashboard-sis-training-question-verify.md
+      - checks:
+          - name: review tích hợp toàn nhánh (reviewer độc lập)
+            note: không Critical/Important; 6 phát hiện nhỏ ghi trong báo cáo verify, chưa
+              sửa
+            result: passed
+          - name: lint-changed ops-fe
+            note: 19 file, không lỗi
+            result: passed
+          - name: node --test normalize + answerShare
+            note: 37/37
+            result: passed
+          - name: kiểm trình duyệt với BE thật và giao diện sau review
+            note: AC20.1-20.6 kiểm ở task 4.2; giao diện D9 người dùng đã xem và chấp nhận
+            result: passed
+          - name: typecheck:ops-fe đầy đủ
+            note: hơn 30 phút, khoảng 1100 lỗi có sẵn trên staging; chỉ typecheck giới hạn
+              theo thư mục ở từng task
+            result: not-run
+        event: verification-ready
+        verificationReport: docs/superpowers/reports/2026-12-03-dashboard-sis-training-question-verify.md
+      - choice: local
+        proposal:
+          input:
+            change: dashboard-sis-training-question
+            changeDir: openspec/changes/dashboard-sis-training-question
+            workspaceBaseline:
+              ref: 5ed8b7ff-3ea3-44de-ab4c-8a1bc9680003
+          outputs:
+            full.archive.prepare:
+              summary: "Archive change dashboard-sis-training-question (LMS-F003 U14): gộp
+                delta spec training-question-report vào openspec/specs, chuyển
+                change sang archive, commit local trên feature/report-dashboard;
+                ops-fe (18 commit trên feat/uplnd-sprint-5/training-question)
+                chưa push"
+              targetBranch: feature/report-dashboard
+      - summary: "Archive change dashboard-sis-training-question (LMS-F003 U14): gộp
+          delta spec training-question-report vào openspec/specs, chuyển change
+          sang archive, commit local trên feature/report-dashboard; ops-fe (18
+          commit trên feat/uplnd-sprint-5/training-question) chưa push"
+        targetBranch: feature/report-dashboard
+      - baseCommit: a19ad091935934f8304b00756b462111b4c9936a
+        deliveryAction: local
+        deliveryPaths: []
+        targetBranch: feature/report-dashboard
+        verifiedBranch: feature/report-dashboard
+      - archiveDirectory: openspec/changes/archive/2026-12-03-dashboard-sis-training-question
+      - sequence: 9
+        value:
+          boundBranch: feature/report-dashboard
+          buildMode: subagent-driven-development
+          directOverride: false
+          isolation: current
+          reviewMode: standard
+          subagentDispatch: confirmed
+          tddMode: direct
+      - sequence: 10
+        value:
+          choice: approved
+          proposal:
+            input:
+              change: dashboard-sis-training-question
+              changeDir: openspec/changes/dashboard-sis-training-question
+              workspaceBaseline:
+                ref: 5ed8b7ff-3ea3-44de-ab4c-8a1bc9680003
+            outputs:
+              full.build.configure:
+                boundBranch: feature/report-dashboard
+                buildMode: subagent-driven-development
+                directOverride: false
+                isolation: current
+                reviewMode: standard
+                subagentDispatch: confirmed
+                tddMode: direct
+      - sequence: 6
+        value:
+          choice: approved
+          proposal:
+            input:
+              change: dashboard-sis-training-question
+              changeDir: openspec/changes/dashboard-sis-training-question
+              workspaceBaseline:
+                ref: 5ed8b7ff-3ea3-44de-ab4c-8a1bc9680003
+            outputs:
+              full.design.handoff:
+                handoffContext: openspec/changes/dashboard-sis-training-question/proposal.md
+                handoffHash: 9cec46905a5ca137c4f4350ff6390cf83c0e8477f33c3af8ae37a91498788a35
+                proposal: "Thiết kế FE ops-fe cho báo cáo theo câu hỏi của một bài (US20, U14),
+                  gọi API thật WP7.4/WP7.5. D1 route
+                  /operation-dashboard/training/courses/:courseId/tests/:quizId\
+                  /questions, bật lối View by question ở chi tiết bài và từng
+                  dòng CourseTestsTable. D2 QuestionsTable dựng trên Table, sắp
+                  Correct rate ở server, nội dung câu chỉ hiện chữ thuần (gỡ thẻ
+                  HTML), câu tự luận N/A hoặc điểm TB/tối đa kèm Pending grading
+                  hoặc Not graded. D3 phân bố đáp án là dòng mở rộng
+                  (expandable) của Table, thanh ngang bằng div theo token, không
+                  dùng popover vì @ops/ui không có wrapper. D4 TopicsTable từ
+                  topics[] của trang đầu, không request riêng. D5 DrillDrawer
+                  cấu hình theo bảng (result, answer_id, blank_only),
+                  SelectedAnswerCell theo loại câu. D6 xuất TRAINING_QUESTIONS
+                  và TRAINING_QUESTION_STUDENTS. Đánh đổi: dòng mở rộng thay
+                  popover của FE D11; một câu một chủ đề theo Backend, lệch
+                  BR20.5. Rủi ro: WP7.4/7.5 chưa có DTO nên dùng kiểu tạm, hình
+                  dạng đáp án đã chọn theo loại câu chưa rõ, topics[] có thể
+                  tính theo trang. Spec Patch: không có, giữ nguyên delta spec
+                  training-question-report."
+                requirementsEvidence:
+                  ref: openspec/changes/dashboard-sis-training-question
+                sourceEvidence:
+                  ref: openspec/changes/dashboard-sis-training-question
+      - sequence: 7
+        value:
+          designDoc: openspec/changes/dashboard-sis-training-question/design.md
+      - sequence: 8
+        value:
+          contentHash: cced0a38cff86e8cb6e69005140ec949c7417e3bbfb4bf0a27a298b7e6f62623
+          ref: openspec/changes/dashboard-sis-training-question/design.md
+      - sequence: 5
+        value:
+          handoffContext: openspec/changes/dashboard-sis-training-question/proposal.md
+          handoffHash: 9cec46905a5ca137c4f4350ff6390cf83c0e8477f33c3af8ae37a91498788a35
+          proposal: "Thiết kế FE ops-fe cho báo cáo theo câu hỏi của một bài (US20, U14),
+            gọi API thật WP7.4/WP7.5. D1 route
+            /operation-dashboard/training/courses/:courseId/tests/:quizId/quest\
+            ions, bật lối View by question ở chi tiết bài và từng dòng
+            CourseTestsTable. D2 QuestionsTable dựng trên Table, sắp Correct
+            rate ở server, nội dung câu chỉ hiện chữ thuần (gỡ thẻ HTML), câu tự
+            luận N/A hoặc điểm TB/tối đa kèm Pending grading hoặc Not graded. D3
+            phân bố đáp án là dòng mở rộng (expandable) của Table, thanh ngang
+            bằng div theo token, không dùng popover vì @ops/ui không có wrapper.
+            D4 TopicsTable từ topics[] của trang đầu, không request riêng. D5
+            DrillDrawer cấu hình theo bảng (result, answer_id, blank_only),
+            SelectedAnswerCell theo loại câu. D6 xuất TRAINING_QUESTIONS và
+            TRAINING_QUESTION_STUDENTS. Đánh đổi: dòng mở rộng thay popover của
+            FE D11; một câu một chủ đề theo Backend, lệch BR20.5. Rủi ro:
+            WP7.4/7.5 chưa có DTO nên dùng kiểu tạm, hình dạng đáp án đã chọn
+            theo loại câu chưa rõ, topics[] có thể tính theo trang. Spec Patch:
+            không có, giữ nguyên delta spec training-question-report."
+          requirementsEvidence:
+            ref: openspec/changes/dashboard-sis-training-question
+          sourceEvidence:
+            ref: openspec/changes/dashboard-sis-training-question
+      - sequence: 1
+        value:
+          event: open-complete
+      - sequence: 3
+        value:
+          choice: approved
+          proposal:
+            input:
+              change: dashboard-sis-training-question
+              changeDir: openspec/changes/dashboard-sis-training-question
+              workspaceBaseline:
+                ref: 5ed8b7ff-3ea3-44de-ab4c-8a1bc9680003
+            outputs:
+              full.open:
+                event: open-complete
+              full.open.evidence:
+                contentHash: 311610d9f7d95cae30497ff0ec9ec07572d9791867b49bf3820892f31a40b1db
+                ref: openspec/changes/dashboard-sis-training-question
+      - sequence: 2
+        value:
+          contentHash: 311610d9f7d95cae30497ff0ec9ec07572d9791867b49bf3820892f31a40b1db
+          ref: openspec/changes/dashboard-sis-training-question
+      - sequence: 4
+        value:
+          contentHash: 3b7c685f0bf2754917e59c3276e9fccbb4a205190c589ee3a84f5611c052a69b
+      - sequence: 11
+        value:
+          designEvidence:
+            contentHash: cced0a38cff86e8cb6e69005140ec949c7417e3bbfb4bf0a27a298b7e6f62623
+            ref: openspec/changes/dashboard-sis-training-question/design.md
+          plan: docs/superpowers/plans/2026-12-03-dashboard-sis-training-question.md
+          planEvidence:
+            contentHash: aaebad08137b3bf74d55902a39c15a8811c47ee76b0d79f911f692e9a9ef07d9
+            ref: docs/superpowers/plans/2026-12-03-dashboard-sis-training-question.md
+      - sequence: 12
+        value:
+          contentHash: aaebad08137b3bf74d55902a39c15a8811c47ee76b0d79f911f692e9a9ef07d9
+          ref: docs/superpowers/plans/2026-12-03-dashboard-sis-training-question.md
+      - sequence: 13
+        value:
+          checks:
+            - name: node --test dashboardReportTrainingAnalyticsNormalize.test.ts
+              note: 35/35 pass (ops-fe feat/uplnd-sprint-5/training-question @ 736c115ed)
+              result: passed
+            - name: pnpm lint:design-system (ops-fe)
+              note: 0 errors; 535 pre-existing warnings, none in changed files
+              result: passed
+            - name: pnpm build:ops-fe
+              note: built in 36s, exit 0
+              result: passed
+            - name: scoped tsc on changed files
+              note: 0 errors in changed files
+              result: passed
+            - name: browser check against real local lms-be (rpt_all, rpt_branch)
+              note: AC20.1-AC20.6 flows verified; screenshots in
+                .superpowers/sdd/2026-12-03-dashboard-sis-training-question/
+              result: passed
+            - name: pnpm typecheck:ops-fe (full)
+              note: takes 30+ min and exits non-zero from ~1100 pre-existing errors; replaced
+                by scoped tsc on changed files
+              result: not-run
+          event: build-complete
+      - sequence: 14
+        value:
+          event: verify-fail
+          reason: "Người dùng yêu cầu chỉnh UI trước khi verify: nút Export của drawer
+            thành menu 3 chấm cùng dòng bộ lọc, icon mở phân bố thành icon biểu
+            đồ, bố cục dòng phân bố đáp án"
+      - sequence: 15
+        value:
+          designEvidence:
+            contentHash: cced0a38cff86e8cb6e69005140ec949c7417e3bbfb4bf0a27a298b7e6f62623
+            ref: openspec/changes/dashboard-sis-training-question/design.md
+          plan: docs/superpowers/plans/2026-12-03-dashboard-sis-training-question.md
+          planEvidence:
+            contentHash: 59af005a7f8b58c353856b119fda32f3f8ec59584103c815132ce94442bf57a7
+            ref: docs/superpowers/plans/2026-12-03-dashboard-sis-training-question.md
+      - sequence: 16
+        value:
+          contentHash: 59af005a7f8b58c353856b119fda32f3f8ec59584103c815132ce94442bf57a7
+          ref: docs/superpowers/plans/2026-12-03-dashboard-sis-training-question.md
+      - sequence: 17
+        value:
+          checks:
+            - name: lint-changed ops-fe (origin/staging)
+              note: "node scripts/lint-changed.mjs origin/staging: 19 file, không lỗi (chạy
+                lại ở controller)"
+              result: passed
+            - name: node --test normalize + answerShare
+              note: 37/37 đạt, 0 lỗi
+              result: passed
+            - name: kiểm trên trình duyệt (giao diện sau review)
+              note: người dùng đã xem bản chạy local và chấp nhận popup phân bố, menu 3 chấm,
+                cột Action gim phải, nút Export cùng dòng bộ lọc
+              result: passed
+            - name: typecheck:ops-fe đầy đủ
+              note: mất hơn 30 phút và ~1100 lỗi có sẵn trên staging; chỉ lint và build được
+                chạy
+              result: not-run
+          event: build-complete
+      - sequence: 19
+        value:
+          contentHash: 02fc02bdf9dd8fd62cd43832d67ae49eb51999294f8047c5b0c109db34c77526
+          ref: docs/superpowers/reports/2026-12-03-dashboard-sis-training-question-verify.md
+      - sequence: 18
+        value:
+          checks:
+            - name: review tích hợp toàn nhánh (reviewer độc lập)
+              note: không Critical/Important; 6 phát hiện nhỏ ghi trong báo cáo verify, chưa
+                sửa
+              result: passed
+            - name: lint-changed ops-fe
+              note: 19 file, không lỗi
+              result: passed
+            - name: node --test normalize + answerShare
+              note: 37/37
+              result: passed
+            - name: kiểm trình duyệt với BE thật và giao diện sau review
+              note: AC20.1-20.6 kiểm ở task 4.2; giao diện D9 người dùng đã xem và chấp nhận
+              result: passed
+            - name: typecheck:ops-fe đầy đủ
+              note: hơn 30 phút, khoảng 1100 lỗi có sẵn trên staging; chỉ typecheck giới hạn
+                theo thư mục ở từng task
+              result: not-run
+          event: verification-ready
+          verificationReport: docs/superpowers/reports/2026-12-03-dashboard-sis-training-question-verify.md
+      - sequence: 21
+        value:
+          choice: local
+          proposal:
+            input:
+              change: dashboard-sis-training-question
+              changeDir: openspec/changes/dashboard-sis-training-question
+              workspaceBaseline:
+                ref: 5ed8b7ff-3ea3-44de-ab4c-8a1bc9680003
+            outputs:
+              full.archive.prepare:
+                summary: "Archive change dashboard-sis-training-question (LMS-F003 U14): gộp
+                  delta spec training-question-report vào openspec/specs, chuyển
+                  change sang archive, commit local trên
+                  feature/report-dashboard; ops-fe (18 commit trên
+                  feat/uplnd-sprint-5/training-question) chưa push"
+                targetBranch: feature/report-dashboard
+      - sequence: 20
+        value:
+          summary: "Archive change dashboard-sis-training-question (LMS-F003 U14): gộp
+            delta spec training-question-report vào openspec/specs, chuyển
+            change sang archive, commit local trên feature/report-dashboard;
+            ops-fe (18 commit trên feat/uplnd-sprint-5/training-question) chưa
+            push"
+          targetBranch: feature/report-dashboard
+      - sequence: 22
+        value:
+          baseCommit: a19ad091935934f8304b00756b462111b4c9936a
+          deliveryAction: local
+          deliveryPaths: []
+          targetBranch: feature/report-dashboard
+          verifiedBranch: feature/report-dashboard
+      - sequence: 23
+        value:
+          archiveDirectory: openspec/changes/archive/2026-12-03-dashboard-sis-training-question
+    nodes:
+      - key: full.open
+        value: 0
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 2
+        left: null
+        right: null
+        height: 1
+      - key: full.open.confirm
+        value: 1
+        left: 0
+        right: 1
+        height: 2
+      - key: full.open.revalidate
+        value: 3
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 2
+        left: null
+        right: 3
+        height: 2
+      - key: full.open.confirm
+        value: 1
+        left: 0
+        right: 4
+        height: 3
+      - key: full.design.confirm
+        value: 4
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 0
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 5
+        left: 6
+        right: 7
+        height: 2
+      - key: full.open.confirm
+        value: 1
+        left: 8
+        right: 4
+        height: 3
+      - key: full.design.confirm
+        value: 4
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 7
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 6
+        left: 10
+        right: 11
+        height: 2
+      - key: full.design.handoff
+        value: 5
+        left: 12
+        right: 7
+        height: 3
+      - key: full.open.confirm
+        value: 1
+        left: 13
+        right: 4
+        height: 4
+      - key: full.build.configure
+        value: 8
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 4
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 9
+        left: 15
+        right: 16
+        height: 2
+      - key: full.design.handoff
+        value: 5
+        left: 11
+        right: 7
+        height: 2
+      - key: full.design.document
+        value: 6
+        left: 17
+        right: 18
+        height: 3
+      - key: full.open.confirm
+        value: 1
+        left: 19
+        right: 4
+        height: 4
+      - key: full.build.plan
+        value: 10
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 4
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan.evidence
+        value: 11
+        left: 21
+        right: 22
+        height: 2
+      - key: full.build.confirm
+        value: 9
+        left: 15
+        right: 23
+        height: 3
+      - key: full.open.confirm
+        value: 1
+        left: 18
+        right: 4
+        height: 3
+      - key: full.design.document
+        value: 6
+        left: 24
+        right: 25
+        height: 4
+      - key: full.build.execute
+        value: 12
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 9
+        left: 15
+        right: 27
+        height: 2
+      - key: full.build.plan.evidence
+        value: 11
+        left: null
+        right: 22
+        height: 2
+      - key: full.build.plan
+        value: 10
+        left: 28
+        right: 29
+        height: 3
+      - key: full.design.document
+        value: 6
+        left: 30
+        right: 25
+        height: 4
+      - key: full.open.evidence
+        value: 2
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.run
+        value: 13
+        left: null
+        right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 3
+        left: 32
+        right: 33
+        height: 2
+      - key: full.open.confirm
+        value: 1
+        left: 18
+        right: 34
+        height: 3
+      - key: full.design.document
+        value: 6
+        left: 30
+        right: 35
+        height: 4
+      - key: full.build.plan.evidence
+        value: 15
+        left: null
+        right: 22
+        height: 2
+      - key: full.build.plan
+        value: 14
+        left: 28
+        right: 37
+        height: 3
+      - key: full.design.document
+        value: 6
+        left: 38
+        right: 35
+        height: 4
+      - key: full.build.execute
+        value: 16
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 9
+        left: 15
+        right: 40
+        height: 2
+      - key: full.build.plan
+        value: 14
+        left: 41
+        right: 37
+        height: 3
+      - key: full.design.document
+        value: 6
+        left: 42
+        right: 35
+        height: 4
+      - key: full.verify.report.evidence
+        value: 17
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.run
+        value: 18
+        left: 44
+        right: null
+        height: 2
+      - key: full.open.revalidate
+        value: 3
+        left: 32
+        right: 45
+        height: 3
+      - key: full.open.confirm
+        value: 1
+        left: 18
+        right: 46
+        height: 4
+      - key: full.design.document
+        value: 6
+        left: 42
+        right: 47
+        height: 5
+      - key: full.archive.confirm
+        value: 19
+        left: null
+        right: null
+        height: 1
+      - key: full.build.configure
+        value: 8
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.prepare
+        value: 20
+        left: 49
+        right: 50
+        height: 2
+      - key: full.build.confirm
+        value: 9
+        left: 51
+        right: 40
+        height: 3
+      - key: full.build.plan
+        value: 14
+        left: 52
+        right: 37
+        height: 4
+      - key: full.design.document
+        value: 6
+        left: 53
+        right: 47
+        height: 5
+      - key: full.archive.preflight
+        value: 21
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.confirm
+        value: 19
+        left: null
+        right: 55
+        height: 2
+      - key: full.build.confirm
+        value: 9
+        left: 50
+        right: 40
+        height: 2
+      - key: full.archive.prepare
+        value: 20
+        left: 56
+        right: 57
+        height: 3
+      - key: full.build.plan
+        value: 14
+        left: 58
+        right: 37
+        height: 4
+      - key: full.design.document
+        value: 6
+        left: 59
+        right: 47
+        height: 5
+      - key: full.archive.confirm
+        value: 19
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.preflight
+        value: 21
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.execute
+        value: 22
+        left: 61
+        right: 62
+        height: 2
+      - key: full.archive.prepare
+        value: 20
+        left: 63
+        right: 57
+        height: 3
+      - key: full.build.plan
+        value: 14
+        left: 64
+        right: 37
+        height: 4
+      - key: full.design.document
+        value: 6
+        left: 65
+        right: 47
+        height: 5
+      - key: full.build.configure
+        value: 23
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 25
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 24
+        left: 67
+        right: 68
+        height: 2
+      - key: full.design.evidence
+        value: 27
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 29
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 28
+        left: 70
+        right: 71
+        height: 2
+      - key: full.open.revalidate
+        value: 32
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 31
+        left: null
+        right: 73
+        height: 2
+      - key: full.open.confirm
+        value: 30
+        left: 72
+        right: 74
+        height: 3
+      - key: full.design.document
+        value: 26
+        left: 69
+        right: 75
+        height: 4
+      - key: full.build.plan
+        value: 33
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 25
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan.evidence
+        value: 34
+        left: 77
+        right: 78
+        height: 2
+      - key: full.build.confirm
+        value: 24
+        left: 67
+        right: 79
+        height: 3
+      - key: full.design.document
+        value: 26
+        left: 80
+        right: 75
+        height: 4
+      - key: full.build.execute
+        value: 35
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 24
+        left: 67
+        right: 82
+        height: 2
+      - key: full.build.plan.evidence
+        value: 34
+        left: null
+        right: 78
+        height: 2
+      - key: full.build.plan
+        value: 33
+        left: 83
+        right: 84
+        height: 3
+      - key: full.design.document
+        value: 26
+        left: 85
+        right: 75
+        height: 4
+      - key: full.open.evidence
+        value: 31
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.run
+        value: 36
+        left: null
+        right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 32
+        left: 87
+        right: 88
+        height: 2
+      - key: full.open.confirm
+        value: 30
+        left: 72
+        right: 89
+        height: 3
+      - key: full.design.document
+        value: 26
+        left: 85
+        right: 90
+        height: 4
+      - key: full.build.plan.evidence
+        value: 38
+        left: null
+        right: 78
+        height: 2
+      - key: full.build.plan
+        value: 37
+        left: 83
+        right: 92
+        height: 3
+      - key: full.design.document
+        value: 26
+        left: 93
+        right: 90
+        height: 4
+      - key: full.build.execute
+        value: 39
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 24
+        left: 67
+        right: 95
+        height: 2
+      - key: full.build.plan
+        value: 37
+        left: 96
+        right: 92
+        height: 3
+      - key: full.design.document
+        value: 26
+        left: 97
+        right: 90
+        height: 4
+      - key: full.verify.report.evidence
+        value: 40
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.run
+        value: 41
+        left: 99
+        right: null
+        height: 2
+      - key: full.open.revalidate
+        value: 32
+        left: 87
+        right: 100
+        height: 3
+      - key: full.open.confirm
+        value: 30
+        left: 72
+        right: 101
+        height: 4
+      - key: full.design.document
+        value: 26
+        left: 97
+        right: 102
+        height: 5
+      - key: full.archive.confirm
+        value: 42
+        left: null
+        right: null
+        height: 1
+      - key: full.build.configure
+        value: 23
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.prepare
+        value: 43
+        left: 104
+        right: 105
+        height: 2
+      - key: full.build.confirm
+        value: 24
+        left: 106
+        right: 95
+        height: 3
+      - key: full.build.plan
+        value: 37
+        left: 107
+        right: 92
+        height: 4
+      - key: full.design.document
+        value: 26
+        left: 108
+        right: 102
+        height: 5
+      - key: full.archive.preflight
+        value: 44
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.confirm
+        value: 42
+        left: null
+        right: 110
+        height: 2
+      - key: full.build.confirm
+        value: 24
+        left: 105
+        right: 95
+        height: 2
+      - key: full.archive.prepare
+        value: 43
+        left: 111
+        right: 112
+        height: 3
+      - key: full.build.plan
+        value: 37
+        left: 113
+        right: 92
+        height: 4
+      - key: full.design.document
+        value: 26
+        left: 114
+        right: 102
+        height: 5
+      - key: full.archive.confirm
+        value: 42
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.preflight
+        value: 44
+        left: null
+        right: null
+        height: 1
+      - key: full.archive.execute
+        value: 45
+        left: 116
+        right: 117
+        height: 2
+      - key: full.archive.prepare
+        value: 43
+        left: 118
+        right: 112
+        height: 3
+      - key: full.build.plan
+        value: 37
+        left: 119
+        right: 92
+        height: 4
+      - key: full.design.document
+        value: 26
+        left: 120
+        right: 102
+        height: 5
+      - key: full.open
+        value: 29
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 31
+        left: null
+        right: null
+        height: 1
+      - key: full.open.confirm
+        value: 30
+        left: 122
+        right: 123
+        height: 2
+      - key: full.open.revalidate
+        value: 32
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 31
+        left: null
+        right: 125
+        height: 2
+      - key: full.open.confirm
+        value: 30
+        left: 122
+        right: 126
+        height: 3
+      - key: full.design.confirm
+        value: 25
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 29
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 28
+        left: 128
+        right: 129
+        height: 2
+      - key: full.open.confirm
+        value: 30
+        left: 130
+        right: 126
+        height: 3
+      - key: full.design.confirm
+        value: 25
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 27
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 26
+        left: 132
+        right: 133
+        height: 2
+      - key: full.design.handoff
+        value: 28
+        left: 134
+        right: 129
+        height: 3
+      - key: full.open.confirm
+        value: 30
+        left: 135
+        right: 126
+        height: 4
+      - key: full.open.evidence
+        value: 31
+        left: null
+        right: null
+        height: 1
+      - key: full.open
+        value: 29
+        left: null
+        right: 137
+        height: 2
+      - key: full.design.handoff
+        value: 28
+        left: null
+        right: null
+        height: 1
+      - key: full.open.confirm
+        value: 30
+        left: null
+        right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 32
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 31
+        left: 140
+        right: 141
+        height: 2
+      - key: full.open
+        value: 29
+        left: 139
+        right: 142
+        height: 3
+      - key: full.build.configure
+        value: 23
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 26
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 28
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 27
+        left: 145
+        right: 146
+        height: 2
+      - key: full.design.confirm
+        value: 25
+        left: 144
+        right: 147
+        height: 3
+      - key: full.open
+        value: 29
+        left: 148
+        right: 142
+        height: 4
+      - key: full.archive.prepare
+        value: 43
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 24
+        left: null
+        right: null
+        height: 1
+      - key: full.build.configure
+        value: 23
+        left: 150
+        right: 151
+        height: 2
+      - key: full.build.plan.evidence
+        value: 38
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan
+        value: 37
+        left: null
+        right: 153
+        height: 2
+      - key: full.build.execute
+        value: 39
+        left: 152
+        right: 154
+        height: 3
+      - key: full.open.revalidate
+        value: 32
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.run
+        value: 41
+        left: null
+        right: null
+        height: 1
+      - key: full.verify.report.evidence
+        value: 40
+        left: 156
+        right: 157
+        height: 2
+      - key: full.open.evidence
+        value: 31
+        left: 140
+        right: 158
+        height: 3
+      - key: full.open
+        value: 29
+        left: 147
+        right: 159
+        height: 4
+      - key: full.design.confirm
+        value: 25
+        left: 155
+        right: 160
+        height: 5
+      - key: full.open
+        value: 29
+        left: null
+        right: null
+        height: 1
+      - key: full.design.confirm
+        value: 25
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 28
+        left: null
+        right: null
+        height: 1
+      - key: full.design.document
+        value: 26
+        left: 163
+        right: 164
+        height: 2
+      - key: full.open.confirm
+        value: 30
+        left: null
+        right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 32
+        left: null
+        right: null
+        height: 1
+      - key: full.open.evidence
+        value: 31
+        left: 166
+        right: 167
+        height: 2
+      - key: full.open
+        value: 29
+        left: 165
+        right: 168
+        height: 3
+      - key: full.build.configure
+        value: 23
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan
+        value: 33
+        left: null
+        right: null
+        height: 1
+      - key: full.build.confirm
+        value: 24
+        left: 170
+        right: 171
+        height: 2
+      - key: full.design.document
+        value: 26
+        left: null
+        right: null
+        height: 1
+      - key: full.design.handoff
+        value: 28
+        left: null
+        right: null
+        height: 1
+      - key: full.design.evidence
+        value: 27
+        left: 173
+        right: 174
+        height: 2
+      - key: full.design.confirm
+        value: 25
+        left: 172
+        right: 175
+        height: 3
+      - key: full.open
+        value: 29
+        left: 176
+        right: 168
+        height: 4
+      - key: full.build.execute
+        value: 35
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan.evidence
+        value: 34
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan
+        value: 37
+        left: 178
+        right: 179
+        height: 2
+      - key: full.build.confirm
+        value: 24
+        left: 170
+        right: 180
+        height: 3
+      - key: full.verify.run
+        value: 36
+        left: null
+        right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 32
+        left: null
+        right: 182
+        height: 2
+      - key: full.open.evidence
+        value: 31
+        left: 166
+        right: 183
+        height: 3
+      - key: full.open
+        value: 29
+        left: 175
+        right: 184
+        height: 4
+      - key: full.design.confirm
+        value: 25
+        left: 181
+        right: 185
+        height: 5
+      - key: full.build.execute
+        value: 39
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan.evidence
+        value: 38
+        left: null
+        right: null
+        height: 1
+      - key: full.build.plan
+        value: 37
+        left: 187
+        right: 188
+        height: 2
+      - key: full.build.confirm
+        value: 24
+        left: 170
+        right: 189
+        height: 3
+      - key: full.verify.run
+        value: 41
+        left: null
+        right: null
+        height: 1
+      - key: full.open.revalidate
+        value: 32
+        left: null
+        right: 191
+        height: 2
+      - key: full.open.evidence
+        value: 31
+        left: 166
+        right: 192
+        height: 3
+      - key: full.open
+        value: 29
+        left: 175
+        right: 193
+        height: 4
+      - key: full.design.confirm
+        value: 25
+        left: 190
+        right: 194
+        height: 5
+    maps:
+      - null
+      - 2
+      - 5
+      - 9
+      - 14
+      - 20
+      - 26
+      - 31
+      - 36
+      - 39
+      - 43
+      - 48
+      - 54
+      - 60
+      - 66
+      - 76
+      - 81
+      - 86
+      - 91
+      - 94
+      - 98
+      - 103
+      - 109
+      - 115
+      - 121
+      - 124
+      - 127
+      - 131
+      - 136
+      - 138
+      - 143
+      - 149
+      - 161
+      - 162
+      - 169
+      - 177
+      - 186
+      - 195
+    bindings:
+      - path:
+          - actions
+          - "0"
+          - input
+          - outputs
+        map: 0
+      - path:
+          - actions
+          - "1"
+          - input
+          - outputs
+        map: 1
+      - path:
+          - actions
+          - "2"
+          - input
+          - outputs
+        map: 2
+      - path:
+          - actions
+          - "3"
+          - input
+          - outputs
+        map: 3
+      - path:
+          - actions
+          - "4"
+          - input
+          - outputs
+        map: 4
+      - path:
+          - actions
+          - "5"
+          - input
+          - outputs
+        map: 5
+      - path:
+          - actions
+          - "6"
+          - input
+          - outputs
+        map: 6
+      - path:
+          - actions
+          - "7"
+          - input
+          - outputs
+        map: 7
+      - path:
+          - actions
+          - "8"
+          - input
+          - outputs
+        map: 8
+      - path:
+          - actions
+          - "9"
+          - input
+          - outputs
+        map: 9
+      - path:
+          - actions
+          - "10"
+          - input
+          - outputs
+        map: 10
+      - path:
+          - actions
+          - "11"
+          - input
+          - outputs
+        map: 11
+      - path:
+          - actions
+          - "12"
+          - input
+          - outputs
+        map: 12
+      - path:
+          - actions
+          - "13"
+          - input
+          - outputs
+        map: 13
+      - path:
+          - actions
+          - "14"
+          - input
+          - outputs
+        map: 14
+      - path:
+          - actionContexts
+          - dashboard-sis-training-question:1
+          - results
+        map: 0
+      - path:
+          - actionContexts
+          - dashboard-sis-training-question:11
+          - results
+        map: 15
+      - path:
+          - actionContexts
+          - dashboard-sis-training-question:13
+          - results
+        map: 16
+      - path:
+          - actionContexts
+          - dashboard-sis-training-question:14
+          - results
+        map: 17
+      - path:
+          - actionContexts
+          - dashboard-sis-training-question:15
+          - results
+        map: 18
+      - path:
+          - actionContexts
+          - dashboard-sis-training-question:17
+          - results
+        map: 19
+      - path:
+          - actionContexts
+          - dashboard-sis-training-question:18
+          - results
+        map: 20
+      - path:
+          - actionContexts
+          - dashboard-sis-training-question:20
+          - results
+        map: 21
+      - path:
+          - actionContexts
+          - dashboard-sis-training-question:22
+          - results
+        map: 22
+      - path:
+          - actionContexts
+          - dashboard-sis-training-question:23
+          - results
+        map: 23
+      - path:
+          - actionContexts
+          - dashboard-sis-training-question:24
+          - results
+        map: 24
+      - path:
+          - actionContexts
+          - dashboard-sis-training-question:4
+          - results
+        map: 25
+      - path:
+          - actionContexts
+          - dashboard-sis-training-question:5
+          - results
+        map: 26
+      - path:
+          - actionContexts
+          - dashboard-sis-training-question:7
+          - results
+        map: 27
+      - path:
+          - actionContexts
+          - dashboard-sis-training-question:9
+          - results
+        map: 28
+      - path:
+          - outputs
+        map: 24
+      - path:
+          - waits
+          - "0"
+          - results
+        map: 29
+      - path:
+          - waits
+          - "1"
+          - results
+        map: 30
+      - path:
+          - waits
+          - "2"
+          - results
+        map: 31
+      - path:
+          - waits
+          - "3"
+          - results
+        map: 32
+      - path:
+          - evidenceWaits
+          - "0"
+          - results
+        map: 33
+      - path:
+          - evidenceWaits
+          - "1"
+          - results
+        map: 34
+      - path:
+          - evidenceWaits
+          - "2"
+          - results
+        map: 35
+      - path:
+          - evidenceWaits
+          - "3"
+          - results
+        map: 36
+      - path:
+          - evidenceWaits
+          - "4"
+          - results
+        map: 37
+  storageHash: e5c3dfbd2d76f0af97381b113dde5477960f13bb75c2f3f29c4a08fef40951d3
+direct_override: false
+handoff_context: openspec/changes/archive/2026-12-03-dashboard-sis-training-question/proposal.md
+handoff_hash: 9cec46905a5ca137c4f4350ff6390cf83c0e8477f33c3af8ae37a91498788a35
+classic_profile: null
+classic_migration: null
+check_epoch: 8
