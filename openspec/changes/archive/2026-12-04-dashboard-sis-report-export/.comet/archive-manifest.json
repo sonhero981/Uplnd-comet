@@ -1,0 +1,40 @@
+{
+  "schema": "comet.classic.archive-manifest.v2",
+  "execution": {
+    "workflow": {
+      "id": "comet-classic-full",
+      "version": "2",
+      "hash": "7ce8fdaf0677ac46e6ccb70901eeb1f45a032d4eac90d4af3ffd9a5d906f5bbe"
+    },
+    "runId": "dashboard-sis-report-export",
+    "actionId": "dashboard-sis-report-export:19",
+    "attempt": 1,
+    "inputHash": "c29aa08ab2bd136f07dd2dadff9ed77fc96f43037e739b2543de998a8d91aa7c",
+    "claimToken": "portable-1f4b60b729f9f82ae9a143db5461c2fe1411607cc6f5d3016b11c61a0c74bf48"
+  },
+  "activeRef": "openspec/changes/dashboard-sis-report-export",
+  "archiveRef": "openspec/changes/archive/2026-12-04-dashboard-sis-report-export",
+  "stateRef": "openspec/changes/archive/2026-12-04-dashboard-sis-report-export/comet-state.yaml",
+  "paths": [
+    "docs/superpowers/plans/dashboard-sis-report-export.md",
+    "openspec/changes/archive/2026-12-04-dashboard-sis-report-export/.comet/archive-requirements.json",
+    "openspec/changes/archive/2026-12-04-dashboard-sis-report-export/.openspec.yaml",
+    "openspec/changes/archive/2026-12-04-dashboard-sis-report-export/assignees.yaml",
+    "openspec/changes/archive/2026-12-04-dashboard-sis-report-export/design.md",
+    "openspec/changes/archive/2026-12-04-dashboard-sis-report-export/jira.yaml",
+    "openspec/changes/archive/2026-12-04-dashboard-sis-report-export/proposal.md",
+    "openspec/changes/archive/2026-12-04-dashboard-sis-report-export/specs/uplnd/dashboard-sis/report-export/spec.md",
+    "openspec/changes/archive/2026-12-04-dashboard-sis-report-export/tasks.md",
+    "openspec/specs/uplnd/dashboard-sis/report-export/spec.md"
+  ],
+  "sourcePaths": [
+    "openspec/changes/dashboard-sis-report-export/.comet/archive-requirements.json",
+    "openspec/changes/dashboard-sis-report-export/.openspec.yaml",
+    "openspec/changes/dashboard-sis-report-export/assignees.yaml",
+    "openspec/changes/dashboard-sis-report-export/design.md",
+    "openspec/changes/dashboard-sis-report-export/jira.yaml",
+    "openspec/changes/dashboard-sis-report-export/proposal.md",
+    "openspec/changes/dashboard-sis-report-export/specs/uplnd/dashboard-sis/report-export/spec.md",
+    "openspec/changes/dashboard-sis-report-export/tasks.md"
+  ]
+}

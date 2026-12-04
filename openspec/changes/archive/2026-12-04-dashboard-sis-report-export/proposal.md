@@ -12,7 +12,7 @@ L&D và quản lý cần lấy ra Excel đúng dữ liệu đang xem để lập
 
 - **Nút Export Excel (US9):** ở tổng quan, chi tiết nhóm và drawer của Organization Report. Bấm là xuất ngay theo bộ lọc đang áp và đối tượng đang mở, không có lựa chọn. Nút mờ khi màn rỗng, đang tải, lỗi hoặc chưa phụ trách nhánh nào.
 - **Màn chờ xuất:** phủ màn đang xem kể cả drawer, câu "Preparing data for export. Please wait.", vòng quay, tiến độ theo số trang, nút "Cancel"; huỷ hoặc rời trang thì không có file và request bị huỷ.
-- **Lấy dữ liệu theo trang:** Frontend gọi `export-data` từng trang 1.000 dòng, nhiều lần, tới hết rồi ghép thành một file đủ dòng (quyết định của người giao việc); dừng và báo lỗi nếu `as_of` đổi giữa các trang. Không đặt trần tổng số dòng.
+- **Lấy dữ liệu theo trang:** Frontend gọi `export-data` từng trang 1.000 dòng, nhiều lần, tới hết rồi ghép thành một file đủ dòng (quyết định của người giao việc); không so `as_of` giữa các trang vì Backend tính `as_of` theo từng request (cập nhật 2026-12-03, chờ Backend ghim cùng `as_of`). Không đặt trần tổng số dòng.
 - **Dựng file `.xlsx` bằng `exceljs`** nạp động, phần đầu file và tên file theo PRD; tên cột và giá trị tiếng Việt lấy nguyên từ Backend.
 - **Lệch có chủ ý so với PRD:** không báo trước vượt giới hạn dòng (BR9.5, AC9.5) vì chưa có giới hạn (PRD câu hỏi mở 3); nhật ký xuất do Backend ghi nên có thể ghi dù trình duyệt dựng file lỗi sau đó (lệch BR9.6).
 
