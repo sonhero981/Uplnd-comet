@@ -1,0 +1,37 @@
+# Tasks
+
+Mọi nhóm làm ở `ops-fe`, trên nhánh `feat/uplnd-sprint-5/training-question` tách từ `origin/staging` (`704520542`). Giao diện của change này đã có sẵn trên `staging` (xem design Context); việc là **nối vào hợp đồng BE thật của WP7.4, WP7.5** (đã xong trên `lms-be` `origin/feature/report-dashboard`), không dựng màn mới. Kiểm: `node --test` cho lớp normalize, `pnpm --dir ../ops-fe lint:changed`, typecheck giới hạn trong thư mục đã sửa, hook design-system không báo lỗi, và kiểm trên trình duyệt với BE thật. `typecheck:ops-fe` đầy đủ chỉ chạy ở mốc 4.3. Xuất file cần WP8 (chưa có `export-data`): chỉ nghiệm thu nội dung file khi có.
+
+## 1. [ops-fe] Kiểu dữ liệu, API và lớp chuyển đổi
+
+- [x] 1.1 Sửa các kiểu U14 trong `libs/core/src/types/dashboard/training-analytics.ts` theo design D1 đến D5: `IQuestionReportRow` thêm `position`, đổi `topics: IQuestionTopic[]` thành `topic: IQuestionTopic | null`; `IAnswerShare` thêm `is_blank` và cho `answer_id` là `string | null`; `IQuestionStudentsPage` bỏ trường `question`; bỏ mọi ghi chú `TODO(be-contract)` và "bản tạm" của U14; đối chiếu enum `DashboardQuestionResult` với `lms-be:libs/constants/src/lib/dashboard/dashboard.constants.ts`; kiểm typecheck giới hạn trong `libs/core` <!-- comet-task:0e4e93eb-0430-4abe-8f8f-cc0abda5923c -->
+- [x] 1.2 Thêm `normalizeQuestionRows` và `normalizeQuestionStudents` (cùng kiểu `IBeQuestionRow`, `IBeTopicRow`, `IBeQuestionStudentRow` theo đúng DTO) vào `apis/dashboard-report/dashboardReportTrainingAnalyticsNormalize.ts` theo bảng đối chiếu ở design D1, D5, D8: `ONE_CHOICE` thành `SINGLE_CHOICE`, `code = C<position>`, gỡ HTML khỏi `content`, `answer`, `short_answer`, `meta.topics` thành `topics`, dòng Blank giữ `is_blank`, `selected` thành `selected_answer`; thêm bảng đối chiếu tên ở đầu file; kiểm bằng `node --test apps/ops-fe/src/apis/dashboard-report/dashboardReportTrainingAnalyticsNormalize.test.ts` với các ca: câu trắc nghiệm có dòng Blank, câu tự luận chấm tay, câu tự luận không chấm tay, câu không chủ đề, câu `ONE_CHOICE`, nội dung có HTML, `selected.answer` dạng mảng và đối tượng, danh sách rỗng <!-- comet-task:5d8915ce-f53f-4ff8-b6ff-45d830dedebb -->
+- [x] 1.3 Đổi `getTestQuestions` và `getQuestionStudents` ở `DashboardReportTrainingAPI.ts` sang `fetcher(...).then(normalize…)` với `reportParams` (bỏ `compact` và ghi chú `TODO(be-contract)`), cập nhật chữ ký ở `libs/core/src/types/dashboard/api.ts`; kiểm typecheck giới hạn trong `apps/ops-fe/src/apis/dashboard-report` và `features/dashboard` <!-- comet-task:61ad65a1-7f79-4537-8aa3-232bb499ca11 -->
+
+## 2. [ops-fe] Bảng theo câu hỏi, phân bố và bảng chủ đề
+
+- [x] 2.1 Sửa `QuestionTable.tsx`: cột Topic đọc `row.topic` ("No topic" khi `null`), cột Question hiện `row.code`; sửa `QuestionReportBlock.tsx` bỏ `kept` và đọc `data.topics` (design D2); kiểm bảng hiện tám cột đúng thứ tự câu trong bài, đổi trang hoặc sắp Correct rate không làm bảng chủ đề đổi (AC20.1, AC20.6) <!-- comet-task:bd727b0d-ff06-443b-9f28-653f7c589ffc -->
+- [x] 2.2 Sửa `AnswerDistribution.tsx` nhận dòng Blank theo `is_blank` (bỏ `BLANK_ID`), `key` theo `answer_id ?? 'blank'`; kiểm câu Đúng/Sai, Một lựa chọn, Nhiều lựa chọn có thanh, số học viên, dấu đáp án đúng và dòng Blank cuối; câu Ghép và câu tự luận không có nút mở rộng; bấm đáp án và dòng Blank mở drawer với `answer_id` và `blank_only` (AC20.4) <!-- comet-task:a46f471a-d7b3-40a0-92b2-3402030532a4 -->
+- [x] 2.3 Kiểm bảng với BE thật: câu tự luận chấm tay (N/A ở Correct, Incorrect; "Avg x / max" kèm Pending grading), bài không bật chấm tay ("Not graded"), câu đã sửa có ghi chú, lọc ngày vẫn giữ mọi câu, nội dung dài rút gọn kèm tooltip chữ thuần, phân trang (AC20.1, AC20.3 phần bảng) <!-- comet-task:8cf22614-c224-44c1-8af4-8e6852d24f41 -->
+
+## 3. [ops-fe] Drawer học viên
+
+- [x] 3.1 Đổi `useQuestionMeta` (`hooks/useTrainingQuestionQueries.ts`) lấy thông tin câu từ `getTestQuestions` với `page_size: 1000` không kèm bộ lọc báo cáo, đổi chữ ký khoá `reportKeys.questionMeta` thành `(courseId, quizId)` (design D4); sửa `resultOptions` ở `QuestionDrillDrawer.tsx` cho câu tự luận luôn đủ năm lựa chọn All, Graded, Pending grading, Not graded, Blank (design D6); kiểm mở drawer thẳng từ URL (không qua bảng) vẫn ra mã câu, loại và tên đáp án, và câu ở trang 2 của bảng cũng đúng <!-- comet-task:c816bee7-06bc-4061-9c10-4e951eac69b9 -->
+- [x] 3.2 Kiểm cột Selected answer với response thật cho từng loại câu: Đúng/Sai, Một lựa chọn, Nhiều lựa chọn (mọi đáp án đã chọn), Ghép, Chọn từ, Điền từ, Kéo thả (nội dung từng chỗ trống), tự luận (câu trả lời đã viết), Blank hiện "—"; chỉnh `answerTexts` ở normalizer nếu dạng JSON thật khác (design D5), cập nhật ca kiểm đơn vị, và ghi dạng JSON thật vào báo cáo verify để hỏi BE ghi lại (AC20.5) <!-- comet-task:7353867b-e40f-4504-b8cb-b7d700e35f07 -->
+- [x] 3.3 Kiểm đi sâu: bấm câu C1 hoặc Learners with this question mở ở All với số dòng bằng con số, chọn Incorrect còn đúng dòng sai; bấm Blank hoặc Pending grading mở sẵn ở kết quả đó; câu tự luận có bộ lọc đủ năm lựa chọn, chọn Graded ở bài không chấm tay ra bảng rỗng không lỗi; đáp án không ai chọn ra câu "No data" (AC20.3, AC20.4, AC20.5) <!-- comet-task:1c6872af-d23f-44a2-b592-4be5ce7f4287 -->
+
+## 4. [ops-fe] Xuất và kiểm tra tích hợp
+
+- [x] 4.1 Rà `exportRequests.questions` và `exportRequests.questionStudents` (`report/export/exportRequests.ts`) với hằng `TRAINING_QUESTIONS`, `TRAINING_QUESTION_STUDENTS` của BE và với `answer_id`, `blank_only`, `result` đang chọn; gỡ ghi chú `TODO(be-contract)` nếu hợp đồng đã rõ; kiểm nút Export hiện ở màn bảng và ở các drawer, mờ khi màn rỗng hoặc đang tải; nội dung file chỉ nghiệm thu khi `export-data` (WP8) có trên BE, ghi chỗ này vào báo cáo verify (AC20.5) <!-- comet-task:a86f1f54-befa-45d1-8da0-a00af65d9d4d -->
+- [x] 4.2 Đi hết luồng AC20.1 đến AC20.6 trên môi trường có WP7, với một tài khoản Entire company và một tài khoản My branches; vào "View by question" từ tab By test và từ màn chi tiết bài đều giữ bộ lọc và Back về đúng màn đã rời; chụp màn hình cho PO, Design PIC <!-- comet-task:6d7d5046-5f4a-4ba8-982b-19f972e86cd1 -->
+- [x] 4.3 Chạy `node --test` cho file normalize, `pnpm --dir ../ops-fe typecheck:ops-fe`, `lint:design-system`, `build:ops-fe`; không có lỗi mới, không màu cứng; ghi vào báo cáo verify: chỗ lệch một câu một chủ đề (BR20.5), nhãn câu `C<position>` do FE đặt, dạng JSON thật của `selected.answer`, xuất chờ WP8, và các câu hỏi mở 9, 12 của PRD <!-- comet-task:0b68b610-17a7-498b-8006-d65fd4bbc87f -->
+
+## 5. [ops-fe] Chỉnh giao diện sau review
+
+- [x] 5.1 Chỉnh giao diện theo yêu cầu người dùng sau khi xem bản chạy thật (design D9): phân bố đáp án thành popup `AnswerDistributionModal` mở từ icon biểu đồ (bỏ dòng mở rộng); nút Export của `DrillDrawer` cùng dòng với bộ lọc, sát phải; tab By test gộp hai link thành menu 3 chấm và gim cột Action bên phải; lề header, thân popup đồng đều; badge "Correct answer" ngay sau nhãn, "N (P%)" bỏ ".0". Kiểm lint trên file đã sửa và `node --test answerShare.test.ts`; người dùng đã xem và chấp nhận trên trình duyệt <!-- comet-task:d602176e-4580-4b96-9f26-3b682321823f -->
+
+## Workflow follow-up
+
+- Sau archive: thêm capability `training-question-report` vào `openspec/products.yaml` dưới `dashboard-sis`.
+- Khi WP8 (`export-data`) có trên BE: nghiệm thu nội dung file xuất của hai màn câu hỏi (cùng với change `dashboard-sis-report-export`).
+- Cập nhật ghi chú "Branch of the LMS-F003 FE work" trong `CLAUDE.md` nếu nhánh làm việc của `ops-fe` đổi sang `feat/uplnd-sprint-5/...`.
