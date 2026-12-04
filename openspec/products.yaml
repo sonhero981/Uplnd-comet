@@ -75,4 +75,5 @@ products:
           report-filters: { repos: [lms-be, ops-fe], features: [LMS-F003] }
           report-cross-link: { repos: [ops-fe], features: [LMS-F003] }
           report-drill-drawer: { repos: [ops-fe], features: [LMS-F003] }
+          report-export: { repos: [lms-be, ops-fe], features: [LMS-F003] }
           organization-activity: { repos: [lms-be, ops-fe], features: [LMS-F003] }
